@@ -21,8 +21,8 @@ For decades, this was true. From 1981 to 2009, a film that led the nominations o
 #| fig-alt: "Timeline of ceremonies from 1981 to 2026. Most nomination leaders won Best Picture before 2010. Most have lost since."
 fig = go.Figure()
 for won, name, color, symbol in [
-    (True, "Won Best Picture", "#1a7f5a", "circle"),
-    (False, "Lost Best Picture", "#c2410c", "x"),
+    (True, "Won Best Picture", "#87642a", "circle"),
+    (False, "Lost Best Picture", "#a3472f", "x"),
 ]:
     rows = clear[clear["most_nominated_won"] == won]
     fig.add_trace(
@@ -39,9 +39,12 @@ for won, name, color, symbol in [
             ),
         )
     )
-fig.add_vline(x=2009.5, line_dash="dot", line_color="#6b7280")
+fig.add_vline(x=2009.5, line_dash="dot", line_color="#665d52")
 fig.update_layout(
     template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
     height=380,
     margin={"l": 50, "r": 20, "t": 20, "b": 50},
     xaxis_title="Ceremony year",
