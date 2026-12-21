@@ -23,6 +23,7 @@ website:
         text: About
   page-footer:
     left: "An independent fan project. Not affiliated with the Academy."
+    right: "A project by [Julia Kulla-Mader](https://juliakm.com/)"
 
 format:
   html:
