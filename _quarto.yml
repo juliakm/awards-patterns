@@ -21,9 +21,6 @@ website:
         text: Experiments
       - href: about.qmd
         text: About
-    right:
-      - href: https://juliakm.com/
-        text: "← JuliaKM.com"
   page-footer:
     left: "An independent fan project. Not affiliated with the Academy."
     right: "A project by [Julia Kulla-Mader](https://juliakm.com/)"
