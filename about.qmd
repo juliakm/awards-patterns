@@ -11,3 +11,22 @@ Nominees and winners come from [The Oscar Award](https://www.kaggle.com/datasets
 Experiments count competitive categories and leave out honorary and scientific awards. Spotted a mistake? [Open an issue](https://github.com/juliakm/awards-patterns/issues).
 
 The project isn't affiliated with or endorsed by the Academy of Motion Picture Arts and Sciences.
+
+## About the film strip
+
+The photos across the top of each page come from the Library of Congress set [Free to Use: Motion Picture Theaters](https://www.loc.gov/free-to-use/motion-picture-theaters/). All of them have no known restrictions on publication. From left to right:
+
+1. [Edison's greatest marvel: The Vitascope](https://www.loc.gov/item/2003689462/), poster, 1896
+2. [Marquee of the Pantages Theatre](https://www.loc.gov/item/2013631459/), Los Angeles, by Carol M. Highsmith
+3. ["Madam, how would you like to sit behind the hat you are wearing"](https://www.loc.gov/item/2012645955/), lantern slide, about 1912
+4. [Movie theater, South Side, Chicago](https://www.loc.gov/item/2017788750/), by Russell Lee, 1941
+5. [Ohio Theatre auditorium](https://www.loc.gov/item/2016632656/), Columbus, by Carol M. Highsmith
+6. [Grauman's Chinese Theater](https://www.loc.gov/item/2017707847/), Hollywood, by John Margolies, 1979
+7. ["Kindly remain seated"](https://www.loc.gov/item/2012645957/), lantern slide, about 1912
+8. [Newsie going into a moving picture theater](https://www.loc.gov/item/2018675543/), Schenectady, by Lewis Hine, 1910
+9. [The Stanley Theatre](https://www.loc.gov/item/2018700433/), Utica, by Carol M. Highsmith
+10. [Crowd coming out of the Regal Theater](https://www.loc.gov/item/2017788764/), Chicago, by Russell Lee, 1941
+11. [The American theater](https://www.loc.gov/item/2005676198/), Canton, New York, about 1920
+12. [Paramount Theater](https://www.loc.gov/item/2017707903/), Oakland, by John Margolies, 1978
+13. [Children at an Easter Sunday matinee](https://www.loc.gov/item/2017729463/), Chicago, by Edwin Rosskam, 1941
+14. [Lobby chandeliers at the Landmark Theatre](https://www.loc.gov/item/2018700162/), Syracuse, by Carol M. Highsmith

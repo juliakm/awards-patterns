@@ -5,6 +5,9 @@ project:
     - index.qmd
     - about.qmd
     - experiments/*.qmd
+  resources:
+    - assets/fonts/*.woff2
+    - assets/film-strip.jpg
 
 execute:
   echo: false
@@ -22,13 +25,14 @@ website:
       - href: about.qmd
         text: About
   page-footer:
-    left: "An independent fan project. Not affiliated with the Academy."
+    left: "An independent fan project. Not affiliated with the Academy. Film strip photos: Library of Congress ([credits](/about.qmd#about-the-film-strip))."
     right: "A project by [Julia Kulla-Mader](https://juliakm.com/)"
 
 format:
   html:
     lang: en
     theme: cosmo
+    css: assets/site.css
     toc: false
     anchor-sections: true
     smooth-scroll: false

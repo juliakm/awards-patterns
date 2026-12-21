@@ -1,0 +1,55 @@
+/* Shared look with juliakm.com and the Nowa Slupia project: warm paper,
+   Newsreader headings, typewriter details and faint ledger lines. */
+
+/* Newsreader by Production Type and Courier Prime, SIL Open Font License (assets/fonts) */
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: #f7f4ee; --text: #221e1a; --muted: #665d52; --rule: #d9d0c3;
+  --accent: #87642a; --card: #fdf9ef; --brass: #a8843f; --ledger: rgba(135, 100, 42, 0.08);
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+}
+
+html { background: var(--bg) repeating-linear-gradient(to bottom, transparent 0 31px, var(--ledger) 31px 32px); }
+body { background: transparent; color: var(--text); font: 1.15rem/1.6 var(--serif); }
+h1, h2, h3, .title { font-family: var(--serif); color: var(--text); font-weight: 650; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--text); }
+.quarto-title .description p, .quarto-title .subtitle { color: var(--muted); font-style: italic; }
+
+/* Masthead: a strip of film with stills from early Oscar winners,
+   and the site name in a brass label holder */
+.navbar { position: relative; background: transparent; padding-top: 108px; border-bottom: 1px solid var(--rule); }
+.navbar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 96px;
+  background: #26211c url("film-strip.jpg") center / auto 100% repeat-x;
+  border-bottom: 3px solid var(--brass);
+}
+.navbar .navbar-brand {
+  position: absolute; top: 26px; left: 50%; transform: translateX(-50%); margin: 0;
+  background: var(--card); border: 2px solid var(--brass); border-radius: 3px; padding: 0.45rem 1.2rem;
+  box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 4px var(--brass), 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.navbar .navbar-title { font: 600 1.05rem/1 var(--serif); color: var(--text); }
+.navbar .navbar-nav { margin-left: auto; }
+.navbar .nav-link { font: 0.8rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.navbar .nav-link.active, .navbar .nav-link:hover { color: var(--text); }
+.navbar .navbar-toggler { margin-left: auto; }
+
+/* Section headings as small gold labels over a thin rule, as on the Nowa Slupia page */
+main h2 {
+  margin: 2.5rem 0 0.75rem; padding-top: 2rem; border-top: 1px solid var(--rule); border-bottom: 0;
+  font: 600 0.85rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+}
+main h2 .anchorjs-link { display: none; }
+
+/* Tables as a typed ledger */
+table.table { font-family: var(--mono); font-size: 0.82rem; --bs-table-bg: transparent; --bs-table-striped-bg: rgba(135, 100, 42, 0.06); color: var(--text); }
+table.table th { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: var(--muted); border-bottom: 2px solid var(--brass); }
+table.table td { border-color: var(--rule); }
+
+.nav-footer { background: transparent; border-top: 1px solid var(--rule); color: var(--muted); font: 0.75rem/1.5 var(--mono); }
+.nav-footer a { color: var(--muted); }
