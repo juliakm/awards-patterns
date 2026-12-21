@@ -10,4 +10,4 @@ To rebuild `assets/film-strip.jpg`, list the stills in the order you want:
 
     uv run python scripts/make_film_strip.py design/stills/loc-theaters-01.jpg design/stills/loc-theaters-05.jpg ...
 
-Update the credit in `_quarto.yml` (`page-footer`) if you add images from another source.
+Each photo is credited, with a link to its Library of Congress record, in the "About the film strip" list on `about.qmd`. Update that list (and the footer in `_quarto.yml` if the source changes) whenever you change the strip.

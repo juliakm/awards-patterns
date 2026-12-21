@@ -25,7 +25,7 @@ website:
       - href: about.qmd
         text: About
   page-footer:
-    left: "An independent fan project. Not affiliated with the Academy. Film strip: [Motion Picture Theaters](https://www.loc.gov/free-to-use/motion-picture-theaters/), Library of Congress, free to use."
+    left: "An independent fan project. Not affiliated with the Academy. Film strip photos: Library of Congress ([credits](/about.qmd#about-the-film-strip))."
     right: "A project by [Julia Kulla-Mader](https://juliakm.com/)"
 
 format:
