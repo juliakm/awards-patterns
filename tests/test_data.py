@@ -12,11 +12,13 @@ from oscar_patterns.data import (
     film_totals,
     load_nominations,
     most_nominated_table,
+    picture_director_table,
 )
 
 COLUMNS = "Ceremony Year Class CanonicalCategory Category Film FilmId Name Winner Note"
 UNOFFICIAL = "NOTE: THIS IS NOT AN OFFICIAL NOMINATION."
 PUBLIC_TABLE = Path("data/public/most-nominated.csv")
+SPLIT_TABLE = Path("data/public/picture-director.csv")
 needs_raw = pytest.mark.skipif(not RAW_FILE.exists(), reason="raw data is private")
 
 
@@ -144,3 +146,51 @@ def test_published_finding_matches_the_table():
     since = clear[clear["year"].between(2010, 2026)]["most_nominated_won"]
     assert (before.sum(), len(before)) == (16, 23)
     assert (since.sum(), len(since)) == (4, 13)
+
+
+def test_split_compares_picture_and_director_winners(tmp_path):
+    rows = [
+        "1\t2000\tTitle\tBEST PICTURE\tBEST PICTURE\tA\ttt1\tP\tTrue\t",
+        "1\t2000\tDirecting\tDIRECTING\tDIRECTING\tA\ttt1\tD1\tTrue\t",
+        "2\t2001\tTitle\tBEST PICTURE\tBEST PICTURE\tB\ttt2\tP\tTrue\t",
+        "2\t2001\tDirecting\tDIRECTING\tDIRECTING\tB|C\ttt2|tt3\tD2\t\t",
+        "2\t2001\tDirecting\tDIRECTING\tDIRECTING\tE\ttt5\tD3\tTrue\t",
+        "3\t2002\tTitle\tBEST PICTURE\tBEST PICTURE\tF\ttt6\tP\tTrue\t",
+        "3\t2002\tDirecting\tDIRECTING\tDIRECTING\tG\ttt7\tD4\tTrue\t",
+        "3\t2002\tDirecting\tASSISTANT DIRECTOR\tASSISTANT DIRECTOR"
+        "\tF\ttt6\tD5\tTrue\t",
+    ]
+    path = tmp_path / "sample.tsv"
+    path.write_text("\n".join(["\t".join(COLUMNS.split()), *rows]), encoding="utf-8")
+    table = picture_director_table(load_nominations(path))
+    assert table["split"].tolist() == [False, True, True]
+    assert table["picture_nominated_for_director"].tolist() == [True, True, False]
+
+
+@needs_raw
+def test_split_table_is_current():
+    built = picture_director_table(load_nominations())
+    published = pd.read_csv(SPLIT_TABLE)
+    assert built.to_dict("list") == published.to_dict("list")
+
+
+def test_split_findings_match_the_table():
+    """The picture-director page quotes these counts in its prose."""
+    table = pd.read_csv(SPLIT_TABLE)
+    assert table["ceremony"].tolist() == list(range(1, 99))
+
+    def splits(first, last):
+        rows = table[table["year"].between(first, last)]["split"]
+        return rows.sum(), len(rows)
+
+    assert splits(1929, 2026) == (27, 98)
+    assert splits(1981, 2009) == (6, 29)
+    assert splits(2010, 2026) == (6, 17)
+    assert splits(1958, 1998) == (4, 41)
+    assert splits(1999, 2026) == (10, 28)
+    assert splits(2013, 2022) == (6, 10)
+    assert splits(2023, 2026) == (0, 4)
+    decades = table.groupby(table["year"] // 10 * 10)["split"].sum()
+    assert decades.loc[1930:].tolist() == [6, 2, 4, 1, 1, 1, 2, 3, 5, 1]
+    snubbed = table[~table["picture_nominated_for_director"]]["year"].tolist()
+    assert snubbed == [1929, 1932, 1990, 2013, 2019, 2022]

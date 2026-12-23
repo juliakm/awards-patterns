@@ -9,11 +9,14 @@ Oscar arguments are more fun with numbers, so this site takes the ones fans keep
 
 ### [Does the most-nominated film win Best Picture?](experiments/most-nominated.qmd)
 
-It used to be a good bet. From 1981 to 2009, the film with the most nominations won 16 times out of 23, not counting ties. Since 2010, it has won 4 out of 13.
+It used to be a good bet. From 1981 through 2009, the film with the most nominations won 16 times out of 23, not counting ties. Since 2010, it has won 4 out of 13.
+
+### [Are Best Picture and Best Director splitting more often?](experiments/picture-director.qmd)
+
+They did for a while. The two awards went to different films six times in the 10 ceremonies from 2013 through 2022. They've matched every year since.
 
 ## Coming up
 
-- Are Best Picture and Best Director splitting more often?
 - Is "overdue" real, or do voters not care how many times you've lost?
 - Which other Oscar goes hand in hand with Best Picture?
 - Who has had the worst luck in Oscar history?

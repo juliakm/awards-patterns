@@ -3,7 +3,7 @@
 Experiments on Oscar history for movie fans. Read them at
 <https://juliakm.com/awards-patterns/>.
 
-From 1981 to 2009, the film with the most nominations won Best Picture 16 times out
+From 1981 through 2009, the film with the most nominations won Best Picture 16 times out
 of 23, not counting ties. Since 2010, it has won 4 out of 13.
 [Read the experiment](https://juliakm.com/awards-patterns/experiments/most-nominated.html).
 
