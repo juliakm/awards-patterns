@@ -7,32 +7,32 @@ Oscar arguments are more fun with numbers, so this site takes the ones fans keep
 
 ## Oscar pool strategies
 
-Select a strategy to see the numbers behind it.
+Select a strategy to see the numbers behind it and a link to the full story.
 
 ::::: {.findings}
 
 ::: {.finding .clear}
 ### Good bets
 
-- <details><summary>Pick one film for both Best Picture and Best Director</summary>[The same film won both at 11 of 17 ceremonies since 2010. Be wary of a film that isn't up for Best Director: only three have won Best Picture in that time]{.detail}</details>
-- <details><summary>Pick your Best Picture film for its screenplay award too</summary>[There are two, Adapted and Original, and a film can only be up for one. The Best Picture winner won one of them at 13 of 17 ceremonies since 2010]{.detail}</details>
-- <details><summary>If your Costume Design pick is also up for Production Design, pick it for both</summary>[When the Costume Design winner was up for both, it won both 25 times out of 37 since 1981]{.detail}</details>
-- <details><summary>Lean away from actors who already have an acting Oscar</summary>[They win 15% of the time, when you'd expect about 20%]{.detail}</details>
+- <details><summary>Pick one film for both Best Picture and Best Director</summary>[The same film won both at 11 of 17 ceremonies since 2010. Be wary of a film that isn't up for Best Director: only three have won Best Picture in that time]{.detail} [See every split since 1999](experiments/picture-director.qmd#every-split-since-1999){.more}</details>
+- <details><summary>Pick your Best Picture film for its screenplay award too</summary>[There are two, Adapted and Original, and a film can only be up for one. The Best Picture winner won one of them at 13 of 17 ceremonies since 2010]{.detail} [See how each award lines up with Best Picture](experiments/picture-pairs.qmd){.more}</details>
+- <details><summary>If your Costume Design pick is also up for Production Design, pick it for both</summary>[When the Costume Design winner was up for both, it won both 25 times out of 37 since 1981]{.detail} [See how the design awards match up](experiments/award-matches.qmd#what-this-means-for-your-oscar-pool){.more}</details>
+- <details><summary>Lean away from actors who already have an acting Oscar</summary>[They win 15% of the time, when you'd expect about 20%]{.detail} [See how past winners do](experiments/overdue.qmd){.more}</details>
 :::
 
 ::: {.finding .iffy}
 ### Use with caution
 
-- <details><summary>Pick the most-nominated film for Best Picture</summary>[Won 4 times out of 13 since 2010. Better than a random guess, but it usually loses]{.detail}</details>
-- <details><summary>Pick the same film for Film Editing and Sound</summary>[They matched at 9 of 17 ceremonies since 2010, but not once in the last four]{.detail}</details>
+- <details><summary>Pick the most-nominated film for Best Picture</summary>[Won 4 times out of 13 since 2010. Better than a random guess, but it usually loses]{.detail} [See every clear leader since 2010](experiments/most-nominated.qmd#every-clear-leader-since-2010){.more}</details>
+- <details><summary>Pick the same film for Film Editing and Sound</summary>[They matched at 9 of 17 ceremonies since 2010, but not once in the last four]{.detail} [See every match since 2010](experiments/award-matches.qmd#the-two-closest-pairs-since-2010){.more}</details>
 :::
 
 ::: {.finding .unproven}
 ### Don't count on it
 
-- <details><summary>Pick an actor because they're overdue</summary>[They win 27% of the time, when you'd expect about 20%, but it could be luck. More losses don't keep improving the odds]{.detail}</details>
-- <details><summary>Expect your Best Picture pick to sweep the craft awards</summary>[Since 2010, 12 of 17 winners didn't win any awards for cinematography, production design, costume design, score or sound]{.detail}</details>
-- <details><summary>Pick a film with no acting nominees for Best Picture</summary>[Since 2010, only one of 37 has won: *Parasite*]{.detail}</details>
+- <details><summary>Pick an actor because they're overdue</summary>[They win 27% of the time, when you'd expect about 20%, but it could be luck. More losses don't keep improving the odds]{.detail} [See the odds by number of losses](experiments/overdue.qmd){.more}</details>
+- <details><summary>Expect your Best Picture pick to sweep the craft awards</summary>[Since 2010, 12 of 17 winners didn't win any awards for cinematography, production design, costume design, score or sound]{.detail} [See how the craft awards came apart](experiments/picture-pairs.qmd#craft-awards-have-come-apart){.more}</details>
+- <details><summary>Pick a film with no acting nominees for Best Picture</summary>[Since 2010, only one of 37 has won: *Parasite*]{.detail} [See the films that lost](experiments/craft-heavy.qmd#look-for-the-actors){.more}</details>
 :::
 
 :::::

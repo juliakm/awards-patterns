@@ -13,6 +13,23 @@ SECRET = re.compile(
     rb"|(?:AKIA|ASIA)[A-Z0-9]{16}"
 )
 
+SECTION_LINK = re.compile(r'href="(?!https?:)([^"#]*)#([^"]+)"')
+
+
+def broken_section_links(site: Path) -> list[str]:
+    """Find links to a page section that isn't there, such as a renamed heading."""
+    found = []
+    for page in site.rglob("*.html"):
+        for target, section in SECTION_LINK.findall(page.read_text(encoding="utf-8")):
+            path = page.parent / target if target else page
+            if not path.is_file() or f'id="{section}"' not in path.read_text(
+                encoding="utf-8"
+            ):
+                found.append(
+                    f"broken link in {page.relative_to(site)}: {target}#{section}"
+                )
+    return found
+
 
 def problems(site: Path) -> list[str]:
     found = []
@@ -29,7 +46,7 @@ def problems(site: Path) -> list[str]:
                 found.append(f"data file: {name}")
             if SECRET.search(path.read_bytes()):
                 found.append(f"possible secret: {name}")
-    return found
+    return found + broken_section_links(site)
 
 
 def main() -> int:

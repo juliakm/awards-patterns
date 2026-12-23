@@ -39,3 +39,12 @@ def test_leaks_fail(site, name, content):
 
 def test_missing_homepage_fails(tmp_path):
     assert check_site.problems(tmp_path) == ["missing index.html"]
+
+
+def test_section_links_must_land_somewhere(site):
+    (site / "page.html").write_text('<h2 id="here">Here</h2>', encoding="utf-8")
+    home = site / "index.html"
+    home.write_text('<a href="./page.html#here">Go</a>', encoding="utf-8")
+    assert check_site.problems(site) == []
+    home.write_text('<a href="./page.html#gone">Go</a>', encoding="utf-8")
+    assert check_site.problems(site) == ["broken link in index.html: ./page.html#gone"]
