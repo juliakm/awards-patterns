@@ -6,14 +6,15 @@ One question per page: the guess, one chart, the answer, and a short "how I coun
 
 - Does the most-nominated film win Best Picture?
 - Are Best Picture and Best Director splitting more often?
+- Is "overdue" real, or do voters not care how many times you've lost?
 
 ## Next
 
 Early numbers below cover ceremonies through 2023 and come from a quick exploratory run. Recheck them through 2026 when writing the page.
 
-- **Is "overdue" real?** Acting nominees with 3+ losses and no win won 29% of the time (27 of 93). Nominees who already have an Oscar won 14.5% (52 of 359). The average is about 20%.
 - **Which other Oscar goes with Best Picture?** Since 1981, 31 of 43 Best Picture winners also won Director, and more were nominated for Editing (40) than Director (39).
 - **Who has had the worst luck?** *The Turning Point* and *The Color Purple* went 0 for 11. Glenn Close and Peter O'Toole went 0 for 8. Henry Fonda waited 41 ceremonies for a first win.
+- **Do films with mostly craft nominations struggle to win Best Picture?** The theory is that a ranked ballot favors films most voters like over films that impress the craft branches. Not tested yet. Decide which categories count as crafts first, then compare before and after the 2010 ballot change.
 - **Can a simple cheat sheet win your Oscar pool?** Write the rules down before the March 14, 2027 ceremony (recheck the date), then score them live.
 
 ## Before relying on numbers

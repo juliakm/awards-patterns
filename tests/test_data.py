@@ -8,10 +8,13 @@ import pytest
 
 from oscar_patterns.data import (
     RAW_FILE,
+    acting_history,
     ceremony_year,
     film_totals,
     load_nominations,
     most_nominated_table,
+    overdue_groups_table,
+    overdue_nominees_table,
     picture_director_table,
 )
 
@@ -19,6 +22,8 @@ COLUMNS = "Ceremony Year Class CanonicalCategory Category Film FilmId Name Winne
 UNOFFICIAL = "NOTE: THIS IS NOT AN OFFICIAL NOMINATION."
 PUBLIC_TABLE = Path("data/public/most-nominated.csv")
 SPLIT_TABLE = Path("data/public/picture-director.csv")
+OVERDUE_GROUPS = Path("data/public/overdue-groups.csv")
+OVERDUE_NOMINEES = Path("data/public/overdue-nominees.csv")
 needs_raw = pytest.mark.skipif(not RAW_FILE.exists(), reason="raw data is private")
 
 
@@ -194,3 +199,96 @@ def test_split_findings_match_the_table():
     assert decades.loc[1930:].tolist() == [6, 2, 4, 1, 1, 1, 2, 3, 5, 1]
     snubbed = table[~table["picture_nominated_for_director"]]["year"].tolist()
     assert snubbed == [1929, 1932, 1990, 2013, 2019, 2022]
+    nominated = table[table["picture_nominated_for_director"]]
+    before = nominated[nominated["year"] < 2010]["split"]
+    since = nominated[nominated["year"] >= 2010]["split"]
+    assert (before.sum(), len(before)) == (18, 78)
+    assert (since.sum(), len(since)) == (3, 14)
+
+
+def test_acting_history_counts_only_earlier_ceremonies():
+    rows = [
+        # Ann loses twice at one ceremony, loses again, then wins, then returns.
+        (1, "LEAD", "ann", False),
+        (1, "SUPPORTING", "ann", False),
+        (1, "LEAD", "bea", True),
+        (2, "LEAD", "ann", False),
+        (2, "LEAD", "bea", True),
+        (3, "LEAD", "ann", True),
+        (3, "LEAD", "bea", False),
+        (4, "LEAD", "ann", False),
+    ]
+    columns = ["Ceremony", "CanonicalCategory", "NomineeIds", "won"]
+    history = acting_history(pd.DataFrame(rows, columns=columns).assign(Class="Acting"))
+    ann = history[history["NomineeIds"] == "ann"]
+    assert ann["past_losses"].tolist() == [0, 0, 2, 3, 3]
+    assert ann["past_wins"].tolist() == [0, 0, 0, 0, 1]
+    assert ann["overdue"].tolist() == [False, False, False, True, False]
+    assert history.iloc[-2]["even_odds"] == 0.5
+
+
+@needs_raw
+def test_overdue_tables_are_current():
+    nominations = load_nominations()
+    for build, path in [
+        (overdue_groups_table, OVERDUE_GROUPS),
+        (overdue_nominees_table, OVERDUE_NOMINEES),
+    ]:
+        published = pd.read_csv(path)
+        assert build(nominations).to_dict("list") == published.to_dict("list")
+
+
+@needs_raw
+def test_overdue_comparisons_within_a_race():
+    """The overdue page quotes these; the published tables can't reproduce them."""
+    acting = acting_history(load_nominations())
+    race = ["Ceremony", "CanonicalCategory"]
+    acting["past_winner"] = ~acting["never_won"]
+    both = acting.groupby(race)[["overdue", "past_winner"]].transform("any").all(axis=1)
+    shared = acting[both]
+    assert shared.groupby(race).ngroups == 58
+    overdue = shared[shared["overdue"]]["won"]
+    past_winners = shared[shared["past_winner"]]["won"]
+    assert (overdue.sum(), len(overdue)) == (19, 65)
+    assert (past_winners.sum(), len(past_winners)) == (12, 91)
+
+    # Even odds among only the nominees who had never won.
+    never = acting[acting["never_won"]].copy()
+    odds = never.groupby(race)["won"]
+    never["even_odds"] = odds.transform("sum") / odds.transform("size")
+    assert round(never.loc[never["overdue"], "even_odds"].sum()) == 22
+
+
+def test_overdue_findings_match_the_tables():
+    """The overdue page quotes these counts in its prose."""
+    groups = pd.read_csv(OVERDUE_GROUPS).set_index("group")
+    counts = groups[["wins", "nominations"]].apply(tuple, axis=1).to_dict()
+    assert counts == {
+        "0": (207, 1009),
+        "1": (68, 279),
+        "2": (22, 106),
+        "3": (14, 52),
+        "4": (8, 24),
+        "5+": (4, 20),
+        "Already won": (55, 374),
+    }
+    assert round(groups.loc[["3", "4", "5+"], "even_odds"].sum()) == 19
+    assert round(groups.loc["Already won", "even_odds"]) == 76
+
+    overdue = pd.read_csv(OVERDUE_NOMINEES)
+    assert (overdue["won"].sum(), len(overdue)) == (26, 96)
+    winners = overdue[overdue["won"]].set_index("name")["past_losses"]
+    assert winners["Geraldine Page"] == winners.max() == 7
+    assert winners["Leonardo DiCaprio"] == 4
+    since_2020 = overdue[overdue["year"] > 2020]["won"]
+    assert (since_2020.sum(), len(since_2020)) == (0, 6)
+
+
+def test_homepage_tips_match_the_tables():
+    """index.qmd quotes these counts in its Oscar pool tips."""
+    winners = pd.read_csv(SPLIT_TABLE)
+    recent = winners[winners["year"] >= 2010]
+    for rows, nominated, matched in [(winners, 92, 71), (recent, 14, 11)]:
+        assert rows["picture_nominated_for_director"].sum() == nominated
+        assert (~rows["split"]).sum() == matched
+    assert (len(winners), len(recent)) == (98, 17)

@@ -9,6 +9,8 @@ from pathlib import Path
 from oscar_patterns.data import (
     load_nominations,
     most_nominated_table,
+    overdue_groups_table,
+    overdue_nominees_table,
     picture_director_table,
 )
 
@@ -21,6 +23,10 @@ def main() -> None:
     most_nominated_table(nominations).to_csv(OUTPUT / "most-nominated.csv", index=False)
     picture_director_table(nominations).to_csv(
         OUTPUT / "picture-director.csv", index=False
+    )
+    overdue_groups_table(nominations).to_csv(OUTPUT / "overdue-groups.csv", index=False)
+    overdue_nominees_table(nominations).to_csv(
+        OUTPUT / "overdue-nominees.csv", index=False
     )
 
 

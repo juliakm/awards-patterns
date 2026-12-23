@@ -5,6 +5,31 @@ description: "Experiments on Oscar history for movie fans."
 
 Oscar arguments are more fun with numbers, so this site takes the ones fans keep having and checks them against the record.
 
+## Tips for your Oscar pool
+
+::::: {.findings}
+
+::: {.finding .clear}
+### Good bets
+
+- Pick one film for both Best Picture and Best Director [The same film won both at 11 of 17 ceremonies since 2010. Be wary of a film that isn't up for Best Director: only three have won Best Picture in that time]{.detail}
+- Lean away from actors who already have an acting Oscar [They win 15% of the time, when you'd expect about 20%]{.detail}
+:::
+
+::: {.finding .iffy}
+### Use with caution
+
+- Pick the most-nominated film for Best Picture [Won 4 times out of 13 since 2010. Better than a random guess, but it usually loses]{.detail}
+:::
+
+::: {.finding .unproven}
+### Don't count on it
+
+- Pick an actor because they're overdue [They win 27% of the time, when you'd expect about 20%, but it could be luck. More losses don't keep improving the odds]{.detail}
+:::
+
+:::::
+
 ## Experiments
 
 ### [Does the most-nominated film win Best Picture?](experiments/most-nominated.qmd)
@@ -15,8 +40,12 @@ It used to be a good bet. From 1981 through 2009, the film with the most nominat
 
 They did for a while. The two awards went to different films six times in the 10 ceremonies from 2013 through 2022. They've matched every year since.
 
+### [Is "overdue" real, or do voters not care how many times you've lost?](experiments/overdue.qmd)
+
+Losing helps a little, if at all. Overdue acting nominees won 27% of the time, when you'd expect about 20%. Having already won hurts more: past winners won just 15% of the time.
+
 ## Coming up
 
-- Is "overdue" real, or do voters not care how many times you've lost?
 - Which other Oscar goes hand in hand with Best Picture?
 - Who has had the worst luck in Oscar history?
+- Do films with mostly craft nominations struggle to win Best Picture?
