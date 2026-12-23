@@ -1,0 +1,135 @@
+---
+title: "Who has had the worst luck in Oscar history?"
+description: "Diane Warren, by the numbers: 17 nominations and no wins. But a few people were always going to lose this often."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+people = pd.read_csv("../data/public/winless-people.csv")
+films = pd.read_csv("../data/public/winless-films.csv")
+waits = pd.read_csv("../data/public/long-waits.csv")
+```
+
+Diane Warren has been nominated for Best Original Song 17 times, for songs like "I Don't Want to Miss a Thing" and "Because You Loved Me." She has lost every time. No one else has been nominated for so many Oscars without winning one.
+
+She isn't alone up there, though. Ten people have at least 12 nominations and no wins, and most of them aren't famous. They mix sound, write scores, design sets and create visual effects.
+
+```{python}
+#| fig-alt: "Bar chart of the 10 people with at least 12 Oscar nominations and no competitive win. Diane Warren has 17, Greg P. Russell 16, and Alex North, Roland Anderson and Thomas Newman 15 each. Loren L. Ryder has 14, Dan Sudick and George Folsey 13, and Bradley Cooper and Federico Fellini 12. Warren, North, Ryder and Fellini were given honorary or special Oscars."
+jobs = {
+    "Diane Warren": "songs",
+    "Greg P. Russell": "sound",
+    "Alex North": "music",
+    "Roland Anderson": "art direction",
+    "Thomas Newman": "music",
+    "Loren L. Ryder": "sound and effects",
+    "Dan Sudick": "visual effects",
+    "George Folsey": "cinematography",
+    "Bradley Cooper": "acting, writing, producing",
+    "Federico Fellini": "writing, directing",
+}
+top = people[people["nominations"] >= 12]
+names = [
+    f"{row.person}<br><span style='font-size:11px'>{jobs[row.person]}</span>"
+    for row in top.itertuples()
+]
+fig = go.Figure()
+for rows, title, color in [
+    (~top["honorary"], "Never got an Oscar", "#a3472f"),
+    (top["honorary"], "Got an honorary or special Oscar", "#b3a58c"),
+]:
+    data = top[rows]
+    fig.add_trace(
+        go.Bar(
+            x=data["nominations"],
+            y=[name for name, keep in zip(names, rows) if keep],
+            orientation="h",
+            name=title,
+            width=0.6,
+            marker={"color": color, "cornerradius": 4},
+            text=[f"0 for {count}" for count in data["nominations"]],
+            textposition="outside",
+            cliponaxis=False,
+            customdata=data[["first_year", "last_year"]],
+            hovertemplate=(
+                "Nominated from %{customdata[0]} through %{customdata[1]}"
+                "<extra></extra>"
+            ),
+        )
+    )
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=560,
+    margin={"l": 150, "r": 10, "t": 60, "b": 50},
+    barmode="overlay",
+    legend={"orientation": "h", "y": 1.02, "yanchor": "bottom", "x": 0.5, "xanchor": "center"},
+)
+fig.update_xaxes(title="Nominations", range=[0, 21], tickvals=[0, 5, 10, 15])
+fig.update_yaxes(categoryorder="array", categoryarray=names[::-1], showgrid=False)
+fig.show(config={"displayModeBar": False})
+```
+
+Four of the 10 did get an Oscar eventually but not by winning a race. Warren, North and Fellini were given honorary awards. Ryder shared a special award for the effects in *Spawn of the North*.
+
+## Is it really bad luck?
+
+If every nominee had the same chance, Warren had about a 2% chance of losing all 17 times. That sounds almost impossibly unlucky.
+
+However, a lot of people get nominated over and over. There are 155 people with at least 10 nominations. If winners were drawn out of a hat, you'd expect about 10 of them to have no wins. The real number is 15. So it's a little more than chance would give you, but not by much. Somebody was always going to be Diane Warren.
+
+## The cruelest night
+
+My vote for the single worst night goes to Greg P. Russell, a sound mixer with 16 losses. In 2017, he was nominated for a 17th time, for *13 Hours: The Secret Soldiers of Benghazi*. The day before the ceremony, the Academy announced it was taking the nomination back, saying he had broken its rules against lobbying voters by phone.
+
+The award that night went to Kevin O'Connell for *Hacksaw Ridge*. O'Connell had lost 20 times before that, and 12 of those losses were on films he and Russell were nominated for together.
+
+## The unluckiest actors
+
+Peter O'Toole and Glenn Close are tied at eight acting nominations and no wins. O'Toole was given an honorary Oscar in 2003, then was nominated once more and lost again. Close still hasn't won an Oscar.
+
+If you're wondering whether all that losing makes voters more likely to pick someone, I looked at that in [the overdue experiment](overdue.qmd). It might help a little.
+
+## The unluckiest films
+
+```{python}
+rows = ["| Year | Film | Nominations |", "|:---|:------|--:|"]
+for row in films.itertuples():
+    rows.append(f"| {row.year} | {row.film} | {row.nominations} |")
+Markdown("\n".join(rows))
+```
+
+Seven films have had at least 10 nominations and gone home with nothing. Martin Scorsese directed three of them: *Gangs of New York*, *The Irishman* and *Killers of the Flower Moon*. *The Color Purple* had 11 nominations, but Steven Spielberg wasn't nominated for directing it.
+
+## Sometimes the luck turns
+
+```{python}
+rows = ["| Losses | Name | First win |", "|--:|:------|:------|"]
+for row in waits[waits["losses"] >= 11].itertuples():
+    rows.append(f"| {row.losses} | {row.person} | *{row.won_for}* ({row.won_year}) |")
+Markdown("\n".join(rows))
+```
+
+These are the people who lost the most times before they finally won. Paul Thomas Anderson joined the list in 2026, when he won three Oscars in one night for *One Battle after Another*. Victor Young's story is sadder. The composer lost 20 times and won in 1957, a few months after he died.
+
+The longest wait belongs to Julia Reichert, a documentary filmmaker who was first nominated in 1978 and won 42 years later for *American Factory*. Henry Fonda waited 41 years, from *The Grapes of Wrath* to *On Golden Pond*.
+
+## So, who's the unluckiest?
+
+By the numbers, it's Diane Warren. If you don't count anyone with an honorary Oscar, it's Greg P. Russell.
+
+## How I counted
+
+- A loss is any nomination in a regular category that didn't win. Honorary, special, and scientific and technical awards don't count as wins.
+- Every category counts, including awards shared by a team. If four people are nominated for sound on one film, that's a nomination for each of them.
+- *La Strada* and three other Fellini films won for best foreign language film, but the Academy gives that award to the country and not the director.
+- I left out nominations that the Academy took back, so Russell has 16 and not 17.
+- For the odds, I gave every nominee in a race the same chance and treated each race separately. Real races aren't that even.
+- Someone can have two nominations in the same race, which counts as two losses.
+- Years are when the ceremony was held.

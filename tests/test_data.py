@@ -9,13 +9,24 @@ import pytest
 from oscar_patterns.data import (
     RAW_FILE,
     acting_history,
+    award_matches_table,
     ceremony_year,
+    featured_matches_table,
     film_totals,
+    load_honorary_ids,
     load_nominations,
+    long_waits_table,
+    matching_awards,
     most_nominated_table,
     overdue_groups_table,
     overdue_nominees_table,
+    people_history,
+    people_records,
+    picture_crafts_table,
     picture_director_table,
+    picture_pairs_table,
+    winless_films_table,
+    winless_people_table,
 )
 
 COLUMNS = "Ceremony Year Class CanonicalCategory Category Film FilmId Name Winner Note"
@@ -24,6 +35,13 @@ PUBLIC_TABLE = Path("data/public/most-nominated.csv")
 SPLIT_TABLE = Path("data/public/picture-director.csv")
 OVERDUE_GROUPS = Path("data/public/overdue-groups.csv")
 OVERDUE_NOMINEES = Path("data/public/overdue-nominees.csv")
+PAIRS_TABLE = Path("data/public/picture-pairs.csv")
+MATCHES_TABLE = Path("data/public/award-matches.csv")
+FEATURED_TABLE = Path("data/public/featured-matches.csv")
+WINLESS_PEOPLE = Path("data/public/winless-people.csv")
+WINLESS_FILMS = Path("data/public/winless-films.csv")
+LONG_WAITS = Path("data/public/long-waits.csv")
+CRAFTS_TABLE = Path("data/public/picture-crafts.csv")
 needs_raw = pytest.mark.skipif(not RAW_FILE.exists(), reason="raw data is private")
 
 
@@ -284,11 +302,329 @@ def test_overdue_findings_match_the_tables():
     assert (since_2020.sum(), len(since_2020)) == (0, 6)
 
 
-def test_homepage_tips_match_the_tables():
-    """index.qmd quotes these counts in its Oscar pool tips."""
+def test_homepage_strategies_match_the_tables():
+    """index.qmd quotes these counts in its Oscar pool strategies."""
     winners = pd.read_csv(SPLIT_TABLE)
     recent = winners[winners["year"] >= 2010]
     for rows, nominated, matched in [(winners, 92, 71), (recent, 14, 11)]:
         assert rows["picture_nominated_for_director"].sum() == nominated
         assert (~rows["split"]).sum() == matched
     assert (len(winners), len(recent)) == (98, 17)
+
+
+def test_pairs_count_split_awards_and_shared_nominations(tmp_path):
+    rows = [
+        "1\t2000\tTitle\tBEST PICTURE\tBEST PICTURE\tA\ttt1\tP\tTrue\t",
+        "1\t2000\tProduction\tCINEMATOGRAPHY (Color)\tC\tB\ttt2\tN\tTrue\t",
+        "1\t2000\tProduction\tCINEMATOGRAPHY (Black-and-White)\tC\tA\ttt1\tN\tTrue\t",
+        "1\t2000\tActing\tACTOR IN A LEADING ROLE\tACTOR\tB|A\ttt2|tt1\tN\t\t",
+        "1\t2000\tWriting\tWRITING (Original Story)\tW\tA\ttt1\tN\tTrue\t",
+    ]
+    path = tmp_path / "sample.tsv"
+    path.write_text("\n".join(["\t".join(COLUMNS.split()), *rows]), encoding="utf-8")
+    pairs = picture_pairs_table(load_nominations(path)).set_index("award")
+    assert pairs.index.tolist() == ["Acting", "Cinematography"]
+    assert pairs["nominated"].tolist() == [True, True]
+    assert pairs["won"].tolist() == [False, True]
+
+
+@needs_raw
+def test_pairs_table_is_current():
+    built = picture_pairs_table(load_nominations())
+    published = pd.read_csv(PAIRS_TABLE)
+    assert built.to_dict("list") == published.to_dict("list")
+
+
+def test_pairs_findings_match_the_table():
+    """The picture-pairs page and index.qmd quote these counts in their prose."""
+    table = pd.read_csv(PAIRS_TABLE)
+
+    def count(award, column, first, last=2026):
+        rows = table[(table["award"] == award) & table["year"].between(first, last)]
+        return rows[column].sum(), len(rows)
+
+    assert count("Director", "won", 1929) == (71, 98)
+    assert count("Screenplay", "won", 1929) == (64, 98)
+    assert count("Director", "won", 2010) == (11, 17)
+    assert count("Screenplay", "won", 2010) == (13, 17)
+    assert count("Director", "won", 1981) == (34, 46)
+    assert count("Screenplay", "won", 1981) == (34, 46)
+    assert count("Screenplay", "nominated", 1981) == (45, 46)
+    assert count("Film Editing", "nominated", 1981) == (43, 46)
+    assert count("Film Editing", "won", 1981) == (20, 46)
+
+    # Not every award existed at every early ceremony, so stick to 1981 onward.
+    recent = table[table["year"] >= 1981]
+    wins = recent.pivot(index="year", columns="award", values="won")
+    neither = wins[~wins["Director"] & ~wins["Screenplay"]]
+    assert neither.index.tolist() == [2001, 2003]
+    crafts = ["Cinematography", "Production Design", "Costume Design", "Score", "Sound"]
+    swept = wins[crafts].sum(axis=1)
+    assert ((swept.loc[:2009] >= 3).sum(), len(swept.loc[:2009])) == (12, 29)
+    assert swept[swept == 5].index.tolist() == [1988, 1997, 1998]
+    assert swept.loc[2010:].max() == 2
+    assert (swept.loc[2010:] == 0).sum() == 12
+
+
+@needs_raw
+def test_pairs_seen_from_the_other_award():
+    """The picture-pairs page quotes these; its table can't reproduce them."""
+    rows = load_nominations()
+    rows = rows[rows["won"] & (rows["ceremony_year"] >= 1981)]
+    category = rows["CanonicalCategory"]
+
+    def winners(kind):
+        found = rows[category.str.contains(kind, regex=False)]
+        return set(zip(found["ceremony_year"], found["Film"]))
+
+    picture, director = winners("BEST PICTURE"), winners("DIRECTING")
+    screenplay = winners("Screenplay")
+    recent = {pair for pair in screenplay if pair[0] >= 2010}
+    assert (len(recent & picture), len(recent)) == (13, 34)
+    kinds = [winners(kind) & recent & picture for kind in ("Original", "Adapted")]
+    assert [len(kind) for kind in kinds] == [8, 5]
+    both = director & screenplay
+    assert (len(both & picture), len(both)) == (24, 27)
+    assert {film for _, film in both - picture} == {
+        "Traffic",
+        "The Pianist",
+        "Brokeback Mountain",
+    }
+
+
+def test_matching_awards_compare_winners_and_fields(tmp_path):
+    rows = [
+        # Ceremony 60 was held in 1988. A wins Picture and Sound; B wins Score.
+        "60\t1987\tTitle\tBEST PICTURE\tBEST PICTURE\tA\ttt1\tP\tTrue\t",
+        "60\t1987\tTitle\tBEST PICTURE\tBEST PICTURE\tB\ttt2\tP\t\t",
+        "60\t1987\tProduction\tSOUND MIXING\tSOUND\tA\ttt1\tN\tTrue\t",
+        "60\t1987\tProduction\tSOUND MIXING\tSOUND\tC\ttt3\tN\t\t",
+        "60\t1987\tMusic\tMUSIC (Original Score)\tMUSIC\tB\ttt2\tN\tTrue\t",
+        "60\t1987\tMusic\tMUSIC (Original Score)\tMUSIC\tC\ttt3\tN\t\t",
+    ]
+    path = tmp_path / "sample.tsv"
+    path.write_text("\n".join(["\t".join(COLUMNS.split()), *rows]), encoding="utf-8")
+    pairs = matching_awards(load_nominations(path)).set_index(["first", "second"])
+    sound = pairs.loc[("Best Picture", "Sound")]
+    assert (sound["match"], sound["film"], sound["by_chance"]) == (True, "A", 0.25)
+    score = pairs.loc[("Best Picture", "Score")]
+    assert not score["match"]
+    # B won Score and was up for Picture; A wasn't up for Score.
+    assert score["second_up_for_first"] and not score["first_up_for_second"]
+    assert not score["picture_won_neither"]
+
+
+@needs_raw
+def test_match_tables_are_current():
+    nominations = load_nominations()
+    built = award_matches_table(nominations)
+    assert built.to_dict("list") == pd.read_csv(MATCHES_TABLE).to_dict("list")
+    built = featured_matches_table(nominations)
+    published = pd.read_csv(FEATURED_TABLE, keep_default_na=False)
+    assert built.to_dict("list") == published.to_dict("list")
+
+
+@needs_raw
+def test_named_matches():
+    """The award-matches page names these films."""
+    pairs = matching_awards(load_nominations())
+    pairs = pairs[pairs["match"]].set_index(["first", "second"])
+
+    def films(first, second):
+        return pairs.loc[[(first, second)], "film"].tolist()
+
+    assert films("Best Actor", "Best Actress") == [
+        "On Golden Pond",
+        "The Silence of the Lambs",
+        "As Good as It Gets",
+    ]
+    assert films("Best Actor", "Supporting Actress") == ["My Left Foot"]
+    makeup = films("Best Actress", "Makeup and Hairstyling")
+    assert len(makeup) == 5
+    assert {"The Iron Lady", "The Eyes of Tammy Faye", "Poor Things"} <= set(makeup)
+    effects = pairs.loc[[("Cinematography", "Visual Effects")]]
+    assert {"Gravity", "Life of Pi", "Dune"} <= set(effects["film"])
+    assert effects["year"].max() == 2022
+
+
+def test_match_findings_match_the_tables():
+    """The award-matches page and index.qmd quote these counts in their prose."""
+    table = pd.read_csv(MATCHES_TABLE)
+    assert len(table) == 135
+    assert round(table["matches"].sum() / table["ceremonies"].sum(), 2) == 0.15
+    top = table.head(3)
+    assert list(zip(top["first"], top["second"], top["matches"])) == [
+        ("Best Picture", "Director", 34),
+        ("Production Design", "Costume Design", 25),
+        ("Film Editing", "Sound", 24),
+    ]
+    assert (top["ceremonies"] == 46).all()
+    chance = (table["by_chance"] / table["ceremonies"]).head(10).round(2)
+    assert (chance.min(), chance.max()) == (0.08, 0.13)
+
+    pairs = table.set_index(["first", "second"])
+    design = pairs.loc[("Production Design", "Costume Design")]
+    sound = pairs.loc[("Film Editing", "Sound")]
+    without = ["matches_without_picture", "ceremonies_without_picture"]
+    assert design[without].tolist() == [17, 32]
+    assert sound[without].tolist() == [15, 23]
+    assert design["second_up_for_first"] == 37
+    assert sound["second_up_for_first"] == 35
+    assert (sound["matches_since_2010"], sound["ceremonies_since_2010"]) == (9, 17)
+    assert pairs.loc[("Cinematography", "Production Design"), "matches"] == 18
+    effects = pairs.loc[("Cinematography", "Visual Effects")]
+    assert (effects["matches"], effects["matches_since_2010"]) == (10, 8)
+
+    films = pd.read_csv(FEATURED_TABLE, keep_default_na=False).set_index("year") != ""
+    design, sound = films.iloc[:, 0], films.iloc[:, 1]
+    assert design.loc[2024:].tolist() == [True] * 3 and not design.loc[2023]
+    assert (sound.loc[2014:2022].sum(), sound.loc[2023:].sum()) == (8, 0)
+
+
+def test_people_records_count_shared_nominations_and_waits():
+    rows = [
+        (1, "SOUND", "nm1|nm2|co9", "Ann|Bea|Studio", "A", False),
+        (1, "SOUND", "nm3", "Cal", "B", True),
+        (2, "SOUND", "nm1", "Ann", "C", True),
+        (2, "SOUND", "nm2", "Bea", "D", False),
+        (3, "SOUND", "nm1", "Ann", "E", False),
+        (3, "SOUND", "nm3", "Cal", "F", True),
+    ]
+    columns = ["Ceremony", "CanonicalCategory", "NomineeIds", "Nominees", "Film", "won"]
+    nominations = pd.DataFrame(rows, columns=columns)
+    nominations["ceremony_year"] = nominations["Ceremony"] + 2000
+    records = people_records(nominations).set_index("person")
+    assert records["nominations"].to_dict() == {"Ann": 3, "Bea": 2, "Cal": 2}
+    assert records.loc["Bea", "chance_winless"] == 0.25
+    winless = winless_people_table(nominations, {"nm2"}, minimum=1)
+    assert winless[["person", "honorary"]].to_numpy().tolist() == [["Bea", True]]
+    # Ann's loss after her win isn't part of the wait.
+    waits = long_waits_table(nominations, minimum=1)
+    assert waits[["person", "losses", "won_for"]].to_numpy().tolist() == [
+        ["Ann", 1, "C"]
+    ]
+
+
+@needs_raw
+def test_luck_tables_are_current():
+    nominations = load_nominations()
+    for built, path in [
+        (winless_people_table(nominations, load_honorary_ids()), WINLESS_PEOPLE),
+        (winless_films_table(nominations), WINLESS_FILMS),
+        (long_waits_table(nominations), LONG_WAITS),
+    ]:
+        assert built.to_dict("list") == pd.read_csv(path).to_dict("list")
+
+
+@needs_raw
+def test_luck_findings_from_the_raw_file():
+    """The worst-luck page quotes these; its tables can't reproduce them."""
+    nominations = load_nominations()
+    records = people_records(nominations)
+    regulars = records[records["nominations"] >= 10]
+    assert (len(regulars), (regulars["wins"] == 0).sum()) == (155, 15)
+    assert round(regulars["chance_winless"].sum()) == 10
+
+    people = people_history(nominations)
+    by_name = {name: rows for name, rows in people.groupby("person")}
+    films = {
+        name: set(zip(by_name[name]["Ceremony"], by_name[name]["Film"]))
+        for name in ["Kevin O'Connell", "Greg P. Russell"]
+    }
+    assert len(films["Kevin O'Connell"] & films["Greg P. Russell"]) == 12
+
+    anderson = by_name["Paul Thomas Anderson"]
+    assert anderson[anderson["won"]]["ceremony_year"].tolist() == [2026] * 3
+    wins = people[people["won"]].groupby("id")["ceremony_year"].min()
+    waits = (wins - people.groupby("id")["ceremony_year"].min()).nlargest(2)
+    assert waits.tolist() == [42, 41]
+    assert records.loc[waits.index, "person"].tolist() == [
+        "Julia Reichert",
+        "Henry Fonda",
+    ]
+
+
+def test_luck_findings_match_the_tables():
+    """The worst-luck page and index.qmd quote these counts in their prose."""
+    people = pd.read_csv(WINLESS_PEOPLE)
+    top = people[people["nominations"] >= 12]
+    assert len(top) == 10
+    assert people["person"].head(2).tolist() == ["Diane Warren", "Greg P. Russell"]
+    assert people["nominations"].head(3).tolist() == [17, 16, 15]
+    assert round(people["chance_winless"][0], 2) == 0.02
+    assert set(top[top["honorary"]]["person"]) == {
+        "Diane Warren",
+        "Alex North",
+        "Loren L. Ryder",
+        "Federico Fellini",
+    }
+    films = pd.read_csv(WINLESS_FILMS)
+    assert len(films) == 7
+    assert films[films["nominations"] == 11]["film"].tolist() == [
+        "The Turning Point",
+        "The Color Purple",
+    ]
+    waits = pd.read_csv(LONG_WAITS).set_index("person")
+    assert waits["losses"].head(2).to_dict() == {
+        "Victor Young": 20,
+        "Kevin O'Connell": 20,
+    }
+
+
+def test_picture_crafts_split_major_and_craft_nominations(tmp_path):
+    rows = [
+        "60\t1987\tTitle\tBEST PICTURE\tBEST PICTURE\tA\ttt1\tP\tTrue\t",
+        "60\t1987\tTitle\tBEST PICTURE\tBEST PICTURE\tB\ttt2\tP\t\t",
+        "60\t1987\tDirecting\tDIRECTING\tDIRECTING\tA\ttt1\tD\t\t",
+        "60\t1987\tActing\tACTRESS IN A LEADING ROLE\tACTRESS\tA\ttt1\tN\t\t",
+        "60\t1987\tProduction\tFILM EDITING\tEDITING\tA\ttt1\tE\tTrue\t",
+        "60\t1987\tProduction\tCASTING\tCASTING\tA\ttt1\tC\t\t",
+        "60\t1987\tProduction\tVISUAL EFFECTS\tEFFECTS\tC\ttt3\tV\tTrue\t",
+    ]
+    path = tmp_path / "sample.tsv"
+    path.write_text("\n".join(["\t".join(COLUMNS.split()), *rows]), encoding="utf-8")
+    table = picture_crafts_table(load_nominations(path)).set_index("film")
+    # C isn't up for Best Picture, and Casting counts for neither side.
+    assert table.index.tolist() == ["A", "B"]
+    counts = ["nominations", "oscars", "major", "craft", "editing", "acting", "field"]
+    assert table.loc["A", counts].tolist() == [5, 2, 2, 1, 1, 1, 2]
+    assert table.loc["A", "won"] and not table.loc["B", "won"]
+
+
+@needs_raw
+def test_crafts_table_is_current():
+    built = picture_crafts_table(load_nominations())
+    assert built.to_dict("list") == pd.read_csv(CRAFTS_TABLE).to_dict("list")
+
+
+def test_craft_findings_match_the_table():
+    """The craft-heavy page and index.qmd quote these counts in their prose."""
+    table = pd.read_csv(CRAFTS_TABLE)
+    table["even_odds"] = 1 / table["field"]
+    table["heavy"] = table["craft"] > table["major"]
+    table["no_actors"] = table["acting"] == 0
+    before, since = table[table["year"] < 2010], table[table["year"] >= 2010]
+
+    def tally(rows):
+        return rows["won"].sum(), len(rows), round(rows["even_odds"].sum())
+
+    assert tally(before[before["heavy"]]) == (16, 50, 10)
+    assert tally(since[since["heavy"]]) == (6, 65, 7)
+    assert tally(before[before["major"] > before["craft"]]) == (9, 77, 15)
+    assert tally(since[since["major"] > since["craft"]]) == (10, 82, 9)
+    assert tally(since[since["heavy"] & since["no_actors"]])[:2] == (0, 26)
+    assert tally(since[since["heavy"] & ~since["no_actors"]]) == (6, 39, 4)
+    assert tally(before[before["no_actors"]]) == (4, 20, 4)
+    assert tally(since[since["no_actors"]]) == (1, 37, 4)
+    winner = since[since["no_actors"] & since["won"]]
+    assert winner["film"].tolist() == ["Parasite"]
+    assert round(before[before["heavy"]]["director"].mean(), 2) == 0.72
+    assert round(since[since["heavy"]]["director"].mean(), 2) == 0.48
+    late = since[since["heavy"] & since["won"] & (since["year"] >= 2019)]
+    assert late["film"].tolist() == ["Oppenheimer"]
+
+    strict = table[table["craft"] - table["editing"] > table["major"]]
+    assert tally(strict[strict["year"] < 2010])[:2] == (12, 39)
+    assert tally(strict[strict["year"] >= 2010])[:2] == (4, 49)
+    oscars = table.set_index("film")["oscars"]
+    assert oscars["Mad Max: Fury Road"] == oscars["Dune"] == 6

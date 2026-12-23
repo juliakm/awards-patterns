@@ -1,0 +1,31 @@
+person,nominations,first_year,last_year,even_odds,chance_winless,honorary
+Diane Warren,17,1988,2026,3.4,0.023,True
+Greg P. Russell,16,1990,2013,3.2,0.028,False
+Alex North,15,1952,1985,3.0,0.035,True
+Roland Anderson,15,1934,1964,3.1,0.03,False
+Thomas Newman,15,1995,2020,3.133,0.029,False
+Loren L. Ryder,14,1938,1957,1.628,0.174,True
+Dan Sudick,13,2004,2023,3.0,0.032,False
+George Folsey,13,1934,1964,3.267,0.02,False
+Bradley Cooper,12,2013,2024,1.961,0.116,False
+Federico Fellini,12,1947,1977,2.4,0.069,True
+Rick Kline,11,1984,2006,2.2,0.086,False
+Anna Behlmer,10,1996,2010,2.0,0.107,False
+John O. Aalberg,10,1937,1955,1.389,0.214,False
+Walter Lantz,10,1934,1956,2.036,0.098,True
+Walter Scharf,10,1942,1973,1.259,0.253,False
+Frank A. Montaño,9,1993,2019,1.8,0.134,False
+Howard Bristol,9,1942,1969,1.5,0.192,False
+Ingmar Bergman,9,1960,1984,1.8,0.134,False
+James Newton Howard,9,1992,2021,1.8,0.134,False
+Ren Klyce,9,2000,2021,1.933,0.112,False
+Stanley Kramer,9,1953,1968,1.8,0.134,False
+Wylie Stateman,9,1990,2020,2.267,0.07,False
+Daniel J. Bloomberg,8,1943,1953,1.308,0.224,True
+Elmer Raguse,8,1937,1942,0.78,0.44,False
+Glenn Close,8,1983,2021,1.6,0.168,False
+Jack Otterson,8,1937,1943,0.868,0.396,False
+Kathleen Kennedy,8,1983,2013,1.422,0.207,False
+Mack David,8,1951,1967,1.6,0.168,False
+Peter O'Toole,8,1963,2007,1.6,0.168,True
+Robert Emmett Dolan,8,1942,1948,0.927,0.368,False

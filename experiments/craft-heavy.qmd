@@ -1,0 +1,116 @@
+---
+title: "Do films with mostly craft nominations struggle to win Best Picture?"
+description: "They used to have an edge, and now they're about average. The ones without any acting nominees are the ones that struggle."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+table = pd.read_csv("../data/public/picture-crafts.csv")
+table["share"] = table["craft"] / (table["craft"] + table["major"])
+```
+
+*Mad Max: Fury Road* won six Oscars. So did *Dune*. Neither won Best Picture. Both got most of their nominations for crafts, like sound, editing and production design.
+
+There's a theory that this kind of film can't win anymore. Best Picture uses a ranked ballot, so the idea is that it favors films that most voters like over films that mostly impress people for how they're made.
+
+The numbers only back up part of that. Since 2010, films with mostly craft nominations have won Best Picture 6 times out of 65. If every nominee had the same chance, you'd expect about 7. That's not a struggle, but it is a comedown. From 1981 through 2009, they won 16 times out of 50, when you'd expect 10.
+
+```{python}
+#| fig-alt: "Dot chart of every Best Picture nominee from 1981 through 2026, placed by the share of its nominations that were for crafts, with winners highlighted. Before 2010, most winners sit above the halfway line. Since 2010, winners are spread on both sides, with more below the line, and none are near the top."
+fig = go.Figure()
+for won, title, color, size in [
+    (False, "Nominee", "#cfc3ab", 7),
+    (True, "Winner", "#a3472f", 10),
+]:
+    rows = table[table["won"] == won]
+    fig.add_trace(
+        go.Scatter(
+            x=rows["year"],
+            y=rows["share"],
+            mode="markers",
+            name=title,
+            marker={
+                "color": color,
+                "size": size,
+                "line": {"color": "#fdf9ef", "width": 1},
+            },
+            customdata=rows[["film", "craft", "major"]],
+            hovertemplate=(
+                "%{customdata[0]} (%{x})<br>%{customdata[1]} craft, "
+                "%{customdata[2]} major<extra></extra>"
+            ),
+        )
+    )
+fig.add_hline(y=0.5, line_dash="dot", line_color="#665d52", layer="below")
+fig.add_vline(x=2009.5, line_dash="dot", line_color="#665d52", layer="below")
+fig.add_annotation(
+    x=2009.5, y=1, yref="paper", yanchor="bottom", text="Bigger field", showarrow=False
+)
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=460,
+    margin={"l": 60, "r": 10, "t": 70, "b": 45},
+    legend={"orientation": "h", "y": 1.08, "yanchor": "bottom", "x": 0},
+)
+fig.update_xaxes(range=[1979.5, 2027.5], dtick=10, tick0=1980, showgrid=False)
+fig.update_yaxes(
+    title="Share for crafts", tickformat=".0%", range=[-0.05, 1.05], dtick=0.25,
+    zeroline=False,
+)
+fig.show(config={"displayModeBar": False})
+```
+
+Anything above the middle line had more craft nominations than major ones. By "major," I mean directing, writing and acting.
+
+## What changed?
+
+In the 1980s, 1990s and 2000s, a film with a pile of craft nominations was a good bet. *Out of Africa*, *Titanic* and *Gladiator* all fit. Films with mostly major nominations had it harder and won only 9 times out of 77, when you'd expect about 15.
+
+Since 2010, that gap is gone. Films with mostly major nominations have won 10 times out of 82, close to the 9 you'd expect. *Oppenheimer* is the only craft-heavy winner in the last eight years.
+
+The ranked ballot might be part of it, but it arrived at the same ceremony as a bigger Best Picture field, so I can't separate the two. The bigger field probably matters, since it makes room for popular, well-made films that aren't serious contenders. Before 2010, 72% of the craft-heavy nominees were also up for Best Director. Since then, 48% have been.
+
+## Look for the actors
+
+There is one group that does struggle: craft-heavy films with no acting nominees. Since 2010, there have been 26 of them, and none has won Best Picture.
+
+```{python}
+stuck = table[
+    (table["year"] >= 2010) & (table["craft"] > table["major"]) & (table["acting"] == 0)
+]
+stuck = stuck[stuck["nominations"] >= 8].sort_values("year")
+rows = ["| Year | Film | Nominations | Oscars |", "|:---|:------|--:|--:|"]
+for row in stuck.itertuples():
+    rows.append(f"| {row.year} | {row.film} | {row.nominations} | {row.oscars} |")
+Markdown("\n".join(rows))
+```
+
+Those are the ones with at least eight nominations. They didn't go home empty-handed, but the big prize went to something else every time.
+
+Craft-heavy films that did have an acting nominee won 6 times out of 39, a little better than the 4 you'd expect.
+
+It isn't only a craft problem either. Out of all 37 Best Picture nominees with no acting nominees since 2010, *Parasite* is the only winner. You'd expect about 4. That's new too. From 1981 through 2009, films like *Braveheart* and *Slumdog Millionaire* won 4 times out of 20, which is exactly what you'd expect.
+
+I'd treat this as a strong hint and not a rule. Going 0 for 26 could still happen by luck, about 4% of the time, and I found this pattern by looking around in the data.
+
+## So, do they struggle?
+
+Not because of the craft nominations. A film like *Oppenheimer* can lead with crafts and still win. If you're filling out an Oscar pool, don't worry about how many craft nominations your Best Picture pick has. Check whether any of its actors were nominated.
+
+## How I counted
+
+- Crafts are editing, cinematography, production design, costume design, makeup, music, sound and visual effects. Major awards are directing, writing and acting.
+- "Mostly craft" means more craft nominations than major ones. I decided on that before looking at the results.
+- Film Editing could go either way, since it's so closely tied to Best Picture. Leaving it out doesn't change much: craft-heavy films won 12 times out of 39 before 2010 and 4 times out of 49 since.
+- The Best Picture nomination itself doesn't count toward either side. Neither do Casting and the awards for animated and international films.
+- The table counts every nomination and Oscar the film got, including those.
+- What you'd expect assumes every Best Picture nominee had the same chance. I adjusted for the number of nominees each year, from 5 to 10.
+- Years are when the ceremony was held, so *Oppenheimer* counts as 2024.
+- I compared 1981 through 2009 with 2010 onward to match the other experiments.

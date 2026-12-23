@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from itertools import combinations
 from pathlib import Path
 
 import pandas as pd
@@ -160,3 +161,269 @@ def overdue_nominees_table(nominations: pd.DataFrame) -> pd.DataFrame:
     }
     overdue = acting.loc[acting["overdue"], list(columns)].rename(columns=columns)
     return overdue.reset_index(drop=True)
+
+
+# Awards compared with Best Picture, as patterns that match the start of a category
+# name. Some awards split by color, genre or script type, so a film can win any of them.
+PAIRED_AWARDS = {
+    "Director": r"DIRECTING",
+    "Screenplay": r"WRITING \((?:Adapted|Original) Screenplay\)",
+    "Acting": r"ACT(?:OR|RESS) IN A ",
+    "Film Editing": r"FILM EDITING",
+    "Cinematography": r"CINEMATOGRAPHY",
+    "Production Design": r"ART DIRECTION",
+    "Costume Design": r"COSTUME DESIGN",
+    "Score": r"MUSIC \(Original (?:Score|Song Score)",
+    "Sound": r"SOUND (?:MIXING|RECORDING)",
+}
+
+
+def picture_pairs_table(nominations: pd.DataFrame) -> pd.DataFrame:
+    """Show which other awards each Best Picture winner was up for and won."""
+    films = nominations.assign(FilmId=nominations["FilmId"].str.split("|"))
+    films = films.explode("FilmId")
+    picture = films[(films["CanonicalCategory"] == "BEST PICTURE") & films["won"]]
+    rows = []
+    for row in picture.sort_values("Ceremony").itertuples():
+        ceremony = films[films["Ceremony"] == row.Ceremony]
+        for award, pattern in PAIRED_AWARDS.items():
+            field = ceremony[ceremony["CanonicalCategory"].str.match(pattern)]
+            if field.empty:
+                continue  # Not every award existed at every ceremony.
+            mine = field[field["FilmId"] == row.FilmId]
+            rows.append(
+                {
+                    "ceremony": row.Ceremony,
+                    "year": row.ceremony_year,
+                    "picture_winner": row.Film,
+                    "award": award,
+                    "nominated": len(mine) > 0,
+                    "won": bool(mine["won"].any()),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+# Feature-film awards still given today that most Best Picture nominees could win.
+MATCHABLE_AWARDS = {
+    "Best Picture": "BEST PICTURE",
+    "Director": "DIRECTING",
+    "Adapted Screenplay": "WRITING (Adapted Screenplay)",
+    "Original Screenplay": "WRITING (Original Screenplay)",
+    "Best Actor": "ACTOR IN A LEADING ROLE",
+    "Best Actress": "ACTRESS IN A LEADING ROLE",
+    "Supporting Actor": "ACTOR IN A SUPPORTING ROLE",
+    "Supporting Actress": "ACTRESS IN A SUPPORTING ROLE",
+    "Film Editing": "FILM EDITING",
+    "Cinematography": "CINEMATOGRAPHY",
+    "Production Design": "ART DIRECTION",
+    "Costume Design": "COSTUME DESIGN",
+    "Makeup and Hairstyling": "MAKEUP AND HAIRSTYLING",
+    "Score": "MUSIC (Original Score)",
+    "Song": "MUSIC (Original Song)",
+    "Sound": "SOUND MIXING",
+    "Visual Effects": "VISUAL EFFECTS",
+}
+MATCHES_START = 1981
+
+
+def matching_awards(nominations: pd.DataFrame) -> pd.DataFrame:
+    """Compare every pair of awards at every ceremony since 1981."""
+    films = nominations[nominations["ceremony_year"] >= MATCHES_START]
+    films = films.assign(FilmId=films["FilmId"].str.split("|")).explode("FilmId")
+    names = films.drop_duplicates("FilmId").set_index("FilmId")["Film"]
+    rows = []
+    for year, ceremony in films.groupby("ceremony_year"):
+        fields = {}
+        for award, category in MATCHABLE_AWARDS.items():
+            field = ceremony[ceremony["CanonicalCategory"] == category]
+            if field["won"].any():
+                winners = set(field.loc[field["won"], "FilmId"])
+                fields[award] = set(field["FilmId"]), winners
+        picture = fields["Best Picture"][1]
+        for first, second in combinations(fields, 2):
+            if (first, second) == ("Adapted Screenplay", "Original Screenplay"):
+                continue  # One film can't be up for both.
+            (up_a, won_a), (up_b, won_b) = fields[first], fields[second]
+            same = won_a & won_b
+            rows.append(
+                {
+                    "year": year,
+                    "first": first,
+                    "second": second,
+                    "match": bool(same),
+                    "film": " / ".join(sorted(names[film] for film in same)),
+                    # How often a random nominee for each award would be the same film.
+                    "by_chance": len(up_a & up_b)
+                    * (len(won_a) * len(won_b))
+                    / (len(up_a) * len(up_b)),
+                    "first_up_for_second": bool(won_a & up_b),
+                    "second_up_for_first": bool(won_b & up_a),
+                    "picture_won_neither": not picture & (won_a | won_b),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def award_matches_table(nominations: pd.DataFrame) -> pd.DataFrame:
+    """Count how often each pair of awards went to the same film."""
+    pairs = matching_awards(nominations)
+    pairs["since_2010"] = pairs["year"] >= 2010
+    pairs["matches_since_2010"] = pairs["match"] & pairs["since_2010"]
+    pairs["matches_without_picture"] = pairs["match"] & pairs["picture_won_neither"]
+    table = pairs.groupby(["first", "second"], as_index=False, sort=False).agg(
+        ceremonies=("match", "size"),
+        matches=("match", "sum"),
+        by_chance=("by_chance", "sum"),
+        first_up_for_second=("first_up_for_second", "sum"),
+        second_up_for_first=("second_up_for_first", "sum"),
+        ceremonies_since_2010=("since_2010", "sum"),
+        matches_since_2010=("matches_since_2010", "sum"),
+        ceremonies_without_picture=("picture_won_neither", "sum"),
+        matches_without_picture=("matches_without_picture", "sum"),
+    )
+    table["by_chance"] = table["by_chance"].round(1)
+    return table.sort_values(
+        "matches", ascending=False, kind="stable", ignore_index=True
+    )
+
+
+FEATURED_MATCHES = [
+    ("Production Design", "Costume Design"),
+    ("Film Editing", "Sound"),
+]
+
+
+def featured_matches_table(nominations: pd.DataFrame) -> pd.DataFrame:
+    """List the films behind the closest craft pairs since 2010."""
+    pairs = matching_awards(nominations)
+    pairs = pairs[pairs["year"] >= 2010].set_index(["first", "second"])
+    columns = {
+        f"{first} + {second}": pairs.loc[(first, second)].set_index("year")["film"]
+        for first, second in FEATURED_MATCHES
+    }
+    return pd.DataFrame(columns).reset_index()
+
+
+def load_honorary_ids(path: Path = RAW_FILE) -> set[str]:
+    """Return the ids of everyone who was given an honorary or special Oscar."""
+    rows = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+    given = rows["CanonicalCategory"].isin(["HONORARY AWARD", "SPECIAL AWARD"])
+    return set(rows.loc[given, "NomineeIds"].str.split("|").explode()) - {""}
+
+
+def people_history(nominations: pd.DataFrame) -> pd.DataFrame:
+    """List each person's nominations, one row per person per nomination."""
+    race = nominations.groupby(["Ceremony", "CanonicalCategory"])["won"]
+    people = nominations.assign(
+        even_odds=race.transform("sum") / race.transform("size"),
+        id=nominations["NomineeIds"].str.split("|"),
+        person=nominations["Nominees"].str.split("|"),
+    ).explode(["id", "person"])
+    # Studios and countries have other prefixes, and some early nominees have no id.
+    people = people[people["id"].str.startswith("nm")].copy()
+    people["person"] = people["person"].str.strip()
+    people["odds_of_losing"] = 1 - people["even_odds"]
+    return people.sort_values("Ceremony", kind="stable")
+
+
+def people_records(nominations: pd.DataFrame) -> pd.DataFrame:
+    """Total each person's nominations, wins and odds of never winning."""
+    return (
+        people_history(nominations)
+        .groupby("id")
+        .agg(
+            person=("person", "last"),
+            nominations=("won", "size"),
+            wins=("won", "sum"),
+            first_year=("ceremony_year", "min"),
+            last_year=("ceremony_year", "max"),
+            even_odds=("even_odds", "sum"),
+            chance_winless=("odds_of_losing", "prod"),
+        )
+    )
+
+
+def winless_people_table(
+    nominations: pd.DataFrame, honorary: set[str], minimum: int = 8
+) -> pd.DataFrame:
+    """List the people with the most nominations and no competitive win."""
+    records = people_records(nominations)
+    table = records[(records["wins"] == 0) & (records["nominations"] >= minimum)]
+    table = table.assign(honorary=table.index.isin(honorary)).drop(columns="wins")
+    table[["even_odds", "chance_winless"]] = table[
+        ["even_odds", "chance_winless"]
+    ].round(3)
+    return table.sort_values(
+        ["nominations", "person"], ascending=[False, True], ignore_index=True
+    )
+
+
+def winless_films_table(nominations: pd.DataFrame, minimum: int = 10) -> pd.DataFrame:
+    """List the films with the most nominations and no wins."""
+    films = film_totals(nominations)
+    films = films[(films["wins"] == 0) & (films["nominations"] >= minimum)]
+    films = films.assign(year=films["Ceremony"].map(ceremony_year))
+    return films.sort_values(["nominations", "year"], ascending=[False, True])[
+        ["year", "film", "nominations"]
+    ].reset_index(drop=True)
+
+
+def long_waits_table(nominations: pd.DataFrame, minimum: int = 8) -> pd.DataFrame:
+    """List the people who lost most often before their first win."""
+    people = people_history(nominations)
+    wins = people[people["won"]].drop_duplicates("id").set_index("id")
+    people = people.join(wins["ceremony_year"].rename("won_year"), on="id")
+    before = people[people["ceremony_year"] < people["won_year"]]
+    table = before.groupby("id").agg(
+        person=("person", "last"),
+        losses=("won", "size"),
+        first_year=("ceremony_year", "min"),
+        won_year=("won_year", "first"),
+    )
+    table["won_for"] = wins["Film"]
+    table["won_year"] = table["won_year"].astype(int)
+    table = table[table["losses"] >= minimum]
+    return table.sort_values(
+        ["losses", "won_year"], ascending=[False, True], ignore_index=True
+    )
+
+
+MAJOR_PATTERN = r"DIRECTING|WRITING|ACTOR|ACTRESS"
+CRAFT_PATTERN = r"FILM EDITING|CINEMATOGRAPHY|ART DIRECTION|COSTUME DESIGN|MAKEUP|MUSIC|SOUND|VISUAL"
+CRAFT_START = 1981
+
+
+def picture_crafts_table(nominations: pd.DataFrame) -> pd.DataFrame:
+    """Split each Best Picture nominee's other nominations into major and craft."""
+    films = nominations[nominations["ceremony_year"] >= CRAFT_START]
+    category = films["CanonicalCategory"]
+    films = films.assign(
+        FilmId=films["FilmId"].str.split("|"),
+        major=category.str.match(MAJOR_PATTERN),
+        craft=category.str.match(CRAFT_PATTERN),
+        editing=category == "FILM EDITING",
+        director=category == "DIRECTING",
+        acting=films["Class"] == "Acting",
+        picture=category == "BEST PICTURE",
+    )
+    films["picture_won"] = films["picture"] & films["won"]
+    table = (
+        films.explode("FilmId")
+        .groupby(["ceremony_year", "FilmId"])
+        .agg(
+            film=("Film", "first"),
+            nominations=("won", "size"),
+            oscars=("won", "sum"),
+            major=("major", "sum"),
+            craft=("craft", "sum"),
+            editing=("editing", "sum"),
+            director=("director", "any"),
+            acting=("acting", "sum"),
+            picture=("picture", "any"),
+            won=("picture_won", "any"),
+        )
+    )
+    table = table[table.pop("picture")].reset_index()
+    table["field"] = table.groupby("ceremony_year")["film"].transform("size")
+    return table.drop(columns="FilmId").rename(columns={"ceremony_year": "year"})
