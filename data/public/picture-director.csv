@@ -1,0 +1,99 @@
+ceremony,year,picture_winner,director_winner_film,director_winner,picture_nominated_for_director,split
+1,1929,Wings,Two Arabian Knights / 7th Heaven,Lewis Milestone / Frank Borzage,False,True
+2,1930,The Broadway Melody,The Divine Lady,Frank Lloyd,True,True
+3,1930,All Quiet on the Western Front,All Quiet on the Western Front,Lewis Milestone,True,False
+4,1931,Cimarron,Skippy,Norman Taurog,True,True
+5,1932,Grand Hotel,Bad Girl,Frank Borzage,False,True
+6,1934,Cavalcade,Cavalcade,Frank Lloyd,True,False
+7,1935,It Happened One Night,It Happened One Night,Frank Capra,True,False
+8,1936,Mutiny on the Bounty,The Informer,John Ford,True,True
+9,1937,The Great Ziegfeld,Mr. Deeds Goes to Town,Frank Capra,True,True
+10,1938,The Life of Emile Zola,The Awful Truth,Leo McCarey,True,True
+11,1939,You Can't Take It with You,You Can't Take It with You,Frank Capra,True,False
+12,1940,Gone with the Wind,Gone with the Wind,Victor Fleming,True,False
+13,1941,Rebecca,The Grapes of Wrath,John Ford,True,True
+14,1942,How Green Was My Valley,How Green Was My Valley,John Ford,True,False
+15,1943,Mrs. Miniver,Mrs. Miniver,William Wyler,True,False
+16,1944,Casablanca,Casablanca,Michael Curtiz,True,False
+17,1945,Going My Way,Going My Way,Leo McCarey,True,False
+18,1946,The Lost Weekend,The Lost Weekend,Billy Wilder,True,False
+19,1947,The Best Years of Our Lives,The Best Years of Our Lives,William Wyler,True,False
+20,1948,Gentleman's Agreement,Gentleman's Agreement,Elia Kazan,True,False
+21,1949,Hamlet,The Treasure of the Sierra Madre,John Huston,True,True
+22,1950,All the King's Men,A Letter to Three Wives,Joseph L. Mankiewicz,True,True
+23,1951,All about Eve,All about Eve,Joseph L. Mankiewicz,True,False
+24,1952,An American in Paris,A Place in the Sun,George Stevens,True,True
+25,1953,The Greatest Show on Earth,The Quiet Man,John Ford,True,True
+26,1954,From Here to Eternity,From Here to Eternity,Fred Zinnemann,True,False
+27,1955,On the Waterfront,On the Waterfront,Elia Kazan,True,False
+28,1956,Marty,Marty,Delbert Mann,True,False
+29,1957,Around the World in 80 Days,Giant,George Stevens,True,True
+30,1958,The Bridge on the River Kwai,The Bridge on the River Kwai,David Lean,True,False
+31,1959,Gigi,Gigi,Vincente Minnelli,True,False
+32,1960,Ben-Hur,Ben-Hur,William Wyler,True,False
+33,1961,The Apartment,The Apartment,Billy Wilder,True,False
+34,1962,West Side Story,West Side Story,"Robert Wise, Jerome Robbins",True,False
+35,1963,Lawrence of Arabia,Lawrence of Arabia,David Lean,True,False
+36,1964,Tom Jones,Tom Jones,Tony Richardson,True,False
+37,1965,My Fair Lady,My Fair Lady,George Cukor,True,False
+38,1966,The Sound of Music,The Sound of Music,Robert Wise,True,False
+39,1967,A Man for All Seasons,A Man for All Seasons,Fred Zinnemann,True,False
+40,1968,In the Heat of the Night,The Graduate,Mike Nichols,True,True
+41,1969,Oliver!,Oliver!,Carol Reed,True,False
+42,1970,Midnight Cowboy,Midnight Cowboy,John Schlesinger,True,False
+43,1971,Patton,Patton,Franklin J. Schaffner,True,False
+44,1972,The French Connection,The French Connection,William Friedkin,True,False
+45,1973,The Godfather,Cabaret,Bob Fosse,True,True
+46,1974,The Sting,The Sting,George Roy Hill,True,False
+47,1975,The Godfather Part II,The Godfather Part II,Francis Ford Coppola,True,False
+48,1976,One Flew over the Cuckoo's Nest,One Flew over the Cuckoo's Nest,Milos Forman,True,False
+49,1977,Rocky,Rocky,John G. Avildsen,True,False
+50,1978,Annie Hall,Annie Hall,Woody Allen,True,False
+51,1979,The Deer Hunter,The Deer Hunter,Michael Cimino,True,False
+52,1980,Kramer vs. Kramer,Kramer vs. Kramer,Robert Benton,True,False
+53,1981,Ordinary People,Ordinary People,Robert Redford,True,False
+54,1982,Chariots of Fire,Reds,Warren Beatty,True,True
+55,1983,Gandhi,Gandhi,Richard Attenborough,True,False
+56,1984,Terms of Endearment,Terms of Endearment,James L. Brooks,True,False
+57,1985,Amadeus,Amadeus,Milos Forman,True,False
+58,1986,Out of Africa,Out of Africa,Sydney Pollack,True,False
+59,1987,Platoon,Platoon,Oliver Stone,True,False
+60,1988,The Last Emperor,The Last Emperor,Bernardo Bertolucci,True,False
+61,1989,Rain Man,Rain Man,Barry Levinson,True,False
+62,1990,Driving Miss Daisy,Born on the Fourth of July,Oliver Stone,False,True
+63,1991,Dances With Wolves,Dances With Wolves,Kevin Costner,True,False
+64,1992,The Silence of the Lambs,The Silence of the Lambs,Jonathan Demme,True,False
+65,1993,Unforgiven,Unforgiven,Clint Eastwood,True,False
+66,1994,Schindler's List,Schindler's List,Steven Spielberg,True,False
+67,1995,Forrest Gump,Forrest Gump,Robert Zemeckis,True,False
+68,1996,Braveheart,Braveheart,Mel Gibson,True,False
+69,1997,The English Patient,The English Patient,Anthony Minghella,True,False
+70,1998,Titanic,Titanic,James Cameron,True,False
+71,1999,Shakespeare in Love,Saving Private Ryan,Steven Spielberg,True,True
+72,2000,American Beauty,American Beauty,Sam Mendes,True,False
+73,2001,Gladiator,Traffic,Steven Soderbergh,True,True
+74,2002,A Beautiful Mind,A Beautiful Mind,Ron Howard,True,False
+75,2003,Chicago,The Pianist,Roman Polanski,True,True
+76,2004,The Lord of the Rings: The Return of the King,The Lord of the Rings: The Return of the King,Peter Jackson,True,False
+77,2005,Million Dollar Baby,Million Dollar Baby,Clint Eastwood,True,False
+78,2006,Crash,Brokeback Mountain,Ang Lee,True,True
+79,2007,The Departed,The Departed,Martin Scorsese,True,False
+80,2008,No Country for Old Men,No Country for Old Men,Joel Coen and Ethan Coen,True,False
+81,2009,Slumdog Millionaire,Slumdog Millionaire,Danny Boyle,True,False
+82,2010,The Hurt Locker,The Hurt Locker,Kathryn Bigelow,True,False
+83,2011,The King's Speech,The King's Speech,Tom Hooper,True,False
+84,2012,The Artist,The Artist,Michel Hazanavicius,True,False
+85,2013,Argo,Life of Pi,Ang Lee,False,True
+86,2014,12 Years a Slave,Gravity,Alfonso Cuarón,True,True
+87,2015,Birdman or (The Unexpected Virtue of Ignorance),Birdman or (The Unexpected Virtue of Ignorance),Alejandro G. Iñárritu,True,False
+88,2016,Spotlight,The Revenant,Alejandro G. Iñárritu,True,True
+89,2017,Moonlight,La La Land,Damien Chazelle,True,True
+90,2018,The Shape of Water,The Shape of Water,Guillermo del Toro,True,False
+91,2019,Green Book,Roma,Alfonso Cuarón,False,True
+92,2020,Parasite,Parasite,Bong Joon Ho,True,False
+93,2021,Nomadland,Nomadland,Chloé Zhao,True,False
+94,2022,CODA,The Power of the Dog,Jane Campion,False,True
+95,2023,Everything Everywhere All at Once,Everything Everywhere All at Once,Daniel Kwan and Daniel Scheinert,True,False
+96,2024,Oppenheimer,Oppenheimer,Christopher Nolan,True,False
+97,2025,Anora,Anora,Sean Baker,True,False
+98,2026,One Battle after Another,One Battle after Another,Paul Thomas Anderson,True,False

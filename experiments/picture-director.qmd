@@ -1,0 +1,110 @@
+---
+title: "Are Best Picture and Best Director splitting more often?"
+description: "They did in the 2010s. The two awards have matched every year since 2023."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+table = pd.read_csv("../data/public/picture-director.csv")
+table["decade"] = table["year"] // 10 * 10
+# Two ceremonies were held in 1930, so nudge them apart on the chart.
+table["digit"] = table["year"] % 10 + table["ceremony"].map({2: -0.3, 3: 0.3}).fillna(0)
+```
+
+When predicting Oscar winners, it used to be a given that the Best Picture and Best Director winners would be the same film. Then came *Moonlight* and *La La Land*, *Green Book* and *Roma*, *CODA* and *The Power of the Dog*. Is a split the new normal?
+
+It was for a while. From 1981 through 2009, the two awards went to different films six times in 29 ceremonies. From 2010 through 2026, it happened six times in 17. All six of those came in the 10 ceremonies from 2013 through 2022, and there hasn't been a split since.
+
+```{python}
+#| fig-alt: "Grid of every ceremony from 1929 through 2026, one row per decade. Splits are common in the 1930s, rare from the 1960s through the 1980s, and common again in the 2010s, which had five. The 2020s have one so far."
+fig = go.Figure()
+for split, name, color, symbol in [
+    (True, "Split", "#a3472f", "x"),
+    (False, "Same film won both", "#b3a58c", "circle"),
+]:
+    rows = table[table["split"] == split]
+    fig.add_trace(
+        go.Scatter(
+            x=rows["digit"],
+            y=rows["decade"].astype(str) + "s",
+            mode="markers",
+            name=name,
+            marker={"color": color, "symbol": symbol, "size": 10},
+            customdata=rows[["year", "picture_winner", "director_winner_film"]],
+            hovertemplate=(
+                "%{customdata[0]}<br>Picture: %{customdata[1]}"
+                "<br>Director: %{customdata[2]}<extra></extra>"
+            ),
+        )
+    )
+for decade, count in table.groupby("decade")["split"].sum().items():
+    fig.add_annotation(
+        x=10, y=f"{decade}s", text=str(count), showarrow=False, font={"size": 14}
+    )
+fig.add_annotation(
+    x=10, y=1, yref="paper", yanchor="bottom", text="Splits", showarrow=False
+)
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=460,
+    margin={"l": 60, "r": 20, "t": 50, "b": 50},
+    legend={"orientation": "h", "y": 1.14},
+)
+fig.update_xaxes(
+    title="Last digit of the ceremony year",
+    tickvals=list(range(10)),
+    range=[-0.5, 10.5],
+    showgrid=False,
+    zeroline=False,
+)
+fig.update_yaxes(
+    categoryorder="array",
+    categoryarray=[f"{d}s" for d in sorted(table["decade"].unique(), reverse=True)],
+    showgrid=False,
+)
+fig.show(config={"displayModeBar": False})
+```
+
+The 2010s had five splits, the most of any decade since the 1930s. The quiet stretch before that is just as striking: from 1958 through 1998, the awards split only four times in 41 ceremonies.
+
+## Every split since 1999
+
+```{python}
+recent = table[table["split"] & (table["year"] >= 1999)]
+rows = [
+    "| Year | Best Picture | Best Director | Also up for Director? |",
+    "|:---|:------|:------|:---|",
+]
+for row in recent.itertuples():
+    nominated = "Yes" if row.picture_nominated_for_director else "**No**"
+    rows.append(
+        f"| {row.year} | {row.picture_winner} "
+        f"| {row.director_winner_film} ({row.director_winner}) | {nominated} |"
+    )
+Markdown("\n".join(rows))
+```
+
+Three of the last six splits were settled before anyone voted on a winner. *Argo*, *Green Book* and *CODA* weren't nominated for Best Director, so they couldn't win both. In the 81 ceremonies before 2010, only three Best Picture winners had missed out on a directing nomination: *Wings*, *Grand Hotel* and *Driving Miss Daisy*.
+
+## What changed?
+
+Two things changed at the 2010 ceremony. The Best Picture field grew from 5 films to as many as 10, while Best Director stayed at 5, so more Best Picture nominees now go without a directing nomination. Best Picture also went back to a ranked ballot, while Best Director still goes to whoever gets the most votes. A film that a lot of people like can win one, and a film that fewer people love can win the other.
+
+That doesn't explain everything though. Splits were already picking up before the rules changed, with four between 1999 and 2006. And the same rules have been in place for the last four ceremonies, when the awards matched every time.
+
+So splits are more common than they were for most of the Oscars' history, but I wouldn't bet on one every year. With only 17 ceremonies since 2010, a gap this size could be luck.
+
+## How I counted
+
+- A split means the Best Picture winner didn't also win Best Director.
+- Years are when the ceremony was held, so *Moonlight* counts as 2017.
+- The first ceremony gave two directing awards, one for comedy and one for drama. Neither went to *Wings*, so it counts as a split.
+- There were two ceremonies in 1930 and none in 1933. The two 1930 ceremonies sit side by side on the chart.
+- I compared 1981 through 2009 with 2010 onward to match the [most-nominated experiment](most-nominated.qmd). I picked out the other stretches, like 1958 through 1998 and 2013 through 2022, after seeing the data, which makes them look more dramatic.

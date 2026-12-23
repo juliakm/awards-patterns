@@ -73,3 +73,34 @@ def most_nominated_table(nominations: pd.DataFrame) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows)
+
+
+def picture_director_table(nominations: pd.DataFrame) -> pd.DataFrame:
+    """Compare each ceremony's Best Picture winner with its Best Director winner."""
+    picture = nominations[
+        (nominations["CanonicalCategory"] == "BEST PICTURE") & nominations["won"]
+    ]
+    # Ceremony 1 gave separate comedy and drama directing awards. The Assistant
+    # Director award is a different category, so match on the start of the name.
+    directing = nominations[
+        nominations["CanonicalCategory"].str.startswith("DIRECTING")
+    ]
+    rows = []
+    for row in picture.sort_values("Ceremony").itertuples():
+        field = directing[directing["Ceremony"] == row.Ceremony]
+        winners = field[field["won"]]
+        # A few early nominations credit one director for several films.
+        nominated = set(field["FilmId"].str.split("|").explode())
+        won = set(winners["FilmId"].str.split("|").explode())
+        rows.append(
+            {
+                "ceremony": row.Ceremony,
+                "year": row.ceremony_year,
+                "picture_winner": row.Film,
+                "director_winner_film": " / ".join(winners["Film"]),
+                "director_winner": " / ".join(winners["Name"]),
+                "picture_nominated_for_director": row.FilmId in nominated,
+                "split": row.FilmId not in won,
+            }
+        )
+    return pd.DataFrame(rows)
