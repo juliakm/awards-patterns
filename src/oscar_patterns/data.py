@@ -104,3 +104,59 @@ def picture_director_table(nominations: pd.DataFrame) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows)
+
+
+OVERDUE_LOSSES = 3
+
+
+def acting_history(nominations: pd.DataFrame) -> pd.DataFrame:
+    """Add each acting nominee's wins and losses from earlier ceremonies."""
+    acting = nominations[nominations["Class"] == "Acting"].copy()
+    race = ["Ceremony", "CanonicalCategory"]
+    # At ceremony 3 one nomination could cover two films, which the file lists as
+    # two rows. Keep the row that won.
+    acting = acting.sort_values("won", ascending=False, kind="stable")
+    acting = acting.drop_duplicates([*race, "NomineeIds"]).sort_index()
+
+    # Someone can be nominated twice in one year, so add up whole ceremonies.
+    yearly = acting.groupby(["NomineeIds", "Ceremony"])["won"].agg(["size", "sum"])
+    before = yearly.groupby(level="NomineeIds").cumsum() - yearly
+    before["past_wins"] = before["sum"]
+    before["past_losses"] = before["size"] - before["sum"]
+    acting = acting.join(
+        before[["past_wins", "past_losses"]], on=["NomineeIds", "Ceremony"]
+    )
+
+    # What each nominee would win if every name on the ballot had the same chance.
+    odds = acting.groupby(race)["won"]
+    acting["even_odds"] = odds.transform("sum") / odds.transform("size")
+    acting["never_won"] = acting["past_wins"] == 0
+    acting["overdue"] = acting["never_won"] & (acting["past_losses"] >= OVERDUE_LOSSES)
+    return acting
+
+
+def overdue_groups_table(nominations: pd.DataFrame) -> pd.DataFrame:
+    """Count acting wins by how many times the nominee had lost before."""
+    acting = acting_history(nominations)
+    losses = acting["past_losses"].clip(upper=5).astype(str).replace("5", "5+")
+    acting["group"] = losses.where(acting["never_won"], "Already won")
+    grouped = acting.groupby("group", as_index=False)
+    table = grouped.agg(
+        nominations=("won", "size"), wins=("won", "sum"), even_odds=("even_odds", "sum")
+    )
+    table["even_odds"] = table["even_odds"].round(1)
+    return table
+
+
+def overdue_nominees_table(nominations: pd.DataFrame) -> pd.DataFrame:
+    """List every acting nominee with three or more losses and no win."""
+    acting = acting_history(nominations)
+    columns = {
+        "ceremony_year": "year",
+        "Name": "name",
+        "Film": "film",
+        "past_losses": "past_losses",
+        "won": "won",
+    }
+    overdue = acting.loc[acting["overdue"], list(columns)].rename(columns=columns)
+    return overdue.reset_index(drop=True)

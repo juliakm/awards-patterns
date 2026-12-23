@@ -1,0 +1,103 @@
+---
+title: "Is \"overdue\" real, or do voters not care how many times you've lost?"
+description: "Losing helps a little, if at all. Having already won hurts more."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+groups = pd.read_csv("../data/public/overdue-groups.csv").set_index("group")
+overdue = pd.read_csv("../data/public/overdue-nominees.csv")
+```
+
+Every awards season, there will be talk that someone is overdue for an award. Leonardo DiCaprio had lost four times before he finally won for *The Revenant*, and it was easy to believe that voters thought it was his turn. But do voters really care whether it's someone's time to win?
+
+Maybe a little. Acting nominees who had lost at least three times and never won took home the Oscar 26 times out of 96, or 27% of the time. With five names on the ballot, you'd expect about 20%. That works out to seven extra wins in almost a century, which hints at a small boost but could still be luck.
+
+The bigger pattern is how likely people who already have an Oscar are to win again. They won only 55 times out of 374, or 15%. If voters treated everyone the same, they would have won 76 times (20%).
+
+```{python}
+#| fig-alt: "Bar chart of how often acting nominees win, by how many times they had lost before. Rates for nominees who have never won range from 20% to 33% without climbing steadily. Nominees who already have an Oscar win 15% of the time, below the 20% you'd expect."
+order = ["0", "1", "2", "3", "4", "5+", "Already won"]
+labels = ["No losses", "1 loss", "2 losses", "3 losses", "4 losses", "5+ losses"]
+labels.append("Already won")
+data = groups.loc[order]
+rates = data["wins"] / data["nominations"]
+counts = [f"{row.wins} of {row.nominations:,}" for row in data.itertuples()]
+fig = go.Figure(
+    go.Bar(
+        x=rates,
+        y=labels,
+        orientation="h",
+        width=0.6,
+        marker={"color": ["#b3a58c"] * 6 + ["#a3472f"], "cornerradius": 4},
+        customdata=counts,
+        hovertemplate="%{y}: %{x:.0%} (%{customdata})<extra></extra>",
+    )
+)
+fig.add_vline(x=0.2, line_dash="dot", line_color="#665d52")
+# Labels get a background so the 20% line doesn't run through them.
+for label, rate, count in zip(labels, rates, counts):
+    fig.add_annotation(
+        x=rate,
+        y=label,
+        text=f"{rate:.0%} ({count})",
+        xanchor="left",
+        xshift=3,
+        showarrow=False,
+        bgcolor="#fdf9ef",
+        borderpad=1,
+    )
+fig.add_annotation(
+    x=0.2, y=1, yref="paper", yanchor="bottom", text="Even odds: 20%", showarrow=False
+)
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=400,
+    margin={"l": 90, "r": 20, "t": 30, "b": 50},
+)
+fig.update_xaxes(title="Share of nominations that won", tickformat=".0%", range=[0, 0.52])
+fig.update_yaxes(autorange="reversed", showgrid=False)
+fig.show(config={"displayModeBar": False})
+```
+
+If voters were counting losses, the bars would keep getting longer. They don't. Nominees with four losses did best, but they won only eight times. With five or more losses, the odds were right back to 20%.
+
+## Same race, different histories
+
+The clearest test is when both kinds of nominee are up for the same award. That has happened in 58 acting races. The overdue nominees won 19 times out of 65, or 29%. The past winners won 12 times out of 91, or 13%.
+
+Some of the overdue advantage comes from that company. When past winners lose more than their share, everybody else on the ballot wins more. Compared only with other nominees who had never won, overdue nominees would be expected to win about 22 times. They won 26.
+
+## Every overdue winner since 1990
+
+```{python}
+recent = overdue[overdue["won"] & (overdue["year"] >= 1990)]
+rows = ["| Year | Winner | Film | Earlier losses |", "|:---|:------|:------|--:|"]
+for row in recent.itertuples():
+    rows.append(f"| {row.year} | {row.name} | {row.film} | {row.past_losses} |")
+Markdown("\n".join(rows))
+```
+
+No winner has had more earlier losses than Geraldine Page, who lost seven times before winning in 1986 for *The Trip to Bountiful*. Glenn Close and Peter O'Toole have each lost all eight of their nominations. Six overdue nominations have come along since 2020, and all six lost.
+
+## So, is it real?
+
+I'd stop short of calling it a myth, but "overdue" isn't a clear prediction. Even in the best reading, an overdue nominee loses about three times out of four. If you're filling out an Oscar pool, it's more useful to ask who has already won, and lean away from them.
+
+I can't tell you why past winners do worse. Voters may like spreading the awards around. It's also possible that a famous winner can get nominated for a performance that was never likely to win.
+
+## How I counted
+
+- "Overdue" means at least three earlier acting losses and no acting win. I picked three, so the chart shows every step.
+- Only the four acting categories count. Brad Pitt already had an Oscar as a producer when he won for acting in 2020, but he's still overdue here.
+- Losses count nominations, so losing twice in one year counts as two.
+- Even odds means one chance in five in a typical race. A few early races had more or fewer nominees, and I adjusted for that.
+- In 1930, one nomination could cover two films. I counted those once.
+- For the 1930 ceremony that never announced nominees, I counted the names the Academy has on record as being considered.

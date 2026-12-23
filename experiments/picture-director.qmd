@@ -93,11 +93,15 @@ Markdown("\n".join(rows))
 
 Three of the last six splits were settled before anyone voted on a winner. *Argo*, *Green Book* and *CODA* weren't nominated for Best Director, so they couldn't win both. In the 81 ceremonies before 2010, only three Best Picture winners had missed out on a directing nomination: *Wings*, *Grand Hotel* and *Driving Miss Daisy*.
 
+*Argo*, *Green Book* and *CODA* account for nearly all of the increase. When the Best Picture winner was also nominated for Best Director, the awards split 18 times out of 78 (23%) before 2010 and 3 times out of 14 (21%) since. If a film is up for both awards, a split is about as likely as it ever was.
+
 ## What changed?
 
-Two things changed at the 2010 ceremony. The Best Picture field grew from 5 films to as many as 10, while Best Director stayed at 5, so more Best Picture nominees now go without a directing nomination. Best Picture also went back to a ranked ballot, while Best Director still goes to whoever gets the most votes. A film that a lot of people like can win one, and a film that fewer people love can win the other.
+Two things changed at the 2010 ceremony, and the size of the field fits the numbers better. Best Picture grew from 5 films to as many as 10, while Best Director stayed at 5, so more Best Picture nominees now go without a directing nomination. When one of them wins, a split is guaranteed.
 
-That doesn't explain everything though. Splits were already picking up before the rules changed, with four between 1999 and 2006. And the same rules have been in place for the last four ceremonies, when the awards matched every time.
+Best Picture also went back to a ranked ballot, while Best Director still goes to whoever gets the most votes. In theory, a film that a lot of people like can win one, and a film that fewer people love can win the other. But if the ballot were causing splits, I'd expect more of them when a film is up for both awards, and that hasn't happened. With only 14 of those films since 2010, I can't rule it out.
+
+The bigger field doesn't explain everything though. Splits were already picking up before the rules changed, with four between 1999 and 2006. And the same rules have been in place for the last four ceremonies, when the awards matched every time.
 
 So splits are more common than they were for most of the Oscars' history, but I wouldn't bet on one every year. With only 17 ceremonies since 2010, a gap this size could be luck.
 
