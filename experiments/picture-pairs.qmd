@@ -1,0 +1,134 @@
+---
+title: "Which other Oscar goes hand in hand with Best Picture?"
+description: "Best Director, over the full history. Lately, one of the two screenplay awards has been the better match."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+table = pd.read_csv("../data/public/picture-pairs.csv")
+```
+
+Best Picture winners rarely go home with only one Oscar. *Spotlight* won just two, and *The Lord of the Rings: The Return of the King* won 11. So once you've picked a Best Picture, which other award should you expect it to win?
+
+The classic answer is Best Director, and over the full history that's right. The Best Picture winner also won Best Director at 71 of 98 ceremonies, or 72% of the time. Writing came next. There are two screenplay awards, Adapted Screenplay for scripts based on something else, like a book, and Original Screenplay for everything else. A film can only compete for one of them. The Best Picture winner won one or the other at 64 of 98 ceremonies (65%).
+
+Since 2010, directing and writing have traded places. The Best Picture winner took home one of the two screenplay awards 13 times out of 17 (8 for Original and 5 for Adapted) and Best Director 11 times out of 17.
+
+```{python}
+#| fig-alt: "Dot chart of how often Best Picture winners also won nine other awards, comparing 1981 through 2009 with 2010 through 2026. Winning either screenplay award rose from 72% to 76% and any acting award from 59% to 65%. Director fell from 79% to 65% and film editing from 48% to 35%. Score, cinematography, costume design, production design and sound all fell from between 34% and 38% to 18% or less."
+labels = {"Screenplay": "Either screenplay", "Acting": "Any acting award"}
+eras = {}
+for name, first, last in [("before", 1981, 2009), ("since", 2010, 2026)]:
+    rows = table[table["year"].between(first, last)].groupby("award")["won"]
+    eras[name] = pd.DataFrame({"wins": rows.sum(), "of": rows.size()})
+    eras[name]["rate"] = eras[name]["wins"] / eras[name]["of"]
+order = (
+    pd.DataFrame({name: era["rate"] for name, era in eras.items()})
+    .sort_values(["since", "before"], ascending=False)
+    .index
+)
+names = [labels.get(award, award) for award in order]
+before, since = eras["before"].loc[order], eras["since"].loc[order]
+
+fig = go.Figure()
+for name, old, new in zip(names, before["rate"], since["rate"]):
+    fig.add_shape(
+        type="line", x0=old, x1=new, y0=name, y1=name, layer="below",
+        line={"color": "#d8cdb8", "width": 3},
+    )
+for era, title, fill, color, other in [
+    (before, "1981 through 2009", "#fdf9ef", "#b3a58c", since),
+    (since, "2010 through 2026", "#a3472f", "#a3472f", before),
+]:
+    # Put each label on the outside of its pair so the two never collide.
+    sides = era["rate"] > other["rate"]
+    fig.add_trace(
+        go.Scatter(
+            x=era["rate"],
+            y=names,
+            mode="markers+text",
+            cliponaxis=False,
+            name=title,
+            marker={"color": fill, "size": 11, "line": {"width": 3, "color": color}},
+            text=[f"{rate:.0%}" for rate in era["rate"]],
+            textposition=["middle right" if s else "middle left" for s in sides],
+            customdata=era[["wins", "of"]],
+            hovertemplate=(
+                "%{y}: %{customdata[0]} of %{customdata[1]}<extra>" + title + "</extra>"
+            ),
+        )
+    )
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=470,
+    margin={"l": 115, "r": 10, "t": 50, "b": 50},
+    legend={"orientation": "h", "y": 1.13, "x": 0.5, "xanchor": "center"},
+)
+fig.update_xaxes(
+    title="Best Picture winners that also won",
+    tickformat=".0%",
+    range=[-0.14, 1],
+    tickvals=[0, 0.2, 0.4, 0.6, 0.8],
+    zeroline=False,
+)
+fig.update_yaxes(autorange="reversed", showgrid=False)
+fig.show(config={"displayModeBar": False})
+```
+
+There's a catch. With two screenplay awards and only one for directing, twice as many films win for writing each year. The comparison for acting is even looser, with four awards up for grabs.
+
+Look at it from the other direction and Best Director is still the stronger clue. Since 2010, the film that won Best Director went on to win Best Picture 11 times out of 17 (65%). Films that won either screenplay award did it 13 times out of 34 (38%).
+
+## It's almost always one or the other
+
+```{python}
+recent = table[table["year"] >= 2010]
+wins = recent.pivot(index=["year", "picture_winner"], columns="award", values="won")
+rows = ["| Year | Best Picture | Director | Either screenplay |", "|:---|:------|:---|:---|"]
+for (year, film), row in wins.iterrows():
+    film = film.split(" or (")[0]  # Birdman's full title is a mouthful.
+    marks = ["Won" if row[award] else "–" for award in ["Director", "Screenplay"]]
+    rows.append(f"| {year} | {film} | {marks[0]} | {marks[1]} |")
+Markdown("\n".join(rows))
+```
+
+Every Best Picture winner since 2010 has won for its directing, its screenplay or both. The last one to miss out on both was *Chicago* in 2003.
+
+When one film wins for both directing and writing, Best Picture nearly always follows. That has happened 27 times since 1981, and the film won Best Picture 24 times. The exceptions were *Traffic*, *The Pianist* and *Brokeback Mountain*.
+
+## Craft awards have come apart
+
+The biggest change is further down the chart. Best Picture winners used to pick up armfuls of awards for cinematography, production design, costume design, score and sound. From 1981 through 2009, 12 of the 29 winners won at least three of those five. *The Last Emperor*, *The English Patient* and *Titanic* won all five.
+
+Since 2010, no Best Picture winner has won more than two of them, and 12 of the 17 didn't win any.
+
+I can't tell you why from these numbers. Voters may be choosing smaller films for Best Picture and saving the craft awards for bigger ones. These five awards also tend to move together, so this could be one change showing up five times.
+
+## What about Film Editing?
+
+You'll often hear that a film needs a Film Editing nomination to win Best Picture. It does nearly always have one: 43 of the 46 winners since 1981 were nominated. The exceptions were *Ordinary People*, *Birdman* and *CODA*.
+
+But a nomination for one of the screenplay awards is even more common. *Titanic* is the only Best Picture winner since 1981 without one. And being nominated for editing isn't the same as winning it. Only 20 of those 46 films did.
+
+## So, which one is it?
+
+Best Director is still the best single match. But if you're filling out an Oscar pool, pick your Best Picture film for whichever screenplay award it's up for, and think twice before handing it the craft awards.
+
+The gap between screenplay and directing since 2010 is only two films, so I wouldn't read much into which one is ahead. From 1981 through 2026, they're tied at 34 out of 46.
+
+## How I counted
+
+- "Screenplay" means either Adapted or Original Screenplay, whatever they were called at the time. I left out the old award for Best Story, which ended in the 1950s.
+- "Acting" means any of the four acting awards.
+- Some awards used to be split, such as separate prizes for color and black-and-white cinematography. Winning either one counts. Score includes the old awards for song scores and adaptations.
+- Sound means Sound Mixing and the awards that came before and after it. I left out Sound Editing, which was a separate award until 2020.
+- I skipped Best Original Song, Makeup and Hairstyling, Visual Effects and Casting, along with the awards for shorts, documentaries, and animated and international films.
+- Years are when the ceremony was held, so *Chicago* counts as 2003.
+- I compared 1981 through 2009 with 2010 onward to match the [most-nominated](most-nominated.qmd) and [Picture and Director](picture-director.qmd) experiments. I chose the "at least three of those five" cutoff after seeing the data, which makes that change look more dramatic.

@@ -5,27 +5,34 @@ description: "Experiments on Oscar history for movie fans."
 
 Oscar arguments are more fun with numbers, so this site takes the ones fans keep having and checks them against the record.
 
-## Tips for your Oscar pool
+## Oscar pool strategies
+
+Select a strategy to see the numbers behind it.
 
 ::::: {.findings}
 
 ::: {.finding .clear}
 ### Good bets
 
-- Pick one film for both Best Picture and Best Director [The same film won both at 11 of 17 ceremonies since 2010. Be wary of a film that isn't up for Best Director: only three have won Best Picture in that time]{.detail}
-- Lean away from actors who already have an acting Oscar [They win 15% of the time, when you'd expect about 20%]{.detail}
+- <details><summary>Pick one film for both Best Picture and Best Director</summary>[The same film won both at 11 of 17 ceremonies since 2010. Be wary of a film that isn't up for Best Director: only three have won Best Picture in that time]{.detail}</details>
+- <details><summary>Pick your Best Picture film for its screenplay award too</summary>[There are two, Adapted and Original, and a film can only be up for one. The Best Picture winner won one of them at 13 of 17 ceremonies since 2010]{.detail}</details>
+- <details><summary>If your Costume Design pick is also up for Production Design, pick it for both</summary>[When the Costume Design winner was up for both, it won both 25 times out of 37 since 1981]{.detail}</details>
+- <details><summary>Lean away from actors who already have an acting Oscar</summary>[They win 15% of the time, when you'd expect about 20%]{.detail}</details>
 :::
 
 ::: {.finding .iffy}
 ### Use with caution
 
-- Pick the most-nominated film for Best Picture [Won 4 times out of 13 since 2010. Better than a random guess, but it usually loses]{.detail}
+- <details><summary>Pick the most-nominated film for Best Picture</summary>[Won 4 times out of 13 since 2010. Better than a random guess, but it usually loses]{.detail}</details>
+- <details><summary>Pick the same film for Film Editing and Sound</summary>[They matched at 9 of 17 ceremonies since 2010, but not once in the last four]{.detail}</details>
 :::
 
 ::: {.finding .unproven}
 ### Don't count on it
 
-- Pick an actor because they're overdue [They win 27% of the time, when you'd expect about 20%, but it could be luck. More losses don't keep improving the odds]{.detail}
+- <details><summary>Pick an actor because they're overdue</summary>[They win 27% of the time, when you'd expect about 20%, but it could be luck. More losses don't keep improving the odds]{.detail}</details>
+- <details><summary>Expect your Best Picture pick to sweep the craft awards</summary>[Since 2010, 12 of 17 winners didn't win any awards for cinematography, production design, costume design, score or sound]{.detail}</details>
+- <details><summary>Pick a film with no acting nominees for Best Picture</summary>[Since 2010, only one of 37 has won: *Parasite*]{.detail}</details>
 :::
 
 :::::
@@ -44,8 +51,22 @@ They did for a while. The two awards went to different films six times in the 10
 
 Losing helps a little, if at all. Overdue acting nominees won 27% of the time, when you'd expect about 20%. Having already won hurts more: past winners won just 15% of the time.
 
+### [Which other Oscar goes hand in hand with Best Picture?](experiments/picture-pairs.qmd)
+
+Best Director, over the full history. But since 2010, Best Picture winners have won one of the two screenplay awards 13 times out of 17 and Best Director 11 times.
+
+### [Which awards tend to go to the same film?](experiments/award-matches.qmd)
+
+After Best Picture and Best Director, the closest pairs are Production Design with Costume Design and Film Editing with Sound. Each has gone to the same film at more than half of the ceremonies since 1981.
+
+### [Who has had the worst luck in Oscar history?](experiments/worst-luck.qmd)
+
+Diane Warren, by the numbers. She's been nominated for Best Original Song 17 times and lost every one. Among films, *The Turning Point* and *The Color Purple* both went 0 for 11.
+
+### [Do films with mostly craft nominations struggle to win Best Picture?](experiments/craft-heavy.qmd)
+
+No, they're about average. They've won 6 times out of 65 since 2010, about what chance would give them. But craft-heavy films with no acting nominees are 0 for 26.
+
 ## Coming up
 
-- Which other Oscar goes hand in hand with Best Picture?
-- Who has had the worst luck in Oscar history?
-- Do films with mostly craft nominations struggle to win Best Picture?
+- How well do the SAG and BAFTA awards predict the Oscars?

@@ -1,0 +1,130 @@
+---
+title: "Which awards tend to go to the same film?"
+description: "Costume Design with Production Design and Sound with Film Editing are the closest matches outside of Best Picture and Best Director."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+table = pd.read_csv("../data/public/award-matches.csv")
+featured = pd.read_csv("../data/public/featured-matches.csv", keep_default_na=False)
+```
+
+Some Oscars seem to travel together. If a film wins for its sound, you half expect it to win for editing too. The same goes for cinematography and production design. But which awards really do go to the same film, and which ones just feel like they should?
+
+I checked every pair of 17 awards since 1981. No surprise at the top: Best Picture and Best Director went to the same film 34 times in 46 ceremonies. After that come two pairs that don't involve either one. Production Design and Costume Design matched 25 times (54%), and Film Editing and Sound matched 24 times (52%).
+
+That's a lot. On average, a pair matches about 15% of the time.
+
+```{python}
+#| fig-alt: "Bar chart of the 10 pairs of awards that most often went to the same film since 1981. Best Picture and Director lead at 74%, followed by Production Design and Costume Design at 54% and Film Editing and Sound at 52%. The rest run from 46% down to 37%. A marker on each bar shows that random picks from the nominees would match only 8% to 13% of the time."
+top = table.head(10)
+rates = top["matches"] / top["ceremonies"]
+chance = top["by_chance"] / top["ceremonies"]
+names = [f"{row.first} +<br>{row.second}" for row in top.itertuples()]
+big = top[["first", "second"]].isin(["Best Picture", "Director"]).any(axis=1)
+
+fig = go.Figure()
+for rows, title, color in [
+    (~big, "Other pairs", "#a3472f"),
+    (big, "Includes Picture or Director", "#b3a58c"),
+]:
+    fig.add_trace(
+        go.Bar(
+            x=rates[rows],
+            y=[name for name, keep in zip(names, rows) if keep],
+            orientation="h",
+            name=title,
+            width=0.6,
+            marker={"color": color, "cornerradius": 4},
+            text=[f"{rate:.0%}" for rate in rates[rows]],
+            textposition="outside",
+            cliponaxis=False,
+            customdata=top.loc[rows, ["matches", "ceremonies"]],
+            hovertemplate="%{customdata[0]} of %{customdata[1]}<extra></extra>",
+        )
+    )
+fig.add_trace(
+    go.Scatter(
+        x=chance,
+        y=names,
+        mode="markers",
+        name="If picked at random",
+        marker={
+            "color": "#fdf9ef",
+            "symbol": "diamond",
+            "size": 9,
+            "line": {"color": "#221e1a", "width": 1.5},
+        },
+        hovertemplate="At random: %{x:.0%}<extra></extra>",
+    )
+)
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=600,
+    margin={"l": 130, "r": 15, "t": 80, "b": 50},
+    barmode="overlay",
+    legend={"orientation": "h", "y": 1.02, "yanchor": "bottom", "x": 0},
+)
+fig.update_xaxes(
+    title="Same film won both",
+    tickformat=".0%",
+    range=[0, 0.88],
+    tickvals=[0, 0.2, 0.4, 0.6, 0.8],
+)
+fig.update_yaxes(
+    categoryorder="array", categoryarray=names[::-1], showgrid=False
+)
+fig.show(config={"displayModeBar": False})
+```
+
+Cinematography and Production Design do go together, but not as often as I expected. They matched 18 times out of 46, or 39%. Production Design's real partner is Costume Design.
+
+## Is it just one film winning everything?
+
+Partly. When a film like *Titanic* sweeps, it makes every pair look connected. So I also looked at only the years when the Best Picture winner didn't win either award in the pair.
+
+The top two hold up. Film Editing and Sound still matched 15 times out of 23, and Production Design and Costume Design matched 17 times out of 32. Those films were winning for editing and sound, or for sets and costumes, without being the film of the year.
+
+It makes sense that these go together. Sets and costumes both build a film's world, so period pieces and fantasies tend to do well at both. *Whiplash*, *Dunkirk* and *Mad Max: Fury Road* are the kind of films where you notice the cutting and the sound at the same time. That's my guess though, and the numbers can't show what voters were thinking.
+
+## The two closest pairs since 2010
+
+```{python}
+rows = ["| Year | Production Design and Costume Design | Film Editing and Sound |"]
+rows.append("|:---|:------|:------|")
+for row in featured.itertuples(index=False):
+    rows.append(f"| {row[0]} | {row[1] or '–'} | {row[2] or '–'} |")
+Markdown("\n".join(rows))
+```
+
+A dash means the two awards went to different films. The pairs have gone in opposite directions lately. The design awards have matched three years in a row. Film Editing and Sound matched eight times in the nine ceremonies from 2014 through 2022, and haven't matched since.
+
+One more to watch is Cinematography and Visual Effects. They only matched twice before 2010, but they've matched eight times in 17 ceremonies since, for films like *Gravity*, *Life of Pi* and *Dune*. That one has gone quiet too, with no matches in the last four years.
+
+## The ones that don't go together
+
+Best Actor and Best Actress have gone to the same film only three times since 1981: *On Golden Pond*, *The Silence of the Lambs* and *As Good as It Gets*. Best Actor and Best Supporting Actress matched just once, for *My Left Foot*.
+
+Best Actress has a more surprising partner in Makeup and Hairstyling. They've matched five times, including *The Iron Lady*, *The Eyes of Tammy Faye* and *Poor Things*.
+
+## What this means for your Oscar pool
+
+If your pick for Costume Design is also nominated for Production Design, pick it for both. A Costume Design winner that was up for both won both 25 times out of 37 (68%).
+
+Film Editing and Sound have nearly the same record. A Sound winner that was also up for Film Editing won both 24 times out of 35 (69%). But after four misses in a row, I'd be more careful with that one.
+
+## How I counted
+
+- A match means one film won both awards at the same ceremony.
+- I started in 1981 to match the other experiments, and because the categories have been fairly steady since then. Makeup and Hairstyling and Visual Effects weren't given every year, so their pairs cover fewer ceremonies.
+- Sound means Sound Mixing until 2020 and the combined Sound award after that. I left out Sound Editing, which no longer exists.
+- I left out awards for animated, international, documentary and short films, plus Casting, which has only been given once. I also skipped Adapted and Original Screenplay as a pair, since one film can't win both.
+- "If picked at random" is how often two awards would match if you drew each winner out of a hat from that year's nominees. Real matches should beat that, because a film that voters love tends to do well everywhere.
+- With 135 pairs to choose from, some will look close by luck. The top few are far enough ahead that I'm not worried about them, but I wouldn't read much into small differences further down.
