@@ -716,3 +716,97 @@ def international_picture_table(nominations: pd.DataFrame) -> pd.DataFrame:
         .sort_values(["year", "won"], ascending=[True, False])
         .reset_index(drop=True)
     )
+
+
+MORE_AWARDS_FILE = Path("data/curated/more-award-winners.csv")
+MORE_AWARDS_START = 2001
+SCREEN_AWARDS = ["Original Screenplay", "Adapted Screenplay", "Animated Feature"]
+
+
+def more_awards_table(nominations: pd.DataFrame, winners: pd.DataFrame) -> pd.DataFrame:
+    """Score the writers guild and animation awards the way SAG and BAFTA are."""
+    films = winners[winners["award"].isin(SCREEN_AWARDS)]
+    return precursor_results_table(
+        nominations, films.assign(film=films["winner"], name="", won=True)
+    )
+
+
+def agreements(results: pd.DataFrame, awards: list[str], other: str) -> pd.DataFrame:
+    """BAFTA winners that another group also picked for the same award."""
+    rows = results[results["award"].isin(awards)]
+    keys = ["year", "award"]
+    pair = rows[rows["body"] == "BAFTA"].merge(
+        rows.loc[rows["body"] == other, [*keys, "winner"]],
+        on=keys,
+        suffixes=("", "_other"),
+    )
+    same = pair["winner"].map(match_key) == pair["winner_other"].map(match_key)
+    return pair[same].reset_index(drop=True)
+
+
+def tiebreakers_table(
+    nominations: pd.DataFrame, results: pd.DataFrame, winners: pd.DataFrame
+) -> pd.DataFrame:
+    """Test clues for choosing when SAG and BAFTA pick different actors.
+
+    A clue decides a split when it favors just one of the two. `sag_right` is how
+    often SAG's pick won those same splits, for comparison.
+    """
+    category = nominations["CanonicalCategory"]
+    picture = nominations[category == "BEST PICTURE"]
+    picture_films = set(zip(picture["ceremony_year"], picture["FilmId"], strict=True))
+    acting = nominations[category.str.contains("ACTOR|ACTRESS")]
+    acting = acting.assign(key=acting["Name"].map(match_key))
+    won = {
+        (row.body, row.award, row.year, match_key(row.winner))
+        for row in winners.itertuples()
+    }
+
+    def clues(name: str, award: str, year: int) -> dict[str, bool]:
+        key = match_key(name)
+        ballot = acting[
+            acting["CanonicalCategory"].str.contains(ACTING_AWARDS[award])
+            & (acting["ceremony_year"] == year)
+            & (acting["key"] == key)
+        ]
+        earlier = acting[(acting["key"] == key) & (acting["ceremony_year"] < year)]
+        return {
+            "Won the Critics Choice award": ("Critics Choice", award, year, key) in won,
+            "Won a Golden Globe": ("Globe", award, year, key) in won,
+            "In a Best Picture nominee": any(
+                (year, film) in picture_films for film in ballot["FilmId"]
+            ),
+            "Hasn't won an acting Oscar before": not earlier["won"].any(),
+        }
+
+    splits = precursor_splits(results, list(ACTING_AWARDS))
+    splits = splits[~splits["agreed"] & (splits["year"] >= 2010)]
+    rows = []
+    for split in splits.itertuples():
+        sag = clues(split.sag, split.award, split.year)
+        bafta = clues(split.bafta, split.award, split.year)
+        rows += [
+            {
+                "clue": clue,
+                "lead": "Supporting" not in split.award,
+                "right": split.sag_matched if sag[clue] else split.bafta_matched,
+                "sag_right": split.sag_matched,
+            }
+            for clue in sag
+            if sag[clue] != bafta[clue]
+        ]
+    decided = pd.DataFrame(rows)
+    return pd.concat(
+        [
+            group.groupby("clue", sort=False)
+            .agg(
+                decided=("right", "size"),
+                right=("right", "sum"),
+                sag_right=("sag_right", "sum"),
+            )
+            .reset_index()
+            .assign(awards=label)
+            for label, group in [("All", decided), ("Lead", decided[decided["lead"]])]
+        ],
+        ignore_index=True,
+    )

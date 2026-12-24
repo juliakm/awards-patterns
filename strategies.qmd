@@ -1,0 +1,63 @@
+---
+title: "Oscar pool strategies"
+description: "Every strategy, grouped by the award it helps you pick."
+---
+
+These all come from the experiments on this site. Select a strategy to see the numbers behind it and a link to the full story.
+
+Jump to: [Best Picture and Best Director](#best-picture-and-best-director) · [Acting](#acting) · [Screenplays](#screenplays) · [Crafts](#crafts) · [Animated and International Feature](#animated-and-international-feature) · [Shorts](#shorts)
+
+::::: {.findings .by-award}
+
+::: {.finding}
+## Best Picture and Best Director
+
+- <details><summary><span><span class="rating clear">Good bet</span>Pick the producers guild (PGA) winner for Best Picture</span></summary>[It matched 14 times out of 17 since 2010. When SAG picked the same film, it won all six times]{.detail} [See how four groups compare](experiments/big-awards.qmd#best-picture-follow-the-producers){.more}</details>
+- <details><summary><span><span class="rating clear">Good bet</span>Pick the directors guild (DGA) winner for Best Director</span></summary>[It matched 15 times out of 17 since 2010. Check that they're up for the Oscar first]{.detail} [See every miss since 1990](experiments/big-awards.qmd#best-director-follow-the-directors){.more}</details>
+- <details><summary><span><span class="rating clear">Good bet</span>Pick one film for both Best Picture and Best Director</span></summary>[The same film won both at 11 of 17 ceremonies since 2010. Be wary of a film that isn't up for Best Director: only three have won Best Picture in that time]{.detail} [See every split since 1999](experiments/picture-director.qmd#every-split-since-1999){.more}</details>
+- <details><summary><span><span class="rating iffy">Use with caution</span>Pick the SAG or BAFTA winner for Best Picture</span></summary>[Each one matched 8 times out of 17 since 2010. SAG doesn't have a best film award, so this uses the one for best cast]{.detail} [See why it's harder](experiments/sag-bafta.qmd#best-picture-is-harder){.more}</details>
+- <details><summary><span><span class="rating iffy">Use with caution</span>Pick the most-nominated film for Best Picture</span></summary>[Won 4 times out of 13 since 2010. Better than a random guess, but it usually loses]{.detail} [See every clear leader since 2010](experiments/most-nominated.qmd#every-clear-leader-since-2010){.more}</details>
+- <details><summary><span><span class="rating unproven">Don't count on it</span>Pick a film with no acting nominees for Best Picture</span></summary>[Since 2010, only one of 37 has won: *Parasite*]{.detail} [See the films that lost](experiments/craft-heavy.qmd#look-for-the-actors){.more}</details>
+:::
+
+::: {.finding}
+## Acting
+
+- <details><summary><span><span class="rating clear">Good bet</span>If SAG and BAFTA pick the same actor, pick them too</span></summary>[That actor won the Oscar all 40 times it happened since 2010]{.detail} [See how each award compares](experiments/sag-bafta.qmd){.more}</details>
+- <details><summary><span><span class="rating clear">Good bet</span>Lean away from actors who already have an acting Oscar</span></summary>[They win 15% of the time, when you'd expect about 20%. The exception is when SAG and BAFTA both pick them. That's happened six times since 2010, and all six won]{.detail} [See how past winners do](experiments/overdue.qmd){.more}</details>
+- <details><summary><span><span class="rating iffy">Use with caution</span>If SAG and BAFTA pick different actors, lean toward the Critics Choice winner</span></summary>[It was right 16 times out of 21 since 2010, but always picking SAG's winner would have gotten 14]{.detail} [See what else might break the tie](experiments/sag-bafta.qmd#can-anything-break-the-tie){.more}</details>
+- <details><summary><span><span class="rating unproven">Don't count on it</span>Pick an actor because they're overdue</span></summary>[They win 27% of the time, when you'd expect about 20%, but it could be luck. More losses don't keep improving the odds]{.detail} [See the odds by number of losses](experiments/overdue.qmd){.more}</details>
+:::
+
+::: {.finding}
+## Screenplays
+
+- <details><summary><span><span class="rating clear">Good bet</span>If the writers guild (WGA) and BAFTA pick the same screenplay, pick it too</span></summary>[It won 12 times out of 14 since 2010. If they don't agree, stick with your Best Picture film]{.detail} [See how the writers guild does](experiments/picture-pairs.qmd#should-you-follow-the-writers-guild-instead){.more}</details>
+- <details><summary><span><span class="rating clear">Good bet</span>Pick your Best Picture film for its screenplay award too</span></summary>[There are two, Adapted and Original, and a film can only be up for one. The Best Picture winner won one of them at 13 of 17 ceremonies since 2010]{.detail} [See how each award lines up with Best Picture](experiments/picture-pairs.qmd){.more}</details>
+:::
+
+::: {.finding}
+## Crafts
+
+- <details><summary><span><span class="rating clear">Good bet</span>Use the BAFTA winners for your craft picks</span></summary>[They won 74% of the time since 2010. Check that they're up for the Oscar first]{.detail} [See more about the crafts](experiments/sag-bafta.qmd#bafta-and-the-crafts){.more}</details>
+- <details><summary><span><span class="rating clear">Good bet</span>If your Costume Design pick is also up for Production Design, pick it for both</span></summary>[When the Costume Design winner was up for both, it won both 25 times out of 37 since 1981]{.detail} [See how the design awards match up](experiments/award-matches.qmd#what-this-means-for-your-oscar-pool){.more}</details>
+- <details><summary><span><span class="rating iffy">Use with caution</span>Pick the same film for Film Editing and Sound</span></summary>[They matched at 9 of 17 ceremonies since 2010, but not once in the last four]{.detail} [See every match since 2010](experiments/award-matches.qmd#the-two-closest-pairs-since-2010){.more}</details>
+- <details><summary><span><span class="rating unproven">Don't count on it</span>Expect your Best Picture pick to sweep the craft awards</span></summary>[Since 2010, 12 of 17 winners didn't win any awards for cinematography, production design, costume design, score or sound]{.detail} [See how the craft awards came apart](experiments/picture-pairs.qmd#craft-awards-have-come-apart){.more}</details>
+:::
+
+::: {.finding}
+## Animated and International Feature
+
+- <details><summary><span><span class="rating clear">Good bet</span>Pick the International Feature nominee that's also up for Best Picture</span></summary>[In all 11 years there's been one, a film like that won International Feature. The last two years had two to choose from]{.detail} [See every film up for both](experiments/big-awards.qmd#international-feature-check-the-best-picture-list){.more}</details>
+- <details><summary><span><span class="rating clear">Good bet</span>If BAFTA and the producers guild (PGA) pick the same animated film, pick it too</span></summary>[It won Animated Feature 9 times out of 10 since 2010. When they disagree, it's a toss-up]{.detail} [See how the animation awards compare](experiments/sag-bafta.qmd#animated-feature-add-the-producers-guild){.more}</details>
+:::
+
+::: {.finding}
+## Shorts
+
+- <details><summary><span><span class="rating iffy">Use with caution</span>For Live Action and Documentary Short, pick a film from a past Oscar nominee</span></summary>[They won 16 times out of 41 since 2010, when you'd expect about eight. It doesn't work for Animated Short]{.detail} [See the recent winners](experiments/shorts.qmd#look-for-past-nominees){.more}</details>
+- <details><summary><span><span class="rating iffy">Use with caution</span>For Documentary Short, lean toward the longest film</span></summary>[The longest, or one tied for it, won in 10 of 17 years since 2010. It didn't win in the last two]{.detail} [See more about running times](experiments/shorts.qmd#for-documentaries-check-the-running-time){.more}</details>
+- <details><summary><span><span class="rating unproven">Don't count on it</span>Pick the BAFTA winner for Animated Short</span></summary>[It's won the Oscar once in 17 years since 2010, and it usually isn't even nominated]{.detail} [See how other awards do](experiments/shorts.qmd#dont-count-on-other-awards){.more}</details>
+:::
+
+:::::

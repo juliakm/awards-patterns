@@ -33,7 +33,7 @@ data to preview it or run the tests.
    `uv run python scripts/build_tables.py`.
 3. Copy `experiments/most-nominated.qmd` and rewrite it. Each page has a guess, an
    answer, one chart, and a note on how I counted.
-4. Link it from `index.qmd`.
+4. Link it from `index.qmd`, and add any new strategies to `strategies.qmd`.
 
 ## Checks
 

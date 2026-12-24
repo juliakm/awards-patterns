@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - index.qmd
+    - strategies.qmd
     - about.qmd
     - experiments/*.qmd
   resources:
@@ -22,6 +23,8 @@ website:
     left:
       - href: index.qmd
         text: Experiments
+      - href: strategies.qmd
+        text: Strategies
       - href: about.qmd
         text: About
   page-footer:

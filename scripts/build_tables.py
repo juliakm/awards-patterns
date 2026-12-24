@@ -10,6 +10,7 @@ import pandas as pd
 
 from oscar_patterns.data import (
     GUILDS_FILE,
+    MORE_AWARDS_FILE,
     PRECURSOR_FILE,
     SHORTS_AWARDS_FILE,
     SHORTS_LENGTHS_FILE,
@@ -21,6 +22,7 @@ from oscar_patterns.data import (
     load_honorary_ids,
     load_nominations,
     long_waits_table,
+    more_awards_table,
     most_nominated_table,
     overdue_groups_table,
     overdue_nominees_table,
@@ -31,6 +33,7 @@ from oscar_patterns.data import (
     shorts_awards_table,
     shorts_clues_table,
     shorts_nominees,
+    tiebreakers_table,
     winless_films_table,
     winless_people_table,
 )
@@ -60,8 +63,12 @@ def main() -> None:
     winless_films_table(nominations).to_csv(OUTPUT / "winless-films.csv", index=False)
     long_waits_table(nominations).to_csv(OUTPUT / "long-waits.csv", index=False)
     picture_crafts_table(nominations).to_csv(OUTPUT / "picture-crafts.csv", index=False)
-    precursor_results_table(nominations, pd.read_csv(PRECURSOR_FILE)).to_csv(
-        OUTPUT / "precursor-results.csv", index=False
+    precursors = precursor_results_table(nominations, pd.read_csv(PRECURSOR_FILE))
+    precursors.to_csv(OUTPUT / "precursor-results.csv", index=False)
+    more = pd.read_csv(MORE_AWARDS_FILE)
+    more_awards_table(nominations, more).to_csv(OUTPUT / "more-awards.csv", index=False)
+    tiebreakers_table(nominations, precursors, more).to_csv(
+        OUTPUT / "tiebreakers.csv", index=False
     )
     guild_results_table(nominations, pd.read_csv(GUILDS_FILE)).to_csv(
         OUTPUT / "guild-results.csv", index=False

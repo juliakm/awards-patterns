@@ -103,6 +103,18 @@ Every Best Picture winner since 2010 has won for its directing, its screenplay o
 
 When one film wins for both directing and writing, Best Picture nearly always follows. That has happened 27 times since 1981, and the film won Best Picture 24 times. The exceptions were *Traffic*, *The Pianist* and *Brokeback Mountain*.
 
+## Should you follow the writers guild instead?
+
+The Writers Guild of America (WGA) gives out its own screenplay awards, usually before the Oscars. On their own, they aren't a better guide. Since 2010, the WGA winner has also won the Oscar 21 times out of 34, or 62%. In the categories where the Best Picture winner was competing, the WGA was right 11 times out of 17. Picking the Best Picture winner was right 13 times.
+
+There's a catch, though: you don't know what's going to win Best Picture when you fill out your ballot. If you'd used the [producers guild winner](big-awards.qmd#best-picture-follow-the-producers) as your guess, you'd have been right 11 times out of 17 too, the same as the WGA.
+
+The WGA is most useful when it agrees with BAFTA. They've picked the same screenplay 14 times since 2010, and it won the Oscar 12 times. From 2001 through 2009, they agreed eight times and were right every time. One of those 14 wouldn't have helped you, though. In 2024, the WGA held its awards five weeks after the Oscars.
+
+What if they agree on a film that isn't your Best Picture pick? Since 2001, they've agreed on a different film than the producers guild's Best Picture winner four times when both films were up for the same award. They were right three times. The exception was *The Grand Budapest Hotel*, which lost to *Birdman* in 2015. That's not many races, but I'd go with the agreement.
+
+One warning: the WGA leaves out some scripts that weren't written under its rules, so a favorite can be missing from its list.
+
 ## Craft awards have come apart
 
 The biggest change is further down the chart. Best Picture winners used to pick up armfuls of awards for cinematography, production design, costume design, score and sound. From 1981 through 2009, 12 of the 29 winners won at least three of those five. *The Last Emperor*, *The English Patient* and *Titanic* won all five.
@@ -119,7 +131,7 @@ But a nomination for one of the screenplay awards is even more common. *Titanic*
 
 ## So, which one is it?
 
-Best Director is still the best single match. But if you're filling out an Oscar pool, pick your Best Picture film for whichever screenplay award it's up for, and think twice before handing it the craft awards.
+Best Director is still the best single match. But if you're filling out an Oscar pool, go with the screenplay the WGA and BAFTA agree on. If they don't agree, pick your Best Picture film for whichever screenplay award it's up for. And think twice before handing it the craft awards.
 
 The gap between screenplay and directing since 2010 is only two films, so I wouldn't read much into which one is ahead. From 1981 through 2026, they're tied at 34 out of 46.
 
@@ -130,5 +142,6 @@ The gap between screenplay and directing since 2010 is only two films, so I woul
 - Some awards used to be split, such as separate prizes for color and black-and-white cinematography. Winning either one counts. Score includes the old awards for song scores and adaptations.
 - Sound means Sound Mixing and the awards that came before and after it. I left out Sound Editing, which was a separate award until 2020.
 - I skipped Best Original Song, Makeup and Hairstyling, Visual Effects and Casting, along with the awards for shorts, documentaries, and animated and international films.
+- WGA and BAFTA winners come from Wikipedia's lists of each award. A winner that wasn't up for the same screenplay Oscar counts as a miss. *Moonlight* won the WGA's original award but competed for Adapted Screenplay at the Oscars.
 - Years are when the ceremony was held, so *Chicago* counts as 2003.
 - I compared 1981 through 2009 with 2010 onward to match the [most-nominated](most-nominated.qmd) and [Picture and Director](picture-director.qmd) experiments. I chose the "at least three of those five" cutoff after seeing the data, which makes that change look more dramatic.
