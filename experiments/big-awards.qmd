@@ -1,0 +1,155 @@
+---
+title: "What are the best clues for Best Picture, Best Director and International Feature?"
+description: "The producers and directors guilds get their awards right most of the time. For International Feature, look at the Best Picture list."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+from oscar_patterns.data import match_key
+
+guilds = pd.read_csv("../data/public/guild-results.csv")
+others = pd.read_csv("../data/public/precursor-results.csv")
+both = pd.read_csv("../data/public/international-picture.csv")
+```
+
+[SAG and BAFTA](sag-bafta.qmd) are great at predicting the acting awards, but not Best Picture. Each has only matched it 8 times out of 17 since 2010. So who does better?
+
+The Producers Guild of America (PGA). Its top film award has matched Best Picture 14 times out of 17. The Directors Guild of America (DGA) is even better at its own job: its winner took Best Director 15 times out of 17.
+
+## Best Picture: Follow the producers
+
+This is how all four groups have done since 2010. A filled circle means that group's winner also won Best Picture.
+
+```{python}
+#| fig-alt: "Grid showing which groups' winners matched Best Picture at each ceremony from 2010 through 2026. The PGA matched 14 times, missing only Spotlight in 2016, Moonlight in 2017 and Parasite in 2020. The DGA matched 11 times, and SAG and BAFTA matched 8 times each. All four missed Moonlight."
+picture = pd.concat([guilds, others[others["award"] == "Best Picture"]])
+picture = picture[picture["year"] >= 2010]
+champions = (
+    others[others["award"] == "Best Picture"]
+    .drop_duplicates("year")
+    .set_index("year")["oscar_winner"]
+)
+picture["hit"] = [
+    match_key(winner) == match_key(champions[year])
+    for winner, year in zip(picture["winner"], picture["year"])
+]
+grid = (
+    picture.sort_values("hit", ascending=False)
+    .groupby(["year", "body"])
+    .agg(hit=("hit", "max"), winner=("winner", " and ".join))
+    .reset_index()
+)
+short = {
+    "Birdman or (The Unexpected Virtue of Ignorance)": "Birdman",
+    "Everything Everywhere All at Once": "Everything…",
+    "One Battle after Another": "One Battle…",
+}
+grid["film"] = grid["year"].map(champions)
+grid["label"] = (
+    grid["film"].replace(short) + " " + grid["year"].astype(str)
+)
+totals = grid.groupby("body")["hit"].sum()
+columns = {body: f"<b>{body}</b><br>{totals[body]}/17"
+           for body in ["PGA", "DGA", "SAG", "BAFTA"]}
+fig = go.Figure()
+for hit, name, color in [(True, "Matched", "#a3472f"), (False, "Missed", "#fdf9ef")]:
+    rows = grid[grid["hit"] == hit]
+    fig.add_trace(
+        go.Scatter(
+            x=rows["body"].map(columns),
+            y=rows["label"],
+            mode="markers",
+            name=name,
+            marker={
+                "color": color,
+                "size": 15,
+                "line": {"color": "#a3472f" if hit else "#a89a86", "width": 1.5},
+            },
+            customdata=rows[["body", "winner", "film"]],
+            hovertemplate=(
+                "%{customdata[0]} picked %{customdata[1]}<br>"
+                "Best Picture: %{customdata[2]}<extra></extra>"
+            ),
+        )
+    )
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=680,
+    margin={"l": 10, "r": 10, "t": 100, "b": 20},
+    legend={"orientation": "h", "y": 1.09, "yanchor": "bottom", "x": 0},
+)
+fig.update_xaxes(
+    side="top", categoryorder="array", categoryarray=list(columns.values()),
+    showgrid=False, range=[-0.5, 3.5], tickangle=0, tickfont={"size": 11}
+)
+fig.update_yaxes(
+    categoryorder="array",
+    categoryarray=list(grid.drop_duplicates("year")["label"])[::-1],
+    automargin=True, dtick=1, ticks=""
+)
+fig.show(config={"displayModeBar": False})
+```
+
+The PGA wasn't always this good. From 1990 through 2009, it matched 13 times out of 20. When the Oscars moved to 10 Best Picture nominees for 2010, [so did the PGA](https://www.awardsdaily.com/2009/09/21/producers-guild-changes-to-ten/). It also [picks its winner the way the Oscars do](https://www.awardsdaily.com/2015/01/02/producers-guild-preview-and-predictions-beware-the-preferential-ballot/), by having voters rank the films instead of choosing just one. That could be why it's such a good match, but I can't prove it.
+
+Its three misses since 2010 were *The Big Short*, *La La Land* and *1917*. They lost to *Spotlight*, *Moonlight* and *Parasite*. SAG's cast award had gone to *Spotlight* and *Parasite*, so be a little nervous when SAG picks something else. When the PGA and SAG have picked the same film, it's won all six times.
+
+## Best Director: Follow the directors
+
+The DGA has missed Best Director only five times since 1990, and two of those are since 2010.
+
+```{python}
+misses = guilds[(guilds["body"] == "DGA") & ~guilds["matched"]]
+lines = ["| Year | DGA winner | Best Director |", "|:--|:--|:--|"]
+lines += [
+    f"| {row.year} | *{row.winner}* | *{row.oscar_winner}* |"
+    for row in misses.itertuples()
+]
+Markdown("\n".join(lines))
+```
+
+Two of these misses were easy to see coming. Ron Howard (*Apollo 13*) and Ben Affleck (*Argo*) weren't even nominated for the Best Director Oscar. So check that the DGA winner is on your ballot first.
+
+The DGA is less help with Best Picture, where it's matched 11 times out of 17.
+
+## International Feature: Check the Best Picture list
+
+If a film is up for both International Feature and Best Picture, pick it for International Feature. That's happened in 11 different years, and one of those films won every time.
+
+```{python}
+lines = ["| Year | Up for both | Won International Feature |", "|:--|:--|:--|"]
+for year, films in both.groupby("year"):
+    names = " and ".join(f"*{film}*" for film in films["film"])
+    champion = films.loc[films["won"], "film"].iloc[0]
+    lines.append(f"| {year} | {names} | *{champion}* |")
+Markdown("\n".join(lines))
+```
+
+It makes sense. If enough voters loved a film to put it up for Best Picture, it has a big head start on the others.
+
+It's also getting more useful. It happened three times before 2010 and eight times since, including each of the last five years. The catch is that in 2025 and 2026 there were two films to choose from, so you'd still have needed to pick the right one.
+
+## So, what should you pick?
+
+- **Best Picture:** Go with the PGA winner, and feel even better about it if SAG agrees.
+- **Best Director:** Go with the DGA winner, as long as they're nominated.
+- **International Feature:** Go with the film that's also up for Best Picture.
+
+All of this is out before Oscar night, so you don't have to guess early. Wait for the guilds, then fill out your ballot.
+
+## How I counted
+
+- Years are when the Oscars were held, and I compared awards from the same season.
+- I started in 1990 because that's the first Oscars after the PGA began giving a film award. I split the years at 2010 to match the other experiments.
+- The PGA had a tie in 2014 between *12 Years a Slave* and *Gravity*. I counted it as right, since *12 Years a Slave* won Best Picture.
+- SAG doesn't have a best film award, so I used the one for best cast.
+- For the DGA, I matched on the film. The DGA's award for first-time directors isn't included.
+- International Feature was called Foreign Language Film until 2020. I checked every year that it's been a competitive award, starting in 1957, and only counted films up for both awards in the same year.
+- PGA and DGA winners come from Wikipedia's lists of each award.

@@ -536,3 +536,183 @@ def precursor_splits(results: pd.DataFrame, awards: list[str]) -> pd.DataFrame:
     ).reset_index()
     table["agreed"] = table["sag"].map(match_key) == table["bafta"].map(match_key)
     return table
+
+
+SHORTS_LENGTHS_FILE = Path("data/curated/shorts-lengths.csv")
+SHORTS_AWARDS_FILE = Path("data/curated/shorts-awards.csv")
+SHORTS_START = 2010
+SHORTS = {
+    "SHORT FILM (Live Action)": "Live Action Short",
+    "DOCUMENTARY (Short Subject)": "Documentary Short",
+    "SHORT FILM (Animated)": "Animated Short",
+}
+# A short can't run longer than this. Some sources time a longer cut.
+SHORT_LIMIT = 40
+DISNEY_SHORTS = [
+    "Day & Night",
+    "La Luna",
+    "Paperman",
+    "Get a Horse!",
+    "Feast",
+    "Sanjay's Super Team",
+    "Piper",
+    "Lou",
+    "Bao",
+    "Kitbull",
+    "Burrow",
+]
+
+
+def shorts_nominees(nominations: pd.DataFrame, lengths: pd.DataFrame) -> pd.DataFrame:
+    """One row per nominated short since 1981, with each clue marked.
+
+    A past nominee has someone credited who was nominated at an earlier ceremony,
+    in any category. `expected` is the share of a race's nominees that won.
+    """
+
+    def people(ids: object) -> list[str]:
+        return [person for person in str(ids).split("|") if person.startswith("nm")]
+
+    first: dict[str, int] = {}
+    ordered = nominations.sort_values("ceremony_year")
+    for year, ids in zip(ordered["ceremony_year"], ordered["NomineeIds"], strict=True):
+        for person in people(ids):
+            first.setdefault(person, year)
+
+    shorts = nominations[
+        nominations["CanonicalCategory"].isin(SHORTS)
+        & (nominations["ceremony_year"] >= 1981)
+    ]
+    table = pd.DataFrame(
+        {
+            "year": shorts["ceremony_year"],
+            "award": shorts["CanonicalCategory"].map(SHORTS),
+            "film": shorts["Film"],
+            "won": shorts["won"],
+            "past_nominee": [
+                any(first[person] < year for person in people(ids))
+                for year, ids in zip(
+                    shorts["ceremony_year"], shorts["NomineeIds"], strict=True
+                )
+            ],
+            "minutes": shorts["FilmId"]
+            .map(lengths.set_index("film_id")["minutes"])
+            .clip(upper=SHORT_LIMIT),
+        }
+    )
+    races = table.groupby(["year", "award"])
+    table["expected"] = races["won"].transform("mean")
+    table["longest"] = table["minutes"] == races["minutes"].transform("max")
+    table["disney"] = (
+        table["film"].isin(DISNEY_SHORTS)
+        & (table["award"] == "Animated Short")
+        & (table["year"] >= SHORTS_START)
+    )
+    return table.reset_index(drop=True)
+
+
+def shorts_clues_table(nominees: pd.DataFrame) -> pd.DataFrame:
+    """Count how often each clue pointed to a winner, next to what chance gives."""
+    recent = nominees["year"] >= SHORTS_START
+    checks = [("Past nominee", "1981-2009", nominees[~recent], "past_nominee")]
+    checks += [
+        (clue, "2010-2026", nominees[recent], column)
+        for clue, column in [
+            ("Past nominee", "past_nominee"),
+            ("Longest film", "longest"),
+            ("Disney or Pixar", "disney"),
+        ]
+    ]
+    rows = []
+    for clue, years, group, column in checks:
+        for award in SHORTS.values():
+            picks = group[group[column] & (group["award"] == award)]
+            if len(picks):
+                rows.append(
+                    {
+                        "clue": clue,
+                        "years": years,
+                        "award": award,
+                        "films": len(picks),
+                        "won": int(picks["won"].sum()),
+                        "expected": round(picks["expected"].sum(), 1),
+                        "races": picks["year"].nunique(),
+                    }
+                )
+    return pd.DataFrame(rows)
+
+
+def shorts_awards_table(nominees: pd.DataFrame, awards: pd.DataFrame) -> pd.DataFrame:
+    """One row per winner of another shorts award, with how it did at the Oscars."""
+    rows = []
+    for winner in awards.sort_values(["body", "year"]).itertuples():
+        ballot = nominees[
+            (nominees["award"] == winner.award) & (nominees["year"] == winner.year)
+        ]
+        champions = ballot.loc[ballot["won"], "film"]
+        key = match_key(winner.film)
+        rows.append(
+            {
+                "year": winner.year,
+                "body": winner.body,
+                "award": winner.award,
+                "winner": winner.film,
+                "nominated": key in set(ballot["film"].map(match_key)),
+                "matched": key in set(champions.map(match_key)),
+                "oscar_winner": " / ".join(champions),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+GUILDS_FILE = Path("data/curated/guild-winners.csv")
+# The Producers Guild gave its first award for films from 1989.
+GUILDS_START = 1990
+GUILD_AWARDS = {"PGA": "Best Picture", "DGA": "Best Director"}
+
+
+def guild_results_table(
+    nominations: pd.DataFrame, guilds: pd.DataFrame
+) -> pd.DataFrame:
+    """One row per guild winner, with whether that film won the matching Oscar."""
+    rows = []
+    for winner in guilds.sort_values(["body", "year"]).itertuples():
+        award = GUILD_AWARDS[winner.body]
+        ballot = nominations[
+            nominations["CanonicalCategory"].str.contains(PREDICTED_AWARDS[award])
+            & (nominations["ceremony_year"] == winner.year)
+        ]
+        champions = ballot.loc[ballot["won"], "Film"]
+        key = match_key(winner.film)
+        rows.append(
+            {
+                "year": winner.year,
+                "body": winner.body,
+                "award": award,
+                "winner": winner.film,
+                "nominated": key in set(ballot["Film"].map(match_key)),
+                "matched": key in set(champions.map(match_key)),
+                "oscar_winner": " / ".join(champions),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def international_picture_table(nominations: pd.DataFrame) -> pd.DataFrame:
+    """List International Feature nominees that were also up for Best Picture."""
+    category = nominations["CanonicalCategory"]
+    picture = nominations[category == "BEST PICTURE"]
+    both = set(zip(picture["ceremony_year"], picture["FilmId"], strict=True))
+    entries = nominations[
+        category.str.contains(PREDICTED_AWARDS["International Feature"])
+    ]
+    keep = [
+        pair in both
+        for pair in zip(entries["ceremony_year"], entries["FilmId"], strict=True)
+    ]
+    return (
+        entries.loc[keep, ["ceremony_year", "Film", "won"]]
+        .rename(columns={"ceremony_year": "year", "Film": "film"})
+        .sort_values(["year", "won"], ascending=[True, False])
+        .reset_index(drop=True)
+    )
