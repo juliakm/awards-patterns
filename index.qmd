@@ -14,9 +14,11 @@ Select a strategy to see the numbers behind it and a link to the full story.
 ::: {.finding .clear}
 ### Good bets
 
+- <details><summary>If SAG and BAFTA pick the same actor, pick them too</summary>[That actor won the Oscar all 40 times it happened since 2010]{.detail} [See how each award compares](experiments/sag-bafta.qmd){.more}</details>
 - <details><summary>Pick one film for both Best Picture and Best Director</summary>[The same film won both at 11 of 17 ceremonies since 2010. Be wary of a film that isn't up for Best Director: only three have won Best Picture in that time]{.detail} [See every split since 1999](experiments/picture-director.qmd#every-split-since-1999){.more}</details>
 - <details><summary>Pick your Best Picture film for its screenplay award too</summary>[There are two, Adapted and Original, and a film can only be up for one. The Best Picture winner won one of them at 13 of 17 ceremonies since 2010]{.detail} [See how each award lines up with Best Picture](experiments/picture-pairs.qmd){.more}</details>
 - <details><summary>If your Costume Design pick is also up for Production Design, pick it for both</summary>[When the Costume Design winner was up for both, it won both 25 times out of 37 since 1981]{.detail} [See how the design awards match up](experiments/award-matches.qmd#what-this-means-for-your-oscar-pool){.more}</details>
+- <details><summary>Use the BAFTA winners for your craft picks</summary>[They won 74% of the time since 2010. Check that they're up for the Oscar first]{.detail} [See more about the crafts](experiments/sag-bafta.qmd#bafta-and-the-crafts){.more}</details>
 - <details><summary>Lean away from actors who already have an acting Oscar</summary>[They win 15% of the time, when you'd expect about 20%]{.detail} [See how past winners do](experiments/overdue.qmd){.more}</details>
 :::
 
@@ -24,6 +26,7 @@ Select a strategy to see the numbers behind it and a link to the full story.
 ### Use with caution
 
 - <details><summary>Pick the most-nominated film for Best Picture</summary>[Won 4 times out of 13 since 2010. Better than a random guess, but it usually loses]{.detail} [See every clear leader since 2010](experiments/most-nominated.qmd#every-clear-leader-since-2010){.more}</details>
+- <details><summary>Pick the SAG or BAFTA winner for Best Picture</summary>[Each one matched 8 times out of 17 since 2010. SAG doesn't have a best film award, so this uses the one for best cast]{.detail} [See why it's harder](experiments/sag-bafta.qmd#best-picture-is-harder){.more}</details>
 - <details><summary>Pick the same film for Film Editing and Sound</summary>[They matched at 9 of 17 ceremonies since 2010, but not once in the last four]{.detail} [See every match since 2010](experiments/award-matches.qmd#the-two-closest-pairs-since-2010){.more}</details>
 :::
 
@@ -67,6 +70,6 @@ Diane Warren, by the numbers. She's been nominated for Best Original Song 17 tim
 
 No, they're about average. They've won 6 times out of 65 since 2010, about what chance would give them. But craft-heavy films with no acting nominees are 0 for 26.
 
-## Coming up
+### [How well do the SAG and BAFTA awards predict the Oscars?](experiments/sag-bafta.qmd)
 
-- How well do the SAG and BAFTA awards predict the Oscars?
+Very well for acting. When both picked the same actor, that actor won the Oscar all 40 times since 2010. Best Picture is much harder: each one has matched it 8 times out of 17.

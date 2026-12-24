@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from itertools import combinations
 from pathlib import Path
 
@@ -427,3 +429,110 @@ def picture_crafts_table(nominations: pd.DataFrame) -> pd.DataFrame:
     table = table[table.pop("picture")].reset_index()
     table["field"] = table.groupby("ceremony_year")["film"].transform("size")
     return table.drop(columns="FilmId").rename(columns={"ceremony_year": "year"})
+
+
+PRECURSOR_FILE = Path("data/curated/precursor-nominees.csv")
+# BAFTA moved ahead of the Oscars in 2001. Before that it couldn't predict them.
+PRECURSOR_START = 2001
+ACTING_AWARDS = {
+    "Best Actor": r"^ACTOR IN A LEADING",
+    "Best Actress": r"^ACTRESS IN A LEADING",
+    "Best Supporting Actor": r"^ACTOR IN A SUPPORTING",
+    "Best Supporting Actress": r"^ACTRESS IN A SUPPORTING",
+}
+PREDICTED_AWARDS = {
+    "Best Picture": r"^BEST PICTURE$",
+    "Best Director": r"^DIRECTING",
+    **ACTING_AWARDS,
+    "Original Screenplay": r"^WRITING \(Original",
+    "Adapted Screenplay": r"^WRITING \(Adapted",
+    "Cinematography": r"^CINEMATOGRAPHY",
+    "Film Editing": r"^FILM EDITING",
+    "Production Design": r"^(?:PRODUCTION DESIGN|ART DIRECTION)",
+    "Costume Design": r"^COSTUME",
+    "Makeup and Hairstyling": r"^MAKEUP",
+    "Sound": r"^SOUND MIXING",
+    "Visual Effects": r"^VISUAL",
+    "Original Score": r"^MUSIC \(Original Score",
+    "Animated Feature": r"^ANIMATED FEATURE",
+    "Documentary Feature": r"^DOCUMENTARY \(Feature",
+    "International Feature": r"^(?:INTERNATIONAL|FOREIGN)",
+}
+# Spellings that differ between Wikipedia and the Academy's records.
+SAME_NAME = {
+    "birdman or the unexpected virtue of ignorance": "birdman",
+    "dr seuss how the grinch stole christmas": "how the grinch stole christmas",
+    "youn yuhjung": "yuhjung youn",
+}
+
+
+def match_key(name: str) -> str:
+    """Reduce a name or title to a form that ignores accents and punctuation."""
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    plain = re.sub(r"[^a-z0-9 ]", "", plain.lower().replace("&", "and"))
+    plain = re.sub(r"\b([a-z]) (?=[a-z]\b)", r"\1", plain)
+    plain = re.sub(r"^(?:the|a|an) ", "", " ".join(plain.split()))
+    return SAME_NAME.get(plain, plain)
+
+
+def precursor_results_table(
+    nominations: pd.DataFrame, precursors: pd.DataFrame
+) -> pd.DataFrame:
+    """One row per SAG or BAFTA winner, with whether it went on to win the Oscar.
+
+    Acting awards match on the person. Everything else matches on the film.
+    """
+    winners = precursors[precursors["won"] & (precursors["year"] >= PRECURSOR_START)]
+    rows = []
+    for (award, year, body), won in winners.groupby(
+        ["award", "year", "body"], sort=False
+    ):
+        ballot = nominations[
+            nominations["CanonicalCategory"].str.contains(PREDICTED_AWARDS[award])
+            & (nominations["ceremony_year"] == year)
+        ]
+        ours, theirs = ("Name", "name") if award in ACTING_AWARDS else ("Film", "film")
+        spelling = {match_key(name): name for name in ballot[ours]}
+        champions = {match_key(name) for name in ballot.loc[ballot["won"], ours]}
+        for name in won[theirs]:
+            key = match_key(name)
+            rows.append(
+                {
+                    "year": year,
+                    "award": award,
+                    "body": body,
+                    "winner": spelling.get(key, name),
+                    "nominees": len(ballot),
+                    "nominated": key in spelling,
+                    "matched": key in champions,
+                    "oscar_winner": " / ".join(ballot.loc[ballot["won"], ours]),
+                }
+            )
+    order = {award: position for position, award in enumerate(PREDICTED_AWARDS)}
+    return (
+        pd.DataFrame(rows)
+        .sort_values(
+            ["award", "year", "body"],
+            key=lambda column: column.map(order) if column.name == "award" else column,
+        )
+        .reset_index(drop=True)
+    )
+
+
+def precursor_splits(results: pd.DataFrame, awards: list[str]) -> pd.DataFrame:
+    """Put the SAG and BAFTA winners side by side for awards that both give."""
+    both = results[results["award"].isin(awards)].pivot(
+        index=["award", "year", "oscar_winner"],
+        columns="body",
+        values=["winner", "matched"],
+    )
+    table = pd.DataFrame(
+        {
+            "sag": both["winner", "SAG"],
+            "bafta": both["winner", "BAFTA"],
+            "sag_matched": both["matched", "SAG"].astype(bool),
+            "bafta_matched": both["matched", "BAFTA"].astype(bool),
+        }
+    ).reset_index()
+    table["agreed"] = table["sag"].map(match_key) == table["bafta"].map(match_key)
+    return table

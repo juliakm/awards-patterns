@@ -7,6 +7,8 @@ import pandas as pd
 import pytest
 
 from oscar_patterns.data import (
+    ACTING_AWARDS,
+    PRECURSOR_FILE,
     RAW_FILE,
     acting_history,
     award_matches_table,
@@ -16,6 +18,7 @@ from oscar_patterns.data import (
     load_honorary_ids,
     load_nominations,
     long_waits_table,
+    match_key,
     matching_awards,
     most_nominated_table,
     overdue_groups_table,
@@ -25,6 +28,8 @@ from oscar_patterns.data import (
     picture_crafts_table,
     picture_director_table,
     picture_pairs_table,
+    precursor_results_table,
+    precursor_splits,
     winless_films_table,
     winless_people_table,
 )
@@ -628,3 +633,104 @@ def test_craft_findings_match_the_table():
     assert tally(strict[strict["year"] >= 2010])[:2] == (4, 49)
     oscars = table.set_index("film")["oscars"]
     assert oscars["Mad Max: Fury Road"] == oscars["Dune"] == 6
+
+
+PRECURSOR_TABLE = Path("data/public/precursor-results.csv")
+CRAFTS = [
+    "Cinematography",
+    "Film Editing",
+    "Production Design",
+    "Costume Design",
+    "Makeup and Hairstyling",
+    "Sound",
+    "Visual Effects",
+    "Original Score",
+]
+
+
+def test_names_match_despite_accents_initials_and_order():
+    assert match_key("J. K. Simmons") == match_key("J.K. Simmons")
+    assert match_key("Youn Yuh-jung") == match_key("Yuh-Jung Youn")
+    assert match_key("Penélope Cruz") == match_key("Penelope Cruz")
+    assert match_key("Birdman") == match_key(
+        "Birdman or (The Unexpected Virtue of Ignorance)"
+    )
+    assert match_key("Emma Stone") != match_key("Emma Thompson")
+
+
+def test_precursors_match_people_for_acting_and_films_for_the_rest(tmp_path):
+    rows = [
+        "81\t2008\tActing\tACTRESS IN A LEADING ROLE\tA\tX\ttt1\tAnn\tTrue\t",
+        "81\t2008\tActing\tACTRESS IN A LEADING ROLE\tA\tY\ttt2\tBea\t\t",
+        "81\t2008\tTitle\tBEST PICTURE\tB\tX\ttt1\tP\t\t",
+        "81\t2008\tTitle\tBEST PICTURE\tB\tY\ttt2\tP\tTrue\t",
+    ]
+    path = tmp_path / "sample.tsv"
+    path.write_text("\n".join(["\t".join(COLUMNS.split()), *rows]), encoding="utf-8")
+    precursors = pd.DataFrame(
+        [
+            (2009, "SAG", "Best Actress", "X", "Bea", True),
+            (2009, "BAFTA", "Best Actress", "Z", "Ann", True),
+            (2009, "SAG", "Best Picture", "Z", "Cast", True),
+            (2009, "BAFTA", "Best Picture", "Y", "P", True),
+            (2009, "BAFTA", "Best Picture", "X", "P", False),
+            (2000, "SAG", "Best Actress", "X", "Ann", True),
+        ],
+        columns=["year", "body", "award", "film", "name", "won"],
+    )
+    results = precursor_results_table(load_nominations(path), precursors)
+    assert results["award"].tolist() == ["Best Picture"] * 2 + ["Best Actress"] * 2
+    assert results["body"].tolist() == ["BAFTA", "SAG"] * 2
+    assert results["matched"].tolist() == [True, False, True, False]
+    assert results["nominated"].tolist() == [True, False, True, True]
+    splits = precursor_splits(results, list(ACTING_AWARDS))
+    assert splits["agreed"].tolist() == [False]
+
+
+@pytest.mark.skipif(
+    not (RAW_FILE.exists() and PRECURSOR_FILE.exists()), reason="private data"
+)
+def test_precursor_table_is_current():
+    built = precursor_results_table(load_nominations(), pd.read_csv(PRECURSOR_FILE))
+    published = pd.read_csv(PRECURSOR_TABLE)
+    assert built.to_dict("list") == published.to_dict("list")
+
+
+def test_published_precursor_findings():
+    """The sag-bafta page and index.qmd quote these counts in their prose."""
+    results = pd.read_csv(PRECURSOR_TABLE)
+    recent = results[results["year"] >= 2010]
+    hits = recent.groupby(["award", "body"])["matched"].sum()
+    assert (hits["Best Picture", "SAG"], hits["Best Picture", "BAFTA"]) == (8, 8)
+    for award in ["Sound", "Original Score", "Costume Design"]:
+        assert hits[award, "BAFTA"] == 14
+
+    crafts = results[results["award"].isin(CRAFTS)]
+    for rows, matched, total, nominated in [
+        (crafts[crafts["year"] < 2010], 30, 72, 55),
+        (crafts[crafts["year"] >= 2010], 100, 136, 126),
+    ]:
+        assert (rows["matched"].sum(), len(rows)) == (matched, total)
+        assert rows["nominated"].sum() == nominated
+
+    acting = precursor_splits(results, list(ACTING_AWARDS))
+    acting["supporting"] = acting["award"].str.contains("Supporting")
+    early, late = (acting[acting["year"] < 2010], acting[acting["year"] >= 2010])
+    for rows, agreed, won in [(early, 16, 13), (late, 40, 40)]:
+        same = rows[rows["agreed"]]
+        assert (len(same), same["sag_matched"].sum()) == (agreed, won)
+    for rows, supporting, expected in [
+        (late, False, (16, 8, 8)),
+        (late, True, (12, 9, 2)),
+        (early, True, (11, 3, 6)),
+    ]:
+        split = rows[~rows["agreed"] & (rows["supporting"] == supporting)]
+        counts = (split["sag_matched"].sum(), split["bafta_matched"].sum())
+        assert (len(split), *counts) == expected
+    split = late[~late["agreed"]]
+    missed = split[~split["sag_matched"] & ~split["bafta_matched"]]
+    assert missed["oscar_winner"].tolist() == ["Regina King"]
+
+    picture = precursor_splits(results, ["Best Picture"])
+    both_lost = picture[picture["agreed"] & ~picture["sag_matched"]]
+    assert both_lost["year"].tolist() == [2018, 2025]

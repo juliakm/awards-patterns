@@ -1,0 +1,608 @@
+year,award,body,winner,nominees,nominated,matched,oscar_winner
+2001,Best Picture,BAFTA,Gladiator,5,True,True,Gladiator
+2001,Best Picture,SAG,Traffic,5,True,False,Gladiator
+2002,Best Picture,BAFTA,The Lord of the Rings: The Fellowship of the Ring,5,True,False,A Beautiful Mind
+2002,Best Picture,SAG,Gosford Park,5,True,False,A Beautiful Mind
+2003,Best Picture,BAFTA,The Pianist,5,True,False,Chicago
+2003,Best Picture,SAG,Chicago,5,True,True,Chicago
+2004,Best Picture,BAFTA,The Lord of the Rings: The Return of the King,5,True,True,The Lord of the Rings: The Return of the King
+2004,Best Picture,SAG,The Lord of the Rings: The Return of the King,5,True,True,The Lord of the Rings: The Return of the King
+2005,Best Picture,BAFTA,The Aviator,5,True,False,Million Dollar Baby
+2005,Best Picture,SAG,Sideways,5,True,False,Million Dollar Baby
+2006,Best Picture,BAFTA,Brokeback Mountain,5,True,False,Crash
+2006,Best Picture,SAG,Crash,5,True,True,Crash
+2007,Best Picture,BAFTA,The Queen,5,True,False,The Departed
+2007,Best Picture,SAG,Little Miss Sunshine,5,True,False,The Departed
+2008,Best Picture,BAFTA,Atonement,5,True,False,No Country for Old Men
+2008,Best Picture,SAG,No Country for Old Men,5,True,True,No Country for Old Men
+2009,Best Picture,BAFTA,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2009,Best Picture,SAG,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2010,Best Picture,BAFTA,The Hurt Locker,10,True,True,The Hurt Locker
+2010,Best Picture,SAG,Inglourious Basterds,10,True,False,The Hurt Locker
+2011,Best Picture,BAFTA,The King's Speech,10,True,True,The King's Speech
+2011,Best Picture,SAG,The King's Speech,10,True,True,The King's Speech
+2012,Best Picture,BAFTA,The Artist,9,True,True,The Artist
+2012,Best Picture,SAG,The Help,9,True,False,The Artist
+2013,Best Picture,BAFTA,Argo,9,True,True,Argo
+2013,Best Picture,SAG,Argo,9,True,True,Argo
+2014,Best Picture,BAFTA,12 Years a Slave,9,True,True,12 Years a Slave
+2014,Best Picture,SAG,American Hustle,9,True,False,12 Years a Slave
+2015,Best Picture,BAFTA,Boyhood,8,True,False,Birdman or (The Unexpected Virtue of Ignorance)
+2015,Best Picture,SAG,Birdman or (The Unexpected Virtue of Ignorance),8,True,True,Birdman or (The Unexpected Virtue of Ignorance)
+2016,Best Picture,BAFTA,The Revenant,8,True,False,Spotlight
+2016,Best Picture,SAG,Spotlight,8,True,True,Spotlight
+2017,Best Picture,BAFTA,La La Land,9,True,False,Moonlight
+2017,Best Picture,SAG,Hidden Figures,9,True,False,Moonlight
+2018,Best Picture,BAFTA,"Three Billboards outside Ebbing, Missouri",9,True,False,The Shape of Water
+2018,Best Picture,SAG,"Three Billboards outside Ebbing, Missouri",9,True,False,The Shape of Water
+2019,Best Picture,BAFTA,Roma,8,True,False,Green Book
+2019,Best Picture,SAG,Black Panther,8,True,False,Green Book
+2020,Best Picture,BAFTA,1917,9,True,False,Parasite
+2020,Best Picture,SAG,Parasite,9,True,True,Parasite
+2021,Best Picture,BAFTA,Nomadland,8,True,True,Nomadland
+2021,Best Picture,SAG,The Trial of the Chicago 7,8,True,False,Nomadland
+2022,Best Picture,BAFTA,The Power of the Dog,10,True,False,CODA
+2022,Best Picture,SAG,CODA,10,True,True,CODA
+2023,Best Picture,BAFTA,All Quiet on the Western Front (Im Westen nichts Neues),10,False,False,Everything Everywhere All at Once
+2023,Best Picture,SAG,Everything Everywhere All at Once,10,True,True,Everything Everywhere All at Once
+2024,Best Picture,BAFTA,Oppenheimer,10,True,True,Oppenheimer
+2024,Best Picture,SAG,Oppenheimer,10,True,True,Oppenheimer
+2025,Best Picture,BAFTA,Conclave,10,True,False,Anora
+2025,Best Picture,SAG,Conclave,10,True,False,Anora
+2026,Best Picture,BAFTA,One Battle after Another,10,True,True,One Battle after Another
+2026,Best Picture,SAG,Sinners,10,True,False,One Battle after Another
+2001,Best Director,BAFTA,"Crouching Tiger, Hidden Dragon",5,True,False,Traffic
+2002,Best Director,BAFTA,The Lord of the Rings: The Fellowship of the Ring,5,True,False,A Beautiful Mind
+2003,Best Director,BAFTA,The Pianist,5,True,True,The Pianist
+2004,Best Director,BAFTA,Master and Commander: The Far Side of the World,5,True,False,The Lord of the Rings: The Return of the King
+2005,Best Director,BAFTA,Vera Drake,5,True,False,Million Dollar Baby
+2006,Best Director,BAFTA,Brokeback Mountain,5,True,True,Brokeback Mountain
+2007,Best Director,BAFTA,United 93,5,True,False,The Departed
+2008,Best Director,BAFTA,No Country for Old Men,5,True,True,No Country for Old Men
+2009,Best Director,BAFTA,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2010,Best Director,BAFTA,The Hurt Locker,5,True,True,The Hurt Locker
+2011,Best Director,BAFTA,The Social Network,5,True,False,The King's Speech
+2012,Best Director,BAFTA,The Artist,5,True,True,The Artist
+2013,Best Director,BAFTA,Argo,5,False,False,Life of Pi
+2014,Best Director,BAFTA,Gravity,5,True,True,Gravity
+2015,Best Director,BAFTA,Boyhood,5,True,False,Birdman or (The Unexpected Virtue of Ignorance)
+2016,Best Director,BAFTA,The Revenant,5,True,True,The Revenant
+2017,Best Director,BAFTA,La La Land,5,True,True,La La Land
+2018,Best Director,BAFTA,The Shape of Water,5,True,True,The Shape of Water
+2019,Best Director,BAFTA,Roma,5,True,True,Roma
+2020,Best Director,BAFTA,1917,5,True,False,Parasite
+2021,Best Director,BAFTA,Nomadland,5,True,True,Nomadland
+2022,Best Director,BAFTA,The Power of the Dog,5,True,True,The Power of the Dog
+2023,Best Director,BAFTA,All Quiet on the Western Front,5,False,False,Everything Everywhere All at Once
+2024,Best Director,BAFTA,Oppenheimer,5,True,True,Oppenheimer
+2025,Best Director,BAFTA,The Brutalist,5,True,False,Anora
+2026,Best Director,BAFTA,One Battle after Another,5,True,True,One Battle after Another
+2001,Best Actor,BAFTA,Jamie Bell,5,False,False,Russell Crowe
+2001,Best Actor,SAG,Benicio del Toro,5,False,False,Russell Crowe
+2002,Best Actor,BAFTA,Russell Crowe,5,True,False,Denzel Washington
+2002,Best Actor,SAG,Russell Crowe,5,True,False,Denzel Washington
+2003,Best Actor,BAFTA,Daniel Day-Lewis,5,True,False,Adrien Brody
+2003,Best Actor,SAG,Daniel Day-Lewis,5,True,False,Adrien Brody
+2004,Best Actor,BAFTA,Bill Murray,5,True,False,Sean Penn
+2004,Best Actor,SAG,Johnny Depp,5,True,False,Sean Penn
+2005,Best Actor,BAFTA,Jamie Foxx,5,True,True,Jamie Foxx
+2005,Best Actor,SAG,Jamie Foxx,5,True,True,Jamie Foxx
+2006,Best Actor,BAFTA,Philip Seymour Hoffman,5,True,True,Philip Seymour Hoffman
+2006,Best Actor,SAG,Philip Seymour Hoffman,5,True,True,Philip Seymour Hoffman
+2007,Best Actor,BAFTA,Forest Whitaker,5,True,True,Forest Whitaker
+2007,Best Actor,SAG,Forest Whitaker,5,True,True,Forest Whitaker
+2008,Best Actor,BAFTA,Daniel Day-Lewis,5,True,True,Daniel Day-Lewis
+2008,Best Actor,SAG,Daniel Day-Lewis,5,True,True,Daniel Day-Lewis
+2009,Best Actor,BAFTA,Mickey Rourke,5,True,False,Sean Penn
+2009,Best Actor,SAG,Sean Penn,5,True,True,Sean Penn
+2010,Best Actor,BAFTA,Colin Firth,5,True,False,Jeff Bridges
+2010,Best Actor,SAG,Jeff Bridges,5,True,True,Jeff Bridges
+2011,Best Actor,BAFTA,Colin Firth,5,True,True,Colin Firth
+2011,Best Actor,SAG,Colin Firth,5,True,True,Colin Firth
+2012,Best Actor,BAFTA,Jean Dujardin,5,True,True,Jean Dujardin
+2012,Best Actor,SAG,Jean Dujardin,5,True,True,Jean Dujardin
+2013,Best Actor,BAFTA,Daniel Day-Lewis,5,True,True,Daniel Day-Lewis
+2013,Best Actor,SAG,Daniel Day-Lewis,5,True,True,Daniel Day-Lewis
+2014,Best Actor,BAFTA,Chiwetel Ejiofor,5,True,False,Matthew McConaughey
+2014,Best Actor,SAG,Matthew McConaughey,5,True,True,Matthew McConaughey
+2015,Best Actor,BAFTA,Eddie Redmayne,5,True,True,Eddie Redmayne
+2015,Best Actor,SAG,Eddie Redmayne,5,True,True,Eddie Redmayne
+2016,Best Actor,BAFTA,Leonardo DiCaprio,5,True,True,Leonardo DiCaprio
+2016,Best Actor,SAG,Leonardo DiCaprio,5,True,True,Leonardo DiCaprio
+2017,Best Actor,BAFTA,Casey Affleck,5,True,True,Casey Affleck
+2017,Best Actor,SAG,Denzel Washington,5,True,False,Casey Affleck
+2018,Best Actor,BAFTA,Gary Oldman,5,True,True,Gary Oldman
+2018,Best Actor,SAG,Gary Oldman,5,True,True,Gary Oldman
+2019,Best Actor,BAFTA,Rami Malek,5,True,True,Rami Malek
+2019,Best Actor,SAG,Rami Malek,5,True,True,Rami Malek
+2020,Best Actor,BAFTA,Joaquin Phoenix,5,True,True,Joaquin Phoenix
+2020,Best Actor,SAG,Joaquin Phoenix,5,True,True,Joaquin Phoenix
+2021,Best Actor,BAFTA,Anthony Hopkins,5,True,True,Anthony Hopkins
+2021,Best Actor,SAG,Chadwick Boseman,5,True,False,Anthony Hopkins
+2022,Best Actor,BAFTA,Will Smith,5,True,True,Will Smith
+2022,Best Actor,SAG,Will Smith,5,True,True,Will Smith
+2023,Best Actor,BAFTA,Austin Butler,5,True,False,Brendan Fraser
+2023,Best Actor,SAG,Brendan Fraser,5,True,True,Brendan Fraser
+2024,Best Actor,BAFTA,Cillian Murphy,5,True,True,Cillian Murphy
+2024,Best Actor,SAG,Cillian Murphy,5,True,True,Cillian Murphy
+2025,Best Actor,BAFTA,Adrien Brody,5,True,True,Adrien Brody
+2025,Best Actor,SAG,Timothée Chalamet,5,True,False,Adrien Brody
+2026,Best Actor,BAFTA,Robert Aramayo,5,False,False,Michael B. Jordan
+2026,Best Actor,SAG,Michael B. Jordan,5,True,True,Michael B. Jordan
+2001,Best Actress,BAFTA,Julia Roberts,5,True,True,Julia Roberts
+2001,Best Actress,SAG,Julia Roberts,5,True,True,Julia Roberts
+2002,Best Actress,BAFTA,Judi Dench,5,True,False,Halle Berry
+2002,Best Actress,SAG,Halle Berry,5,True,True,Halle Berry
+2003,Best Actress,BAFTA,Nicole Kidman,5,True,True,Nicole Kidman
+2003,Best Actress,SAG,Renée Zellweger,5,True,False,Nicole Kidman
+2004,Best Actress,BAFTA,Scarlett Johansson,5,False,False,Charlize Theron
+2004,Best Actress,SAG,Charlize Theron,5,True,True,Charlize Theron
+2005,Best Actress,BAFTA,Imelda Staunton,5,True,False,Hilary Swank
+2005,Best Actress,SAG,Hilary Swank,5,True,True,Hilary Swank
+2006,Best Actress,BAFTA,Reese Witherspoon,5,True,True,Reese Witherspoon
+2006,Best Actress,SAG,Reese Witherspoon,5,True,True,Reese Witherspoon
+2007,Best Actress,BAFTA,Helen Mirren,5,True,True,Helen Mirren
+2007,Best Actress,SAG,Helen Mirren,5,True,True,Helen Mirren
+2008,Best Actress,BAFTA,Marion Cotillard,5,True,True,Marion Cotillard
+2008,Best Actress,SAG,Julie Christie,5,True,False,Marion Cotillard
+2009,Best Actress,BAFTA,Kate Winslet,5,True,True,Kate Winslet
+2009,Best Actress,SAG,Meryl Streep,5,True,False,Kate Winslet
+2010,Best Actress,BAFTA,Carey Mulligan,5,True,False,Sandra Bullock
+2010,Best Actress,SAG,Sandra Bullock,5,True,True,Sandra Bullock
+2011,Best Actress,BAFTA,Natalie Portman,5,True,True,Natalie Portman
+2011,Best Actress,SAG,Natalie Portman,5,True,True,Natalie Portman
+2012,Best Actress,BAFTA,Meryl Streep,5,True,True,Meryl Streep
+2012,Best Actress,SAG,Viola Davis,5,True,False,Meryl Streep
+2013,Best Actress,BAFTA,Emmanuelle Riva,5,True,False,Jennifer Lawrence
+2013,Best Actress,SAG,Jennifer Lawrence,5,True,True,Jennifer Lawrence
+2014,Best Actress,BAFTA,Cate Blanchett,5,True,True,Cate Blanchett
+2014,Best Actress,SAG,Cate Blanchett,5,True,True,Cate Blanchett
+2015,Best Actress,BAFTA,Julianne Moore,5,True,True,Julianne Moore
+2015,Best Actress,SAG,Julianne Moore,5,True,True,Julianne Moore
+2016,Best Actress,BAFTA,Brie Larson,5,True,True,Brie Larson
+2016,Best Actress,SAG,Brie Larson,5,True,True,Brie Larson
+2017,Best Actress,BAFTA,Emma Stone,5,True,True,Emma Stone
+2017,Best Actress,SAG,Emma Stone,5,True,True,Emma Stone
+2018,Best Actress,BAFTA,Frances McDormand,5,True,True,Frances McDormand
+2018,Best Actress,SAG,Frances McDormand,5,True,True,Frances McDormand
+2019,Best Actress,BAFTA,Olivia Colman,5,True,True,Olivia Colman
+2019,Best Actress,SAG,Glenn Close,5,True,False,Olivia Colman
+2020,Best Actress,BAFTA,Renée Zellweger,5,True,True,Renée Zellweger
+2020,Best Actress,SAG,Renée Zellweger,5,True,True,Renée Zellweger
+2021,Best Actress,BAFTA,Frances McDormand,5,True,True,Frances McDormand
+2021,Best Actress,SAG,Viola Davis,5,True,False,Frances McDormand
+2022,Best Actress,BAFTA,Joanna Scanlan,5,False,False,Jessica Chastain
+2022,Best Actress,SAG,Jessica Chastain,5,True,True,Jessica Chastain
+2023,Best Actress,BAFTA,Cate Blanchett,5,True,False,Michelle Yeoh
+2023,Best Actress,SAG,Michelle Yeoh,5,True,True,Michelle Yeoh
+2024,Best Actress,BAFTA,Emma Stone,5,True,True,Emma Stone
+2024,Best Actress,SAG,Lily Gladstone,5,True,False,Emma Stone
+2025,Best Actress,BAFTA,Mikey Madison,5,True,True,Mikey Madison
+2025,Best Actress,SAG,Demi Moore,5,True,False,Mikey Madison
+2026,Best Actress,BAFTA,Jessie Buckley,5,True,True,Jessie Buckley
+2026,Best Actress,SAG,Jessie Buckley,5,True,True,Jessie Buckley
+2001,Best Supporting Actor,BAFTA,Benicio Del Toro,5,True,True,Benicio Del Toro
+2001,Best Supporting Actor,SAG,Albert Finney,5,True,False,Benicio Del Toro
+2002,Best Supporting Actor,BAFTA,Jim Broadbent,5,True,True,Jim Broadbent
+2002,Best Supporting Actor,SAG,Ian McKellen,5,True,False,Jim Broadbent
+2003,Best Supporting Actor,BAFTA,Christopher Walken,5,True,False,Chris Cooper
+2003,Best Supporting Actor,SAG,Christopher Walken,5,True,False,Chris Cooper
+2004,Best Supporting Actor,BAFTA,Bill Nighy,5,False,False,Tim Robbins
+2004,Best Supporting Actor,SAG,Tim Robbins,5,True,True,Tim Robbins
+2005,Best Supporting Actor,BAFTA,Clive Owen,5,True,False,Morgan Freeman
+2005,Best Supporting Actor,SAG,Morgan Freeman,5,True,True,Morgan Freeman
+2006,Best Supporting Actor,BAFTA,Jake Gyllenhaal,5,True,False,George Clooney
+2006,Best Supporting Actor,SAG,Paul Giamatti,5,True,False,George Clooney
+2007,Best Supporting Actor,BAFTA,Alan Arkin,5,True,True,Alan Arkin
+2007,Best Supporting Actor,SAG,Eddie Murphy,5,True,False,Alan Arkin
+2008,Best Supporting Actor,BAFTA,Javier Bardem,5,True,True,Javier Bardem
+2008,Best Supporting Actor,SAG,Javier Bardem,5,True,True,Javier Bardem
+2009,Best Supporting Actor,BAFTA,Heath Ledger,5,True,True,Heath Ledger
+2009,Best Supporting Actor,SAG,Heath Ledger,5,True,True,Heath Ledger
+2010,Best Supporting Actor,BAFTA,Christoph Waltz,5,True,True,Christoph Waltz
+2010,Best Supporting Actor,SAG,Christoph Waltz,5,True,True,Christoph Waltz
+2011,Best Supporting Actor,BAFTA,Geoffrey Rush,5,True,False,Christian Bale
+2011,Best Supporting Actor,SAG,Christian Bale,5,True,True,Christian Bale
+2012,Best Supporting Actor,BAFTA,Christopher Plummer,5,True,True,Christopher Plummer
+2012,Best Supporting Actor,SAG,Christopher Plummer,5,True,True,Christopher Plummer
+2013,Best Supporting Actor,BAFTA,Christoph Waltz,5,True,True,Christoph Waltz
+2013,Best Supporting Actor,SAG,Tommy Lee Jones,5,True,False,Christoph Waltz
+2014,Best Supporting Actor,BAFTA,Barkhad Abdi,5,True,False,Jared Leto
+2014,Best Supporting Actor,SAG,Jared Leto,5,True,True,Jared Leto
+2015,Best Supporting Actor,BAFTA,J.K. Simmons,5,True,True,J.K. Simmons
+2015,Best Supporting Actor,SAG,J.K. Simmons,5,True,True,J.K. Simmons
+2016,Best Supporting Actor,BAFTA,Mark Rylance,5,True,True,Mark Rylance
+2016,Best Supporting Actor,SAG,Idris Elba,5,False,False,Mark Rylance
+2017,Best Supporting Actor,BAFTA,Dev Patel,5,True,False,Mahershala Ali
+2017,Best Supporting Actor,SAG,Mahershala Ali,5,True,True,Mahershala Ali
+2018,Best Supporting Actor,BAFTA,Sam Rockwell,5,True,True,Sam Rockwell
+2018,Best Supporting Actor,SAG,Sam Rockwell,5,True,True,Sam Rockwell
+2019,Best Supporting Actor,BAFTA,Mahershala Ali,5,True,True,Mahershala Ali
+2019,Best Supporting Actor,SAG,Mahershala Ali,5,True,True,Mahershala Ali
+2020,Best Supporting Actor,BAFTA,Brad Pitt,5,True,True,Brad Pitt
+2020,Best Supporting Actor,SAG,Brad Pitt,5,True,True,Brad Pitt
+2021,Best Supporting Actor,BAFTA,Daniel Kaluuya,5,True,True,Daniel Kaluuya
+2021,Best Supporting Actor,SAG,Daniel Kaluuya,5,True,True,Daniel Kaluuya
+2022,Best Supporting Actor,BAFTA,Troy Kotsur,5,True,True,Troy Kotsur
+2022,Best Supporting Actor,SAG,Troy Kotsur,5,True,True,Troy Kotsur
+2023,Best Supporting Actor,BAFTA,Barry Keoghan,5,True,False,Ke Huy Quan
+2023,Best Supporting Actor,SAG,Ke Huy Quan,5,True,True,Ke Huy Quan
+2024,Best Supporting Actor,BAFTA,Robert Downey Jr.,5,True,True,Robert Downey Jr.
+2024,Best Supporting Actor,SAG,Robert Downey Jr.,5,True,True,Robert Downey Jr.
+2025,Best Supporting Actor,BAFTA,Kieran Culkin,5,True,True,Kieran Culkin
+2025,Best Supporting Actor,SAG,Kieran Culkin,5,True,True,Kieran Culkin
+2026,Best Supporting Actor,BAFTA,Sean Penn,5,True,True,Sean Penn
+2026,Best Supporting Actor,SAG,Sean Penn,5,True,True,Sean Penn
+2001,Best Supporting Actress,BAFTA,Julie Walters,5,True,False,Marcia Gay Harden
+2001,Best Supporting Actress,SAG,Judi Dench,5,True,False,Marcia Gay Harden
+2002,Best Supporting Actress,BAFTA,Jennifer Connelly,5,True,True,Jennifer Connelly
+2002,Best Supporting Actress,SAG,Helen Mirren,5,True,False,Jennifer Connelly
+2003,Best Supporting Actress,BAFTA,Catherine Zeta-Jones,5,True,True,Catherine Zeta-Jones
+2003,Best Supporting Actress,SAG,Catherine Zeta-Jones,5,True,True,Catherine Zeta-Jones
+2004,Best Supporting Actress,BAFTA,Renée Zellweger,5,True,True,Renée Zellweger
+2004,Best Supporting Actress,SAG,Renée Zellweger,5,True,True,Renée Zellweger
+2005,Best Supporting Actress,BAFTA,Cate Blanchett,5,True,True,Cate Blanchett
+2005,Best Supporting Actress,SAG,Cate Blanchett,5,True,True,Cate Blanchett
+2006,Best Supporting Actress,BAFTA,Thandiwe Newton,5,False,False,Rachel Weisz
+2006,Best Supporting Actress,SAG,Rachel Weisz,5,True,True,Rachel Weisz
+2007,Best Supporting Actress,BAFTA,Jennifer Hudson,5,True,True,Jennifer Hudson
+2007,Best Supporting Actress,SAG,Jennifer Hudson,5,True,True,Jennifer Hudson
+2008,Best Supporting Actress,BAFTA,Tilda Swinton,5,True,True,Tilda Swinton
+2008,Best Supporting Actress,SAG,Ruby Dee,5,True,False,Tilda Swinton
+2009,Best Supporting Actress,BAFTA,Penélope Cruz,5,True,True,Penélope Cruz
+2009,Best Supporting Actress,SAG,Kate Winslet,5,False,False,Penélope Cruz
+2010,Best Supporting Actress,BAFTA,Mo'Nique,5,True,True,Mo'Nique
+2010,Best Supporting Actress,SAG,Mo'Nique,5,True,True,Mo'Nique
+2011,Best Supporting Actress,BAFTA,Helena Bonham Carter,5,True,False,Melissa Leo
+2011,Best Supporting Actress,SAG,Melissa Leo,5,True,True,Melissa Leo
+2012,Best Supporting Actress,BAFTA,Octavia Spencer,5,True,True,Octavia Spencer
+2012,Best Supporting Actress,SAG,Octavia Spencer,5,True,True,Octavia Spencer
+2013,Best Supporting Actress,BAFTA,Anne Hathaway,5,True,True,Anne Hathaway
+2013,Best Supporting Actress,SAG,Anne Hathaway,5,True,True,Anne Hathaway
+2014,Best Supporting Actress,BAFTA,Jennifer Lawrence,5,True,False,Lupita Nyong'o
+2014,Best Supporting Actress,SAG,Lupita Nyong'o,5,True,True,Lupita Nyong'o
+2015,Best Supporting Actress,BAFTA,Patricia Arquette,5,True,True,Patricia Arquette
+2015,Best Supporting Actress,SAG,Patricia Arquette,5,True,True,Patricia Arquette
+2016,Best Supporting Actress,BAFTA,Kate Winslet,5,True,False,Alicia Vikander
+2016,Best Supporting Actress,SAG,Alicia Vikander,5,True,True,Alicia Vikander
+2017,Best Supporting Actress,BAFTA,Viola Davis,5,True,True,Viola Davis
+2017,Best Supporting Actress,SAG,Viola Davis,5,True,True,Viola Davis
+2018,Best Supporting Actress,BAFTA,Allison Janney,5,True,True,Allison Janney
+2018,Best Supporting Actress,SAG,Allison Janney,5,True,True,Allison Janney
+2019,Best Supporting Actress,BAFTA,Rachel Weisz,5,True,False,Regina King
+2019,Best Supporting Actress,SAG,Emily Blunt,5,False,False,Regina King
+2020,Best Supporting Actress,BAFTA,Laura Dern,5,True,True,Laura Dern
+2020,Best Supporting Actress,SAG,Laura Dern,5,True,True,Laura Dern
+2021,Best Supporting Actress,BAFTA,Yuh-Jung Youn,5,True,True,Yuh-Jung Youn
+2021,Best Supporting Actress,SAG,Yuh-Jung Youn,5,True,True,Yuh-Jung Youn
+2022,Best Supporting Actress,BAFTA,Ariana DeBose,5,True,True,Ariana DeBose
+2022,Best Supporting Actress,SAG,Ariana DeBose,5,True,True,Ariana DeBose
+2023,Best Supporting Actress,BAFTA,Kerry Condon,5,True,False,Jamie Lee Curtis
+2023,Best Supporting Actress,SAG,Jamie Lee Curtis,5,True,True,Jamie Lee Curtis
+2024,Best Supporting Actress,BAFTA,Da'Vine Joy Randolph,5,True,True,Da'Vine Joy Randolph
+2024,Best Supporting Actress,SAG,Da'Vine Joy Randolph,5,True,True,Da'Vine Joy Randolph
+2025,Best Supporting Actress,BAFTA,Zoe Saldaña,5,True,True,Zoe Saldaña
+2025,Best Supporting Actress,SAG,Zoe Saldaña,5,True,True,Zoe Saldaña
+2026,Best Supporting Actress,BAFTA,Wunmi Mosaku,5,True,False,Amy Madigan
+2026,Best Supporting Actress,SAG,Amy Madigan,5,True,True,Amy Madigan
+2001,Original Screenplay,BAFTA,Almost Famous,5,True,True,Almost Famous
+2002,Original Screenplay,BAFTA,Amélie,5,True,False,Gosford Park
+2003,Original Screenplay,BAFTA,Talk to Her,5,True,True,Talk to Her
+2004,Original Screenplay,BAFTA,The Station Agent,5,False,False,Lost in Translation
+2005,Original Screenplay,BAFTA,Eternal Sunshine of the Spotless Mind,5,True,True,Eternal Sunshine of the Spotless Mind
+2006,Original Screenplay,BAFTA,Crash,5,True,True,Crash
+2007,Original Screenplay,BAFTA,Little Miss Sunshine,5,True,True,Little Miss Sunshine
+2008,Original Screenplay,BAFTA,Juno,5,True,True,Juno
+2009,Original Screenplay,BAFTA,In Bruges,5,True,False,Milk
+2010,Original Screenplay,BAFTA,The Hurt Locker,5,True,True,The Hurt Locker
+2011,Original Screenplay,BAFTA,The King's Speech,5,True,True,The King's Speech
+2012,Original Screenplay,BAFTA,The Artist,5,True,False,Midnight in Paris
+2013,Original Screenplay,BAFTA,Django Unchained,5,True,True,Django Unchained
+2014,Original Screenplay,BAFTA,American Hustle,5,True,False,Her
+2015,Original Screenplay,BAFTA,The Grand Budapest Hotel,5,True,False,Birdman or (The Unexpected Virtue of Ignorance)
+2016,Original Screenplay,BAFTA,Spotlight,5,True,True,Spotlight
+2017,Original Screenplay,BAFTA,Manchester by the Sea,5,True,True,Manchester by the Sea
+2018,Original Screenplay,BAFTA,"Three Billboards outside Ebbing, Missouri",5,True,False,Get Out
+2019,Original Screenplay,BAFTA,The Favourite,5,True,False,Green Book
+2020,Original Screenplay,BAFTA,Parasite,5,True,True,Parasite
+2021,Original Screenplay,BAFTA,Promising Young Woman,5,True,True,Promising Young Woman
+2022,Original Screenplay,BAFTA,Licorice Pizza,5,True,False,Belfast
+2023,Original Screenplay,BAFTA,The Banshees of Inisherin,5,True,False,Everything Everywhere All at Once
+2024,Original Screenplay,BAFTA,Anatomy of a Fall,5,True,True,Anatomy of a Fall
+2025,Original Screenplay,BAFTA,A Real Pain,5,True,False,Anora
+2026,Original Screenplay,BAFTA,Sinners,5,True,True,Sinners
+2001,Adapted Screenplay,BAFTA,Traffic,5,True,True,Traffic
+2002,Adapted Screenplay,BAFTA,Shrek,5,True,False,A Beautiful Mind
+2003,Adapted Screenplay,BAFTA,Adaptation,5,True,False,The Pianist
+2004,Adapted Screenplay,BAFTA,The Lord of the Rings: The Return of the King,5,True,True,The Lord of the Rings: The Return of the King
+2005,Adapted Screenplay,BAFTA,Sideways,5,True,True,Sideways
+2006,Adapted Screenplay,BAFTA,Brokeback Mountain,5,True,True,Brokeback Mountain
+2007,Adapted Screenplay,BAFTA,The Last King of Scotland,5,False,False,The Departed
+2008,Adapted Screenplay,BAFTA,The Diving Bell and the Butterfly,5,True,False,No Country for Old Men
+2009,Adapted Screenplay,BAFTA,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2010,Adapted Screenplay,BAFTA,Up in the Air,5,True,False,Precious: Based on the Novel 'Push' by Sapphire
+2011,Adapted Screenplay,BAFTA,The Social Network,5,True,True,The Social Network
+2012,Adapted Screenplay,BAFTA,Tinker Tailor Soldier Spy,5,True,False,The Descendants
+2013,Adapted Screenplay,BAFTA,Silver Linings Playbook,5,True,False,Argo
+2014,Adapted Screenplay,BAFTA,Philomena,5,True,False,12 Years a Slave
+2015,Adapted Screenplay,BAFTA,The Theory of Everything,5,True,False,The Imitation Game
+2016,Adapted Screenplay,BAFTA,The Big Short,5,True,True,The Big Short
+2017,Adapted Screenplay,BAFTA,Lion,5,True,False,Moonlight
+2018,Adapted Screenplay,BAFTA,Call Me by Your Name,5,True,True,Call Me by Your Name
+2019,Adapted Screenplay,BAFTA,BlacKkKlansman,5,True,True,BlacKkKlansman
+2020,Adapted Screenplay,BAFTA,Jojo Rabbit,5,True,True,Jojo Rabbit
+2021,Adapted Screenplay,BAFTA,The Father,5,True,True,The Father
+2022,Adapted Screenplay,BAFTA,CODA,5,True,True,CODA
+2023,Adapted Screenplay,BAFTA,All Quiet on the Western Front,5,True,False,Women Talking
+2024,Adapted Screenplay,BAFTA,American Fiction,5,True,True,American Fiction
+2025,Adapted Screenplay,BAFTA,Conclave,5,True,True,Conclave
+2026,Adapted Screenplay,BAFTA,One Battle after Another,5,True,True,One Battle after Another
+2001,Cinematography,BAFTA,Gladiator,5,True,False,"Crouching Tiger, Hidden Dragon"
+2002,Cinematography,BAFTA,The Man Who Wasn't There,5,True,False,The Lord of the Rings: The Fellowship of the Ring
+2003,Cinematography,BAFTA,Road to Perdition,5,True,True,Road to Perdition
+2004,Cinematography,BAFTA,The Lord of the Rings: The Return of the King,5,False,False,Master and Commander: The Far Side of the World
+2005,Cinematography,BAFTA,Collateral,5,False,False,The Aviator
+2006,Cinematography,BAFTA,Memoirs of a Geisha,5,True,True,Memoirs of a Geisha
+2007,Cinematography,BAFTA,Children of Men,5,True,False,Pan's Labyrinth
+2008,Cinematography,BAFTA,No Country for Old Men,5,True,False,There Will Be Blood
+2009,Cinematography,BAFTA,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2010,Cinematography,BAFTA,The Hurt Locker,5,True,False,Avatar
+2011,Cinematography,BAFTA,True Grit,5,True,False,Inception
+2012,Cinematography,BAFTA,The Artist,5,True,False,Hugo
+2013,Cinematography,BAFTA,Life of Pi,5,True,True,Life of Pi
+2014,Cinematography,BAFTA,Gravity,5,True,True,Gravity
+2015,Cinematography,BAFTA,Birdman or (The Unexpected Virtue of Ignorance),5,True,True,Birdman or (The Unexpected Virtue of Ignorance)
+2016,Cinematography,BAFTA,The Revenant,5,True,True,The Revenant
+2017,Cinematography,BAFTA,La La Land,5,True,True,La La Land
+2018,Cinematography,BAFTA,Blade Runner 2049,5,True,True,Blade Runner 2049
+2019,Cinematography,BAFTA,Roma,5,True,True,Roma
+2020,Cinematography,BAFTA,1917,5,True,True,1917
+2021,Cinematography,BAFTA,Nomadland,5,True,False,Mank
+2022,Cinematography,BAFTA,Dune,5,True,True,Dune
+2023,Cinematography,BAFTA,All Quiet on the Western Front,5,True,True,All Quiet on the Western Front
+2024,Cinematography,BAFTA,Oppenheimer,5,True,True,Oppenheimer
+2025,Cinematography,BAFTA,The Brutalist,5,True,True,The Brutalist
+2026,Cinematography,BAFTA,One Battle after Another,5,True,False,Sinners
+2001,Film Editing,BAFTA,Gladiator,5,True,False,Traffic
+2002,Film Editing,BAFTA,Mulholland Drive,5,False,False,Black Hawk Down
+2003,Film Editing,BAFTA,City of God,5,False,False,Chicago
+2004,Film Editing,BAFTA,Lost in Translation,5,False,False,The Lord of the Rings: The Return of the King
+2005,Film Editing,BAFTA,Eternal Sunshine of the Spotless Mind,5,False,False,The Aviator
+2006,Film Editing,BAFTA,The Constant Gardener,5,True,False,Crash
+2007,Film Editing,BAFTA,United 93,5,True,False,The Departed
+2008,Film Editing,BAFTA,The Bourne Ultimatum,5,True,True,The Bourne Ultimatum
+2009,Film Editing,BAFTA,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2010,Film Editing,BAFTA,The Hurt Locker,5,True,True,The Hurt Locker
+2011,Film Editing,BAFTA,The Social Network,5,True,True,The Social Network
+2012,Film Editing,BAFTA,Senna,5,False,False,The Girl with the Dragon Tattoo
+2013,Film Editing,BAFTA,Argo,5,True,True,Argo
+2014,Film Editing,BAFTA,Rush,5,False,False,Gravity
+2015,Film Editing,BAFTA,Whiplash,5,True,True,Whiplash
+2016,Film Editing,BAFTA,Mad Max: Fury Road,5,True,True,Mad Max: Fury Road
+2017,Film Editing,BAFTA,Hacksaw Ridge,5,True,True,Hacksaw Ridge
+2018,Film Editing,BAFTA,Baby Driver,5,True,False,Dunkirk
+2019,Film Editing,BAFTA,Vice,5,True,False,Bohemian Rhapsody
+2020,Film Editing,BAFTA,Ford v Ferrari,5,True,True,Ford v Ferrari
+2021,Film Editing,BAFTA,Sound of Metal,5,True,True,Sound of Metal
+2022,Film Editing,BAFTA,No Time to Die,5,False,False,Dune
+2023,Film Editing,BAFTA,Everything Everywhere All at Once,5,True,True,Everything Everywhere All at Once
+2024,Film Editing,BAFTA,Oppenheimer,5,True,True,Oppenheimer
+2025,Film Editing,BAFTA,Conclave,5,True,False,Anora
+2026,Film Editing,BAFTA,One Battle after Another,5,True,True,One Battle after Another
+2001,Production Design,BAFTA,Gladiator,5,True,False,"Crouching Tiger, Hidden Dragon"
+2002,Production Design,BAFTA,Amélie,5,True,False,Moulin Rouge
+2003,Production Design,BAFTA,Road to Perdition,5,True,False,Chicago
+2004,Production Design,BAFTA,Master and Commander: The Far Side of the World,5,True,False,The Lord of the Rings: The Return of the King
+2005,Production Design,BAFTA,The Aviator,5,True,True,The Aviator
+2006,Production Design,BAFTA,Harry Potter and the Goblet of Fire,5,True,False,Memoirs of a Geisha
+2007,Production Design,BAFTA,Children of Men,5,False,False,Pan's Labyrinth
+2008,Production Design,BAFTA,Atonement,5,True,False,Sweeney Todd The Demon Barber of Fleet Street
+2009,Production Design,BAFTA,The Curious Case of Benjamin Button,5,True,True,The Curious Case of Benjamin Button
+2010,Production Design,BAFTA,Avatar,5,True,True,Avatar
+2011,Production Design,BAFTA,Inception,5,True,False,Alice in Wonderland
+2012,Production Design,BAFTA,Hugo,5,True,True,Hugo
+2013,Production Design,BAFTA,Les Misérables,5,True,False,Lincoln
+2014,Production Design,BAFTA,The Great Gatsby,5,True,True,The Great Gatsby
+2015,Production Design,BAFTA,The Grand Budapest Hotel,5,True,True,The Grand Budapest Hotel
+2016,Production Design,BAFTA,Mad Max: Fury Road,5,True,True,Mad Max: Fury Road
+2017,Production Design,BAFTA,Fantastic Beasts and Where to Find Them,5,True,False,La La Land
+2018,Production Design,BAFTA,The Shape of Water,5,True,True,The Shape of Water
+2019,Production Design,BAFTA,The Favourite,5,True,False,Black Panther
+2020,Production Design,BAFTA,1917,5,True,False,Once upon a Time...in Hollywood
+2021,Production Design,BAFTA,Mank,5,True,True,Mank
+2022,Production Design,BAFTA,Dune,5,True,True,Dune
+2023,Production Design,BAFTA,Babylon,5,True,False,All Quiet on the Western Front
+2024,Production Design,BAFTA,Poor Things,5,True,True,Poor Things
+2025,Production Design,BAFTA,Wicked,5,True,True,Wicked
+2026,Production Design,BAFTA,Frankenstein,5,True,True,Frankenstein
+2001,Costume Design,BAFTA,"Crouching Tiger, Hidden Dragon",5,True,False,Gladiator
+2002,Costume Design,BAFTA,Gosford Park,5,True,False,Moulin Rouge
+2003,Costume Design,BAFTA,The Lord of the Rings: The Two Towers,5,False,False,Chicago
+2004,Costume Design,BAFTA,Master and Commander: The Far Side of the World,5,True,False,The Lord of the Rings: The Return of the King
+2005,Costume Design,BAFTA,Vera Drake,5,False,False,The Aviator
+2006,Costume Design,BAFTA,Memoirs of a Geisha,5,True,True,Memoirs of a Geisha
+2007,Costume Design,BAFTA,Pan's Labyrinth,5,False,False,Marie Antoinette
+2008,Costume Design,BAFTA,La Vie en Rose,5,True,False,Elizabeth: The Golden Age
+2009,Costume Design,BAFTA,The Duchess,5,True,True,The Duchess
+2010,Costume Design,BAFTA,The Young Victoria,5,True,True,The Young Victoria
+2011,Costume Design,BAFTA,Alice in Wonderland,5,True,True,Alice in Wonderland
+2012,Costume Design,BAFTA,The Artist,5,True,True,The Artist
+2013,Costume Design,BAFTA,Anna Karenina,5,True,True,Anna Karenina
+2014,Costume Design,BAFTA,The Great Gatsby,5,True,True,The Great Gatsby
+2015,Costume Design,BAFTA,The Grand Budapest Hotel,5,True,True,The Grand Budapest Hotel
+2016,Costume Design,BAFTA,Mad Max: Fury Road,5,True,True,Mad Max: Fury Road
+2017,Costume Design,BAFTA,Jackie,5,True,False,Fantastic Beasts and Where to Find Them
+2018,Costume Design,BAFTA,Phantom Thread,5,True,True,Phantom Thread
+2019,Costume Design,BAFTA,The Favourite,5,True,False,Black Panther
+2020,Costume Design,BAFTA,Little Women,5,True,True,Little Women
+2021,Costume Design,BAFTA,Ma Rainey's Black Bottom,5,True,True,Ma Rainey's Black Bottom
+2022,Costume Design,BAFTA,Cruella,5,True,True,Cruella
+2023,Costume Design,BAFTA,Elvis,5,True,False,Black Panther: Wakanda Forever
+2024,Costume Design,BAFTA,Poor Things,5,True,True,Poor Things
+2025,Costume Design,BAFTA,Wicked,5,True,True,Wicked
+2026,Costume Design,BAFTA,Frankenstein,5,True,True,Frankenstein
+2001,Makeup and Hairstyling,BAFTA,Dr. Seuss' How the Grinch Stole Christmas,3,True,True,Dr. Seuss' How the Grinch Stole Christmas
+2002,Makeup and Hairstyling,BAFTA,The Lord of the Rings: The Fellowship of the Ring,3,True,True,The Lord of the Rings: The Fellowship of the Ring
+2003,Makeup and Hairstyling,BAFTA,Frida,2,True,True,Frida
+2004,Makeup and Hairstyling,BAFTA,Pirates of the Caribbean: The Curse of the Black Pearl,3,True,False,The Lord of the Rings: The Return of the King
+2005,Makeup and Hairstyling,BAFTA,The Aviator,3,False,False,Lemony Snicket's A Series of Unfortunate Events
+2006,Makeup and Hairstyling,BAFTA,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",3,True,True,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+2007,Makeup and Hairstyling,BAFTA,Pan's Labyrinth,3,True,True,Pan's Labyrinth
+2008,Makeup and Hairstyling,BAFTA,La Vie en Rose,3,True,True,La Vie en Rose
+2009,Makeup and Hairstyling,BAFTA,The Curious Case of Benjamin Button,3,True,True,The Curious Case of Benjamin Button
+2010,Makeup and Hairstyling,BAFTA,The Young Victoria,3,True,False,Star Trek
+2011,Makeup and Hairstyling,BAFTA,Alice in Wonderland,3,False,False,The Wolfman
+2012,Makeup and Hairstyling,BAFTA,The Iron Lady,3,True,True,The Iron Lady
+2013,Makeup and Hairstyling,BAFTA,Les Misérables,3,True,True,Les Misérables
+2014,Makeup and Hairstyling,BAFTA,American Hustle,3,False,False,Dallas Buyers Club
+2015,Makeup and Hairstyling,BAFTA,The Grand Budapest Hotel,3,True,True,The Grand Budapest Hotel
+2016,Makeup and Hairstyling,BAFTA,Mad Max: Fury Road,3,True,True,Mad Max: Fury Road
+2017,Makeup and Hairstyling,BAFTA,Florence Foster Jenkins,3,False,False,Suicide Squad
+2018,Makeup and Hairstyling,BAFTA,Darkest Hour,3,True,True,Darkest Hour
+2019,Makeup and Hairstyling,BAFTA,The Favourite,3,False,False,Vice
+2020,Makeup and Hairstyling,BAFTA,Bombshell,5,True,True,Bombshell
+2021,Makeup and Hairstyling,BAFTA,Ma Rainey's Black Bottom,5,True,True,Ma Rainey's Black Bottom
+2022,Makeup and Hairstyling,BAFTA,The Eyes of Tammy Faye,5,True,True,The Eyes of Tammy Faye
+2023,Makeup and Hairstyling,BAFTA,Elvis,5,True,False,The Whale
+2024,Makeup and Hairstyling,BAFTA,Poor Things,5,True,True,Poor Things
+2025,Makeup and Hairstyling,BAFTA,The Substance,5,True,True,The Substance
+2026,Makeup and Hairstyling,BAFTA,Frankenstein,5,True,True,Frankenstein
+2001,Sound,BAFTA,Almost Famous,5,False,False,Gladiator
+2002,Sound,BAFTA,Moulin Rouge,5,True,False,Black Hawk Down
+2003,Sound,BAFTA,Chicago,5,True,True,Chicago
+2004,Sound,BAFTA,Master and Commander: The Far Side of the World,5,True,False,The Lord of the Rings: The Return of the King
+2005,Sound,BAFTA,Ray,5,True,True,Ray
+2006,Sound,BAFTA,Walk the Line,5,True,False,King Kong
+2007,Sound,BAFTA,Casino Royale,5,False,False,Dreamgirls
+2008,Sound,BAFTA,The Bourne Ultimatum,5,True,True,The Bourne Ultimatum
+2009,Sound,BAFTA,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2010,Sound,BAFTA,The Hurt Locker,5,True,True,The Hurt Locker
+2011,Sound,BAFTA,Inception,5,True,True,Inception
+2012,Sound,BAFTA,Hugo,5,True,True,Hugo
+2013,Sound,BAFTA,Les Misérables,5,True,True,Les Misérables
+2014,Sound,BAFTA,Gravity,5,True,True,Gravity
+2015,Sound,BAFTA,Whiplash,5,True,True,Whiplash
+2016,Sound,BAFTA,The Revenant,5,True,False,Mad Max: Fury Road
+2017,Sound,BAFTA,Arrival,5,True,False,Hacksaw Ridge
+2018,Sound,BAFTA,Dunkirk,5,True,True,Dunkirk
+2019,Sound,BAFTA,Bohemian Rhapsody,5,True,True,Bohemian Rhapsody
+2020,Sound,BAFTA,1917,5,True,True,1917
+2021,Sound,BAFTA,Sound of Metal,5,True,True,Sound of Metal
+2022,Sound,BAFTA,Dune,5,True,True,Dune
+2023,Sound,BAFTA,All Quiet on the Western Front,5,True,False,Top Gun: Maverick
+2024,Sound,BAFTA,The Zone of Interest,5,True,True,The Zone of Interest
+2025,Sound,BAFTA,Dune: Part Two,5,True,True,Dune: Part Two
+2026,Sound,BAFTA,F1,5,True,True,F1
+2001,Visual Effects,BAFTA,The Perfect Storm,3,True,False,Gladiator
+2002,Visual Effects,BAFTA,The Lord of the Rings: The Fellowship of the Ring,3,True,True,The Lord of the Rings: The Fellowship of the Ring
+2003,Visual Effects,BAFTA,The Lord of the Rings: The Two Towers,3,True,True,The Lord of the Rings: The Two Towers
+2004,Visual Effects,BAFTA,The Lord of the Rings: The Return of the King,3,True,True,The Lord of the Rings: The Return of the King
+2005,Visual Effects,BAFTA,The Day After Tomorrow,3,False,False,Spider-Man 2
+2006,Visual Effects,BAFTA,King Kong,3,True,True,King Kong
+2007,Visual Effects,BAFTA,Pirates of the Caribbean: Dead Man's Chest,3,True,True,Pirates of the Caribbean: Dead Man's Chest
+2008,Visual Effects,BAFTA,The Golden Compass,3,True,True,The Golden Compass
+2009,Visual Effects,BAFTA,The Curious Case of Benjamin Button,3,True,True,The Curious Case of Benjamin Button
+2010,Visual Effects,BAFTA,Avatar,3,True,True,Avatar
+2011,Visual Effects,BAFTA,Inception,5,True,True,Inception
+2012,Visual Effects,BAFTA,Harry Potter and the Deathly Hallows Part 2,5,True,False,Hugo
+2013,Visual Effects,BAFTA,Life of Pi,5,True,True,Life of Pi
+2014,Visual Effects,BAFTA,Gravity,5,True,True,Gravity
+2015,Visual Effects,BAFTA,Interstellar,5,True,True,Interstellar
+2016,Visual Effects,BAFTA,Star Wars: The Force Awakens,5,True,False,Ex Machina
+2017,Visual Effects,BAFTA,The Jungle Book,5,True,True,The Jungle Book
+2018,Visual Effects,BAFTA,Blade Runner 2049,5,True,True,Blade Runner 2049
+2019,Visual Effects,BAFTA,Black Panther,5,False,False,First Man
+2020,Visual Effects,BAFTA,1917,5,True,True,1917
+2021,Visual Effects,BAFTA,Tenet,5,True,True,Tenet
+2022,Visual Effects,BAFTA,Dune,5,True,True,Dune
+2023,Visual Effects,BAFTA,Avatar: The Way of Water,5,True,True,Avatar: The Way of Water
+2024,Visual Effects,BAFTA,Poor Things,5,False,False,Godzilla Minus One
+2025,Visual Effects,BAFTA,Dune: Part Two,5,True,True,Dune: Part Two
+2026,Visual Effects,BAFTA,Avatar: Fire and Ash,5,True,True,Avatar: Fire and Ash
+2001,Original Score,BAFTA,"Crouching Tiger, Hidden Dragon",5,True,True,"Crouching Tiger, Hidden Dragon"
+2002,Original Score,BAFTA,Moulin Rouge!,5,False,False,The Lord of the Rings: The Fellowship of the Ring
+2003,Original Score,BAFTA,The Hours,5,True,False,Frida
+2004,Original Score,BAFTA,Cold Mountain,5,True,False,The Lord of the Rings: The Return of the King
+2005,Original Score,BAFTA,The Motorcycle Diaries,5,False,False,Finding Neverland
+2006,Original Score,BAFTA,Memoirs of a Geisha,5,True,False,Brokeback Mountain
+2007,Original Score,BAFTA,Babel,5,True,True,Babel
+2008,Original Score,BAFTA,La Vie en Rose,5,False,False,Atonement
+2009,Original Score,BAFTA,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2010,Original Score,BAFTA,Up,5,True,True,Up
+2011,Original Score,BAFTA,The King's Speech,5,True,False,The Social Network
+2012,Original Score,BAFTA,The Artist,5,True,True,The Artist
+2013,Original Score,BAFTA,Skyfall,5,True,False,Life of Pi
+2014,Original Score,BAFTA,Gravity,5,True,True,Gravity
+2015,Original Score,BAFTA,The Grand Budapest Hotel,5,True,True,The Grand Budapest Hotel
+2016,Original Score,BAFTA,The Hateful Eight,5,True,True,The Hateful Eight
+2017,Original Score,BAFTA,La La Land,5,True,True,La La Land
+2018,Original Score,BAFTA,The Shape of Water,5,True,True,The Shape of Water
+2019,Original Score,BAFTA,A Star Is Born,5,False,False,Black Panther
+2020,Original Score,BAFTA,Joker,5,True,True,Joker
+2021,Original Score,BAFTA,Soul,5,True,True,Soul
+2022,Original Score,BAFTA,Dune,5,True,True,Dune
+2023,Original Score,BAFTA,All Quiet on the Western Front,5,True,True,All Quiet on the Western Front
+2024,Original Score,BAFTA,Oppenheimer,5,True,True,Oppenheimer
+2025,Original Score,BAFTA,The Brutalist,5,True,True,The Brutalist
+2026,Original Score,BAFTA,Sinners,5,True,True,Sinners
+2007,Animated Feature,BAFTA,Happy Feet,3,True,True,Happy Feet
+2008,Animated Feature,BAFTA,Ratatouille,3,True,True,Ratatouille
+2009,Animated Feature,BAFTA,WALL-E,3,True,True,WALL-E
+2010,Animated Feature,BAFTA,Up,5,True,True,Up
+2011,Animated Feature,BAFTA,Toy Story 3,3,True,True,Toy Story 3
+2012,Animated Feature,BAFTA,Rango,5,True,True,Rango
+2013,Animated Feature,BAFTA,Brave,5,True,True,Brave
+2014,Animated Feature,BAFTA,Frozen,5,True,True,Frozen
+2015,Animated Feature,BAFTA,The Lego Movie,5,False,False,Big Hero 6
+2016,Animated Feature,BAFTA,Inside Out,5,True,True,Inside Out
+2017,Animated Feature,BAFTA,Kubo and the Two Strings,5,True,False,Zootopia
+2018,Animated Feature,BAFTA,Coco,5,True,True,Coco
+2019,Animated Feature,BAFTA,Spider-Man: Into the Spider-Verse,5,True,True,Spider-Man: Into the Spider-Verse
+2020,Animated Feature,BAFTA,Klaus,5,True,False,Toy Story 4
+2021,Animated Feature,BAFTA,Soul,5,True,True,Soul
+2022,Animated Feature,BAFTA,Encanto,5,True,True,Encanto
+2023,Animated Feature,BAFTA,Guillermo del Toro's Pinocchio,5,True,True,Guillermo del Toro's Pinocchio
+2024,Animated Feature,BAFTA,The Boy and the Heron,5,True,True,The Boy and the Heron
+2025,Animated Feature,BAFTA,Wallace & Gromit: Vengeance Most Fowl,5,True,False,Flow
+2026,Animated Feature,BAFTA,Zootopia 2,5,True,False,KPop Demon Hunters
+2012,Documentary Feature,BAFTA,Senna,5,False,False,Undefeated
+2013,Documentary Feature,BAFTA,Searching for Sugar Man,5,True,True,Searching for Sugar Man
+2014,Documentary Feature,BAFTA,The Act of Killing,5,True,False,20 Feet from Stardom
+2015,Documentary Feature,BAFTA,CitizenFour,5,True,True,CitizenFour
+2016,Documentary Feature,BAFTA,Amy,5,True,True,Amy
+2017,Documentary Feature,BAFTA,13th,5,True,False,O.J.: Made in America
+2018,Documentary Feature,BAFTA,I Am Not Your Negro,5,False,False,Icarus
+2019,Documentary Feature,BAFTA,Free Solo,5,True,True,Free Solo
+2020,Documentary Feature,BAFTA,For Sama,5,True,False,American Factory
+2021,Documentary Feature,BAFTA,My Octopus Teacher,5,True,True,My Octopus Teacher
+2022,Documentary Feature,BAFTA,"Summer of Soul (...Or, When the Revolution Could Not Be Televised)",5,True,True,"Summer of Soul (...Or, When the Revolution Could Not Be Televised)"
+2023,Documentary Feature,BAFTA,Navalny,5,True,True,Navalny
+2024,Documentary Feature,BAFTA,20 Days in Mariupol,5,True,True,20 Days in Mariupol
+2025,Documentary Feature,BAFTA,Super/Man: The Christopher Reeve Story,5,False,False,No Other Land
+2026,Documentary Feature,BAFTA,Mr. Nobody against Putin,5,True,True,Mr. Nobody against Putin
+2001,International Feature,BAFTA,"Crouching Tiger, Hidden Dragon",5,True,True,"Crouching Tiger, Hidden Dragon"
+2002,International Feature,BAFTA,Amores perros,5,False,False,No Man's Land
+2003,International Feature,BAFTA,Talk to Her,5,False,False,Nowhere in Africa
+2004,International Feature,BAFTA,In This World,5,False,False,The Barbarian Invasions
+2005,International Feature,BAFTA,The Motorcycle Diaries,5,False,False,The Sea Inside
+2006,International Feature,BAFTA,The Beat That My Heart Skipped,5,False,False,Tsotsi
+2007,International Feature,BAFTA,Pan's Labyrinth,5,True,False,The Lives of Others
+2008,International Feature,BAFTA,The Lives of Others,5,False,False,The Counterfeiters
+2009,International Feature,BAFTA,I've Loved You So Long,5,False,False,Departures
+2010,International Feature,BAFTA,A Prophet,5,True,False,The Secret in Their Eyes
+2011,International Feature,BAFTA,The Girl with the Dragon Tattoo,5,False,False,In a Better World
+2012,International Feature,BAFTA,The Skin I Live In,5,False,False,A Separation
+2013,International Feature,BAFTA,Amour,5,True,True,Amour
+2014,International Feature,BAFTA,The Great Beauty,5,True,True,The Great Beauty
+2015,International Feature,BAFTA,Ida,5,True,True,Ida
+2016,International Feature,BAFTA,Wild Tales,5,False,False,Son of Saul
+2017,International Feature,BAFTA,Son of Saul,5,False,False,The Salesman
+2018,International Feature,BAFTA,The Handmaiden,5,False,False,A Fantastic Woman
+2019,International Feature,BAFTA,Roma,5,True,True,Roma
+2020,International Feature,BAFTA,Parasite,5,True,True,Parasite
+2021,International Feature,BAFTA,Another Round,5,True,True,Another Round
+2022,International Feature,BAFTA,Drive My Car,5,True,True,Drive My Car
+2023,International Feature,BAFTA,All Quiet on the Western Front,5,True,True,All Quiet on the Western Front
+2024,International Feature,BAFTA,The Zone of Interest,5,True,True,The Zone of Interest
+2025,International Feature,BAFTA,Emilia Pérez,5,True,False,I'm Still Here
+2026,International Feature,BAFTA,Sentimental Value,5,True,True,Sentimental Value

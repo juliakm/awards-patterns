@@ -1,0 +1,136 @@
+---
+title: "How well do the SAG and BAFTA awards predict the Oscars?"
+description: "Very well for acting, especially when they agree. Best Picture is much harder to call."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+from oscar_patterns.data import ACTING_AWARDS, precursor_splits
+
+results = pd.read_csv("../data/public/precursor-results.csv")
+recent = results[results["year"] >= 2010]
+```
+
+By Oscar night, two big groups of voters have already had their say. The Screen Actors Guild (SAG) Awards, renamed the Actor Awards in 2026, are chosen by actors. The BAFTAs are the British film awards, and they cover nearly everything the Oscars do. If you're filling out an Oscar pool, should you just copy them?
+
+For acting, pretty much. SAG and BAFTA picked the same actor 40 times from 2010 through 2026, and that actor won the Oscar all 40 times.
+
+The other categories aren't that easy, but both groups beat guessing by a lot. A random pick from five nominees would be right about 20% of the time.
+
+```{python}
+#| fig-alt: "Dot chart of how often SAG and BAFTA winners also won the Oscar from 2010 through 2026, by category. SAG is highest for the two supporting acting awards, at 94% and 88%. BAFTA is highest for Sound, Original Score and Costume Design, at 82% each. Both are lowest for Best Picture, at 47%."
+rates = recent.groupby(["award", "body"])["matched"].agg(["mean", "sum", "size"])
+order = rates["mean"].groupby("award").max().sort_values().index
+colors = {"SAG": "#a3472f", "BAFTA": "#8c7a55"}
+fig = go.Figure()
+for body, symbol, size in [("BAFTA", "diamond", 17), ("SAG", "circle", 10)]:
+    rows = rates.xs(body, level="body")
+    rows = rows.reindex([award for award in order if award in rows.index])
+    fig.add_trace(
+        go.Scatter(
+            x=rows["mean"],
+            y=rows.index,
+            mode="markers",
+            name=body,
+            marker={
+                "color": colors[body],
+                "size": size,
+                "symbol": symbol,
+                "line": {"color": "#fdf9ef", "width": 1},
+            },
+            customdata=rows[["sum", "size"]],
+            hovertemplate=(
+                f"%{{y}}<br>{body}: %{{customdata[0]}} of %{{customdata[1]}}"
+                "<extra></extra>"
+            ),
+        )
+    )
+fig.add_vline(x=0.2, line_dash="dot", line_color="#665d52", layer="below")
+fig.add_annotation(
+    x=0.2, y=1, yref="paper", yanchor="bottom", text="Guessing", showarrow=False
+)
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=640,
+    margin={"l": 10, "r": 10, "t": 70, "b": 60},
+    legend={"orientation": "h", "y": 1.05, "yanchor": "bottom", "x": 0},
+)
+fig.update_xaxes(
+    title="Also won the Oscar", tickformat=".0%", range=[0, 1.03], dtick=0.25
+)
+fig.update_yaxes(
+    categoryorder="array", categoryarray=list(order), automargin=True, dtick=1,
+    ticks=""
+)
+fig.show(config={"displayModeBar": False})
+```
+
+SAG only gives film awards for acting and for a movie's whole cast. I compared the cast award with Best Picture, since that's how people tend to use it.
+
+## When they disagree
+
+SAG and BAFTA picked different actors 28 times from 2010 through 2026. SAG's pick won 17 of those Oscars and BAFTA's won 10. The only time they both missed was in 2019, when Regina King won for *If Beale Street Could Talk*. SAG had gone with Emily Blunt, who wasn't even up for the Oscar, and BAFTA chose Rachel Weisz.
+
+It depends on the award, though. For Best Actor and Best Actress, it's a coin flip: they won eight each. For the two supporting awards, SAG was right nine times out of 12 and BAFTA only twice.
+
+These are the splits from the last 10 ceremonies, with the Oscar winner in bold.
+
+```{python}
+splits = precursor_splits(results, list(ACTING_AWARDS))
+shown = splits[~splits["agreed"] & (splits["year"] >= 2017)].sort_values(
+    ["year", "award"]
+)
+lines = ["| Year | Award | SAG | BAFTA |", "|:--|:--|:--|:--|"]
+for row in shown.itertuples():
+    sag = f"**{row.sag}**" if row.sag_matched else row.sag
+    bafta = f"**{row.bafta}**" if row.bafta_matched else row.bafta
+    lines.append(f"| {row.year} | {row.award} | {sag} | {bafta} |")
+Markdown("\n".join(lines))
+```
+
+I wouldn't lean too hard on the supporting awards pattern. It's only 12 races, and it went the other way from 2001 through 2009, when BAFTA won six of the 11 splits and SAG won three.
+
+## Best Picture is harder
+
+You'd think the biggest award would be the easiest to see coming. It's the hardest. Since 2010, SAG's cast award and BAFTA's Best Film have each matched Best Picture 8 times out of 17.
+
+Even when they agree, it isn't safe. *Three Billboards outside Ebbing, Missouri* and *Conclave* won both and lost the Oscar to *The Shape of Water* and *Anora*.
+
+Getting it right about half the time is still better than guessing, since Best Picture has up to 10 nominees. It just isn't a sure thing.
+
+## BAFTA and the crafts
+
+BAFTA is the only one of the two that gives craft awards, and it's a good guide. Across eight craft categories, from Cinematography to Visual Effects, its winners also won the Oscar 100 times out of 136 (74%) from 2010 through 2026. Sound, Original Score and Costume Design did best, at 14 out of 17 each.
+
+Check that the BAFTA winner is up for the Oscar first. Ten of those 136 weren't. When they were, they won 79% of the time.
+
+## Have they always been this good?
+
+No. From 2001 through 2009, SAG and BAFTA agreed on 16 acting winners, and three of them lost: Russell Crowe in 2002, and Daniel Day-Lewis and Christopher Walken in 2003. BAFTA's craft winners matched only 30 times out of 72 (42%).
+
+I can't say for sure what changed. BAFTA [changed how it votes](https://www.bafta.org/media-centre/press-releases/bafta-announces-changes-to-film-awards-voting-procedure) for its 2013 awards and [again after a 2020 review](https://www.bafta.org/media-centre/press-releases/the-bafta-2020-review-published), so today's BAFTAs aren't picked the same way they were 20 years ago. It could also be that the same few favorites now win everywhere.
+
+## So, should you copy them?
+
+For acting, yes. If SAG and BAFTA agree, take that actor and move on. If they split, go with your gut. Use BAFTA for the crafts, and save your worrying for Best Picture.
+
+The 40-for-40 streak will end at some point. But I wouldn't be the one to bet against it.
+
+## How I counted
+
+- Years are when the ceremony was held, and I compared awards from the same season.
+- I started in 2001 because that's when the BAFTAs moved ahead of the Oscars. Before that, they couldn't predict anything.
+- For acting, the same person had to win for the same award. Benicio Del Toro won SAG's lead actor award for *Traffic* in 2001 and the Oscar for supporting actor, so SAG doesn't get credit for that one.
+- For everything else, the same film had to win.
+- A SAG or BAFTA winner that wasn't nominated for the Oscar counts as a miss.
+- Sound means Sound Mixing until 2020 and the combined Sound award after that. I left out Casting, which the Oscars have only given once.
+- BAFTA's documentary award came back in 2012, so it covers 15 ceremonies. Its award for films not in English looks worse than it is, because the two groups sometimes honor the same film in different years. *The Lives of Others* won the Oscar in 2007 and the BAFTA in 2008.
+- I split the years at 2010 to match the other experiments. The lead and supporting comparison is something I noticed in the data, so treat it as a hint.
+- SAG and BAFTA winners come from Wikipedia's lists of each award.

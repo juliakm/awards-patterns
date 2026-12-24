@@ -6,7 +6,10 @@ The site renders from those CSVs, so CI never needs the raw data.
 
 from pathlib import Path
 
+import pandas as pd
+
 from oscar_patterns.data import (
+    PRECURSOR_FILE,
     award_matches_table,
     featured_matches_table,
     load_honorary_ids,
@@ -18,6 +21,7 @@ from oscar_patterns.data import (
     picture_crafts_table,
     picture_director_table,
     picture_pairs_table,
+    precursor_results_table,
     winless_films_table,
     winless_people_table,
 )
@@ -47,6 +51,9 @@ def main() -> None:
     winless_films_table(nominations).to_csv(OUTPUT / "winless-films.csv", index=False)
     long_waits_table(nominations).to_csv(OUTPUT / "long-waits.csv", index=False)
     picture_crafts_table(nominations).to_csv(OUTPUT / "picture-crafts.csv", index=False)
+    precursor_results_table(nominations, pd.read_csv(PRECURSOR_FILE)).to_csv(
+        OUTPUT / "precursor-results.csv", index=False
+    )
 
 
 if __name__ == "__main__":
