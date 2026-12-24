@@ -8,7 +8,7 @@ Awards Patterns is a fan project that tests common ideas about the Oscars agains
 
 Nominees and winners come from [The Oscar Award](https://www.kaggle.com/datasets/unanimad/the-oscar-award) on Kaggle (version 13), compiled by Raphael Fontes with additional data from David Lu's [oscar_data](https://github.com/DLu/oscar_data). It covers ceremonies through 2026. The dataset's uploader labels it CC0, and this site publishes only summaries and small tables built from it.
 
-SAG and BAFTA winners come from Wikipedia's lists of each award, such as [BAFTA Award for Best Film](https://en.wikipedia.org/wiki/BAFTA_Award_for_Best_Film), which are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+SAG and BAFTA winners come from Wikipedia's lists of each award, such as [BAFTA Award for Best Film](https://en.wikipedia.org/wiki/BAFTA_Award_for_Best_Film), which are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). So do the producers guild, directors guild and Annie Award winners and most Cinema Eye Honors winners. Running times for shorts come from Wikipedia and [Wikidata](https://www.wikidata.org/).
 
 Experiments count competitive categories and leave out honorary and scientific awards. Spotted a mistake? [Open an issue](https://github.com/juliakm/awards-patterns/issues).
 

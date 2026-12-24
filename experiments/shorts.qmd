@@ -1,0 +1,148 @@
+---
+title: "Is there any way to predict the Oscar shorts?"
+description: "A little. Past nominees do well in two of the three categories, but copying other awards mostly doesn't work."
+jupyter: python3
+---
+
+```{python}
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import Markdown
+
+clues = pd.read_csv("../data/public/shorts-clues.csv")
+awards = pd.read_csv("../data/public/shorts-awards.csv")
+winners = pd.read_csv("../data/public/shorts-winners.csv")
+```
+
+The three shorts categories are where a lot of Oscar pools fall apart. Most people haven't seen the films, and there isn't much buzz to go on. So I tested some clues to see if any of them beat guessing.
+
+A couple do. Your best bet is to check who made the film. In Live Action Short, films from past Oscar nominees won 7 times out of 14 from 2010 through 2026. You'd expect about three wins by chance.
+
+Each category usually has five nominees, so a random pick would be right about 20% of the time.
+
+```{python}
+#| fig-alt: "Bar chart of how often each clue pointed to the winner from 2010 through 2026, compared with 20% for guessing. Past nominees in Live Action Short did best at 50%, followed by the longest film in Documentary Short at 40%, Disney or Pixar films at 36%, past nominees in Documentary Short at 33% and the Annie winner at 29%. The longest film in Live Action Short was about even with guessing. The longest animated film, past nominees in Animated Short, and the BAFTA and Cinema Eye winners did worse."
+recent = clues[clues["years"] == "2010-2026"].copy()
+short_names = {
+    "Live Action Short": "live action",
+    "Documentary Short": "documentary",
+    "Animated Short": "animated",
+}
+recent["label"] = recent["clue"] + ", " + recent["award"].map(short_names)
+bodies = awards.groupby(["body", "award"])["matched"].agg(["sum", "size"]).reset_index()
+bodies["label"] = bodies["body"] + " winner, " + bodies["award"].map(short_names)
+bars = pd.concat(
+    [
+        recent[["label", "won", "films"]],
+        bodies.rename(columns={"sum": "won", "size": "films"})[
+            ["label", "won", "films"]
+        ],
+    ]
+)
+bars["rate"] = bars["won"] / bars["films"]
+bars = bars.sort_values("rate")
+fig = go.Figure(
+    go.Bar(
+        x=bars["rate"],
+        y=bars["label"].str.replace(", ", "<br>"),
+        orientation="h",
+        marker={"color": "#a3472f"},
+        width=0.55,
+        customdata=bars[["won", "films"]],
+        hovertemplate=(
+            "%{y}<br>%{customdata[0]} of %{customdata[1]} won<extra></extra>"
+        ),
+    )
+)
+fig.add_vline(x=0.2, line_dash="dot", line_color="#665d52", layer="below")
+for label, won, films in zip(bars["label"], bars["won"], bars["films"]):
+    fig.add_annotation(
+        x=0.7, y=label.replace(", ", "<br>"), xanchor="right",
+        text=f"{won} of {films}", showarrow=False
+    )
+fig.add_annotation(
+    x=0.2, y=1, yref="paper", yanchor="bottom", text="Guessing", showarrow=False
+)
+fig.update_layout(
+    template="plotly_white",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="#fdf9ef",
+    font={"family": "Newsreader, Georgia, serif", "color": "#221e1a"},
+    height=600,
+    margin={"l": 10, "r": 10, "t": 40, "b": 60},
+)
+fig.update_xaxes(title="Won the Oscar", tickformat=".0%", range=[0, 0.71], dtick=0.2)
+fig.update_yaxes(automargin=True, ticks="")
+fig.show(config={"displayModeBar": False})
+```
+
+## Look for past nominees
+
+I counted a film if anyone nominated for it had been up for an Oscar before, in any category. Riz Ahmed was a Best Actor nominee the year before he won for *The Long Goodbye*. Wes Anderson had been nominated several times before he won for *The Wonderful Story of Henry Sugar*.
+
+In Live Action Short, at least one past nominee was in the running in nine of the 17 years, and one of them won in seven of those years. It works for Documentary Short too, though not as well: they won 9 times out of 27, when you'd expect about five.
+
+These are the winners of those two awards from the last 10 ceremonies. The ones in bold were made by a past nominee.
+
+```{python}
+latest = winners[winners["year"] >= 2017]
+lines = ["| Year | Live Action | Documentary |", "|:--|:--|:--|"]
+for year, group in latest.groupby("year"):
+    cells = []
+    for award in ["Live Action Short", "Documentary Short"]:
+        films = group[group["award"] == award]
+        cells.append(
+            " and ".join(
+                f"***{film}***" if past else f"*{film}*"
+                for film, past in zip(films["film"], films["past_nominee"])
+            )
+        )
+    lines.append(f"| {year} | " + " | ".join(cells) + " |")
+Markdown("\n".join(lines))
+```
+
+Animated Short is the exception. Past nominees have won only 2 times out of 17 since 2010, which is a little worse than guessing.
+
+I'd still be careful with this one. From 1981 through 2009, past nominees did about as well as chance in Documentary Short and only a little better in Live Action Short. This might be a real change, or it might not last.
+
+## For documentaries, check the running time
+
+A short can be up to 40 minutes long. In Documentary Short, the longest film, or one tied for longest, won in 10 of the last 17 years. That's 10 wins for 25 films, when you'd expect five.
+
+It isn't foolproof. *The Queen of Basketball* won in 2022 at 22 minutes, and the longest film lost in 2025 and 2026. A lot of these films run 39 or 40 minutes, so the longest can win that title by a minute.
+
+Running time didn't help with the other two categories.
+
+## Don't count on other awards
+
+BAFTA is great for [picking the crafts](sag-bafta.qmd#bafta-and-the-crafts), but not for shorts. Its animated short winner has won the Oscar once since 2010, for *The Boy, the Mole, the Fox and the Horse*. In 13 of the 17 years, the BAFTA winner wasn't even up for the Oscar.
+
+The Annie Awards, which are just for animation, do better. Their winner took the Oscar 5 times out of 17. If the Annie winner is also up for the Oscar, that improves to 5 out of 12.
+
+You might hear that a film that wins both the Annie and the BAFTA is the one to beat. That's only happened once since 2010, when *Wander to Wonder* won both in 2025. It lost the Oscar to *In the Shadow of the Cypress*.
+
+For documentaries, people sometimes point to the Cinema Eye Honors. Their winner has matched the Oscar once since 2011, for *All the Empty Rooms* in 2026.
+
+## What about Disney and Pixar?
+
+They used to be a decent pick. Their films won Animated Short 4 times out of 11 since 2010, about twice what you'd expect. But the last win was *Bao* in 2019, and they haven't had a nominee since *Burrow* in 2021.
+
+## So, what should you pick?
+
+- **Live Action:** Go with a past nominee if there is one.
+- **Documentary:** Start with past nominees, and lean toward the longer films.
+- **Animated:** Check whether the Annie winner is up for the Oscar. If it isn't, go with the one you like.
+
+You'll still get plenty of these wrong. Even the best clue here only worked half the time.
+
+## How I counted
+
+- Years are when the ceremony was held. I used 2010 through 2026 to match the other experiments. The Cinema Eye Honors start in 2011, the first year I could find a single winner for shorts.
+- Some years have more than one past nominee, or a tie for the longest film. I counted each of those films.
+- Live Action Short had two winners in 2026, so I counted both.
+- "By chance" means what you'd expect if every nominee in a category had the same shot at winning.
+- I tried several clues in three categories, and trying more things makes a lucky streak more likely. I'd call these hints, not rules.
+- Running times come from Wikipedia and Wikidata, and sources sometimes disagree by a few minutes. I counted anything listed over 40 minutes as 40, since that's the limit. I couldn't find one for *Island in Between*, but it doesn't change who was longest.
+- Disney and Pixar means films from their own animation studios.
+- I wanted to test whether having Netflix, HBO or The New Yorker behind a film helps. The records I found were missing too many of the films that lost, so I left it out.
+- The other awards' winners come from Wikipedia and [What (not) to Doc](https://whatnottodoc.com/2021/03/10/2021-cinema-eye-honors-winners/). I left out the IDA Documentary Awards because I couldn't find a full list of winners.

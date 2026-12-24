@@ -1,0 +1,76 @@
+year,body,award,winner,nominated,matched,oscar_winner
+1990,DGA,Best Director,Born on the Fourth of July,True,True,Born on the Fourth of July
+1991,DGA,Best Director,Dances with Wolves,True,True,Dances With Wolves
+1992,DGA,Best Director,The Silence of the Lambs,True,True,The Silence of the Lambs
+1993,DGA,Best Director,Unforgiven,True,True,Unforgiven
+1994,DGA,Best Director,Schindler's List,True,True,Schindler's List
+1995,DGA,Best Director,Forrest Gump,True,True,Forrest Gump
+1996,DGA,Best Director,Apollo 13,False,False,Braveheart
+1997,DGA,Best Director,The English Patient,True,True,The English Patient
+1998,DGA,Best Director,Titanic,True,True,Titanic
+1999,DGA,Best Director,Saving Private Ryan,True,True,Saving Private Ryan
+2000,DGA,Best Director,American Beauty,True,True,American Beauty
+2001,DGA,Best Director,"Crouching Tiger, Hidden Dragon",True,False,Traffic
+2002,DGA,Best Director,A Beautiful Mind,True,True,A Beautiful Mind
+2003,DGA,Best Director,Chicago,True,False,The Pianist
+2004,DGA,Best Director,The Lord of the Rings: The Return of the King,True,True,The Lord of the Rings: The Return of the King
+2005,DGA,Best Director,Million Dollar Baby,True,True,Million Dollar Baby
+2006,DGA,Best Director,Brokeback Mountain,True,True,Brokeback Mountain
+2007,DGA,Best Director,The Departed,True,True,The Departed
+2008,DGA,Best Director,No Country for Old Men,True,True,No Country for Old Men
+2009,DGA,Best Director,Slumdog Millionaire,True,True,Slumdog Millionaire
+2010,DGA,Best Director,The Hurt Locker,True,True,The Hurt Locker
+2011,DGA,Best Director,The King's Speech,True,True,The King's Speech
+2012,DGA,Best Director,The Artist,True,True,The Artist
+2013,DGA,Best Director,Argo,False,False,Life of Pi
+2014,DGA,Best Director,Gravity,True,True,Gravity
+2015,DGA,Best Director,Birdman,True,True,Birdman or (The Unexpected Virtue of Ignorance)
+2016,DGA,Best Director,The Revenant,True,True,The Revenant
+2017,DGA,Best Director,La La Land,True,True,La La Land
+2018,DGA,Best Director,The Shape of Water,True,True,The Shape of Water
+2019,DGA,Best Director,Roma,True,True,Roma
+2020,DGA,Best Director,1917,True,False,Parasite
+2021,DGA,Best Director,Nomadland,True,True,Nomadland
+2022,DGA,Best Director,The Power of the Dog,True,True,The Power of the Dog
+2023,DGA,Best Director,Everything Everywhere All at Once,True,True,Everything Everywhere All at Once
+2024,DGA,Best Director,Oppenheimer,True,True,Oppenheimer
+2025,DGA,Best Director,Anora,True,True,Anora
+2026,DGA,Best Director,One Battle After Another,True,True,One Battle after Another
+1990,PGA,Best Picture,Driving Miss Daisy,True,True,Driving Miss Daisy
+1991,PGA,Best Picture,Dances with Wolves,True,True,Dances With Wolves
+1992,PGA,Best Picture,The Silence of the Lambs,True,True,The Silence of the Lambs
+1993,PGA,Best Picture,The Crying Game,True,False,Unforgiven
+1994,PGA,Best Picture,Schindler's List,True,True,Schindler's List
+1995,PGA,Best Picture,Forrest Gump,True,True,Forrest Gump
+1996,PGA,Best Picture,Apollo 13,True,False,Braveheart
+1997,PGA,Best Picture,The English Patient,True,True,The English Patient
+1998,PGA,Best Picture,Titanic,True,True,Titanic
+1999,PGA,Best Picture,Saving Private Ryan,True,False,Shakespeare in Love
+2000,PGA,Best Picture,American Beauty,True,True,American Beauty
+2001,PGA,Best Picture,Gladiator,True,True,Gladiator
+2002,PGA,Best Picture,Moulin Rouge!,True,False,A Beautiful Mind
+2003,PGA,Best Picture,Chicago,True,True,Chicago
+2004,PGA,Best Picture,The Lord of the Rings: The Return of the King,True,True,The Lord of the Rings: The Return of the King
+2005,PGA,Best Picture,The Aviator,True,False,Million Dollar Baby
+2006,PGA,Best Picture,Brokeback Mountain,True,False,Crash
+2007,PGA,Best Picture,Little Miss Sunshine,True,False,The Departed
+2008,PGA,Best Picture,No Country for Old Men,True,True,No Country for Old Men
+2009,PGA,Best Picture,Slumdog Millionaire,True,True,Slumdog Millionaire
+2010,PGA,Best Picture,The Hurt Locker,True,True,The Hurt Locker
+2011,PGA,Best Picture,The King's Speech,True,True,The King's Speech
+2012,PGA,Best Picture,The Artist,True,True,The Artist
+2013,PGA,Best Picture,Argo,True,True,Argo
+2014,PGA,Best Picture,12 Years a Slave,True,True,12 Years a Slave
+2014,PGA,Best Picture,Gravity,True,False,12 Years a Slave
+2015,PGA,Best Picture,Birdman or (The Unexpected Virtue of Ignorance),True,True,Birdman or (The Unexpected Virtue of Ignorance)
+2016,PGA,Best Picture,The Big Short,True,False,Spotlight
+2017,PGA,Best Picture,La La Land,True,False,Moonlight
+2018,PGA,Best Picture,The Shape of Water,True,True,The Shape of Water
+2019,PGA,Best Picture,Green Book,True,True,Green Book
+2020,PGA,Best Picture,1917,True,False,Parasite
+2021,PGA,Best Picture,Nomadland,True,True,Nomadland
+2022,PGA,Best Picture,CODA,True,True,CODA
+2023,PGA,Best Picture,Everything Everywhere All at Once,True,True,Everything Everywhere All at Once
+2024,PGA,Best Picture,Oppenheimer,True,True,Oppenheimer
+2025,PGA,Best Picture,Anora,True,True,Anora
+2026,PGA,Best Picture,One Battle After Another,True,True,One Battle after Another

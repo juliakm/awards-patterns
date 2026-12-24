@@ -9,9 +9,15 @@ from pathlib import Path
 import pandas as pd
 
 from oscar_patterns.data import (
+    GUILDS_FILE,
     PRECURSOR_FILE,
+    SHORTS_AWARDS_FILE,
+    SHORTS_LENGTHS_FILE,
+    SHORTS_START,
     award_matches_table,
     featured_matches_table,
+    guild_results_table,
+    international_picture_table,
     load_honorary_ids,
     load_nominations,
     long_waits_table,
@@ -22,6 +28,9 @@ from oscar_patterns.data import (
     picture_director_table,
     picture_pairs_table,
     precursor_results_table,
+    shorts_awards_table,
+    shorts_clues_table,
+    shorts_nominees,
     winless_films_table,
     winless_people_table,
 )
@@ -53,6 +62,21 @@ def main() -> None:
     picture_crafts_table(nominations).to_csv(OUTPUT / "picture-crafts.csv", index=False)
     precursor_results_table(nominations, pd.read_csv(PRECURSOR_FILE)).to_csv(
         OUTPUT / "precursor-results.csv", index=False
+    )
+    guild_results_table(nominations, pd.read_csv(GUILDS_FILE)).to_csv(
+        OUTPUT / "guild-results.csv", index=False
+    )
+    international_picture_table(nominations).to_csv(
+        OUTPUT / "international-picture.csv", index=False
+    )
+    shorts = shorts_nominees(nominations, pd.read_csv(SHORTS_LENGTHS_FILE))
+    shorts_clues_table(shorts).to_csv(OUTPUT / "shorts-clues.csv", index=False)
+    shorts_awards_table(shorts, pd.read_csv(SHORTS_AWARDS_FILE)).to_csv(
+        OUTPUT / "shorts-awards.csv", index=False
+    )
+    winners = shorts[shorts["won"] & (shorts["year"] >= SHORTS_START)]
+    winners.drop(columns=["won", "expected"]).to_csv(
+        OUTPUT / "shorts-winners.csv", index=False
     )
 
 

@@ -8,13 +8,18 @@ import pytest
 
 from oscar_patterns.data import (
     ACTING_AWARDS,
+    GUILDS_FILE,
     PRECURSOR_FILE,
     RAW_FILE,
+    SHORTS_AWARDS_FILE,
+    SHORTS_LENGTHS_FILE,
     acting_history,
     award_matches_table,
     ceremony_year,
     featured_matches_table,
     film_totals,
+    guild_results_table,
+    international_picture_table,
     load_honorary_ids,
     load_nominations,
     long_waits_table,
@@ -30,6 +35,9 @@ from oscar_patterns.data import (
     picture_pairs_table,
     precursor_results_table,
     precursor_splits,
+    shorts_awards_table,
+    shorts_clues_table,
+    shorts_nominees,
     winless_films_table,
     winless_people_table,
 )
@@ -734,3 +742,196 @@ def test_published_precursor_findings():
     picture = precursor_splits(results, ["Best Picture"])
     both_lost = picture[picture["agreed"] & ~picture["sag_matched"]]
     assert both_lost["year"].tolist() == [2018, 2025]
+
+
+@needs_raw
+def test_past_winners_backed_by_sag_and_bafta_keep_winning():
+    """index.qmd quotes this count as the exception to avoiding past winners."""
+    nominations = load_nominations()
+    acting = nominations[nominations["CanonicalCategory"].str.contains("ACTOR|ACTRESS")]
+    wins = acting[acting["won"]]
+    first_win = wins.groupby(wins["Name"].map(match_key))["ceremony_year"].min()
+    picks = precursor_splits(pd.read_csv(PRECURSOR_TABLE), list(ACTING_AWARDS))
+    picks = picks[picks["agreed"] & (picks["year"] >= 2010)]
+    past_winners = picks[picks["sag"].map(match_key).map(first_win) < picks["year"]]
+    assert (len(past_winners), past_winners["sag_matched"].sum()) == (6, 6)
+
+
+SHORTS_CLUES = Path("data/public/shorts-clues.csv")
+SHORTS_AWARDS = Path("data/public/shorts-awards.csv")
+SHORTS_WINNERS = Path("data/public/shorts-winners.csv")
+
+
+def test_shorts_clues_need_an_earlier_nomination_and_cap_the_length():
+    nominations = pd.DataFrame(
+        [
+            (2009, "ACTOR IN A LEADING ROLE", "Old", "tt0", "nm1", False),
+            (2010, "SHORT FILM (Animated)", "Long Cut", "tt1", "nm1|nm2", True),
+            (2010, "SHORT FILM (Animated)", "Full", "tt2", "nm3", False),
+            (2010, "SHORT FILM (Animated)", "Brief", "tt3", "nm3|nm4", False),
+        ],
+        columns=[
+            "ceremony_year",
+            "CanonicalCategory",
+            "Film",
+            "FilmId",
+            "NomineeIds",
+            "won",
+        ],
+    )
+    lengths = pd.DataFrame({"film_id": ["tt1", "tt2", "tt3"], "minutes": [50, 40, 9]})
+    nominees = shorts_nominees(nominations, lengths)
+    # Two nominations at the same ceremony don't make someone a past nominee.
+    assert nominees["past_nominee"].tolist() == [True, False, False]
+    assert nominees["longest"].tolist() == [True, True, False]
+    awards = pd.DataFrame(
+        [
+            (2010, "Annie", "Animated Short", "The Long Cut"),
+            (2010, "BAFTA", "Animated Short", "Elsewhere"),
+        ],
+        columns=["year", "body", "award", "film"],
+    )
+    results = shorts_awards_table(nominees, awards)
+    assert results["matched"].tolist() == [True, False]
+    assert results["nominated"].tolist() == [True, False]
+
+
+@pytest.mark.skipif(
+    not (RAW_FILE.exists() and SHORTS_LENGTHS_FILE.exists()), reason="private data"
+)
+def test_shorts_tables_are_current():
+    nominees = shorts_nominees(load_nominations(), pd.read_csv(SHORTS_LENGTHS_FILE))
+    awards = shorts_awards_table(nominees, pd.read_csv(SHORTS_AWARDS_FILE))
+    for built, path in [
+        (shorts_clues_table(nominees), SHORTS_CLUES),
+        (awards, SHORTS_AWARDS),
+    ]:
+        assert built.to_dict("list") == pd.read_csv(path).to_dict("list")
+    # The page says which Disney and Pixar film was nominated and won last.
+    disney = nominees[nominees["disney"]]
+    assert disney.loc[disney["year"].idxmax(), "film"] == "Burrow"
+    # The one film without a running time can't have been longer than 40 minutes.
+    unknown = nominees[(nominees["year"] >= 2010) & nominees["minutes"].isna()]
+    assert unknown["film"].tolist() == ["Island in Between"]
+
+
+def test_published_shorts_findings():
+    """The shorts page and index.qmd quote these counts in their prose."""
+    clues = pd.read_csv(SHORTS_CLUES).set_index(["clue", "years", "award"])
+    for clue, years, award, expected in [
+        ("Past nominee", "2010-2026", "Live Action Short", (14, 7, 3.1, 9)),
+        ("Past nominee", "2010-2026", "Documentary Short", (27, 9, 5.4, 16)),
+        ("Past nominee", "2010-2026", "Animated Short", (17, 2, 3.4, 12)),
+        ("Past nominee", "1981-2009", "Live Action Short", (12, 4, 2.8, 11)),
+        ("Past nominee", "1981-2009", "Documentary Short", (39, 9, 8.9, 21)),
+        ("Longest film", "2010-2026", "Live Action Short", (18, 4, 3.8, 17)),
+        ("Longest film", "2010-2026", "Documentary Short", (25, 10, 5.0, 17)),
+        ("Longest film", "2010-2026", "Animated Short", (17, 3, 3.4, 17)),
+        ("Disney or Pixar", "2010-2026", "Animated Short", (11, 4, 2.2, 11)),
+    ]:
+        assert tuple(clues.loc[(clue, years, award)]) == expected
+
+    awards = pd.read_csv(SHORTS_AWARDS)
+    counts = awards.groupby("body")[["nominated", "matched"]].sum()
+    assert counts.loc["Annie"].tolist() == [12, 5]
+    assert counts.loc["BAFTA"].tolist() == [4, 1]
+    assert counts.loc["Cinema Eye", "matched"] == 1
+    animated = awards[awards["award"] == "Animated Short"]
+    sweeps = animated[animated.duplicated(["year", "winner"])]
+    assert sweeps[["year", "winner", "matched"]].values.tolist() == [
+        [2025, "Wander to Wonder", False]
+    ]
+
+    winners = pd.read_csv(SHORTS_WINNERS)
+    documentaries = winners[winners["award"] == "Documentary Short"]
+    assert documentaries["longest"].sum() == 10
+    assert not documentaries.loc[documentaries["year"] >= 2025, "longest"].any()
+    live = winners[(winners["award"] == "Live Action Short") & winners["past_nominee"]]
+    assert live["year"].nunique() == 7
+    assert winners.loc[winners["disney"], "film"].tolist()[-1] == "Bao"
+
+
+GUILD_TABLE = Path("data/public/guild-results.csv")
+INTERNATIONAL_TABLE = Path("data/public/international-picture.csv")
+
+
+def test_guild_winners_and_double_nominees_are_matched_by_film():
+    nominations = pd.DataFrame(
+        [
+            (2010, "BEST PICTURE", "One", "tt1", True),
+            (2010, "BEST PICTURE", "Two", "tt2", False),
+            (2010, "DIRECTING", "Two", "tt2", True),
+            (2010, "INTERNATIONAL FEATURE FILM", "Two", "tt2", True),
+            (2010, "INTERNATIONAL FEATURE FILM", "Three", "tt3", False),
+            (2011, "INTERNATIONAL FEATURE FILM", "One", "tt1", True),
+        ],
+        columns=["ceremony_year", "CanonicalCategory", "Film", "FilmId", "won"],
+    )
+    guilds = pd.DataFrame(
+        [(2010, "PGA", "One"), (2010, "PGA", "Two"), (2010, "DGA", "Three")],
+        columns=["year", "body", "film"],
+    )
+    results = guild_results_table(nominations, guilds)
+    assert results["matched"].tolist() == [False, True, False]
+    assert results["nominated"].tolist() == [False, True, True]
+    # A Best Picture nomination in a different year doesn't count.
+    assert international_picture_table(nominations)["film"].tolist() == ["Two"]
+
+
+@pytest.mark.skipif(
+    not (RAW_FILE.exists() and GUILDS_FILE.exists()), reason="private data"
+)
+def test_guild_tables_are_current():
+    nominations = load_nominations()
+    for built, path in [
+        (guild_results_table(nominations, pd.read_csv(GUILDS_FILE)), GUILD_TABLE),
+        (international_picture_table(nominations), INTERNATIONAL_TABLE),
+    ]:
+        assert built.to_dict("list") == pd.read_csv(path).to_dict("list")
+
+
+def test_published_guild_findings():
+    """The big-awards page and index.qmd quote these counts in their prose."""
+    guilds = pd.read_csv(GUILD_TABLE)
+    for body, start, end, hits in [
+        ("PGA", 1990, 2009, 13),
+        ("PGA", 2010, 2026, 14),
+        ("DGA", 1990, 2009, 17),
+        ("DGA", 2010, 2026, 15),
+    ]:
+        rows = guilds[(guilds["body"] == body) & guilds["year"].between(start, end)]
+        assert rows["year"].nunique() == end - start + 1
+        assert rows.loc[rows["matched"], "year"].nunique() == hits
+    directors = guilds[guilds["body"] == "DGA"]
+    left_out = directors[~directors["nominated"]]
+    assert left_out["winner"].tolist() == ["Apollo 13", "Argo"]
+
+    precursors = pd.read_csv(PRECURSOR_TABLE)
+    picture = precursors[
+        (precursors["award"] == "Best Picture") & (precursors["year"] >= 2010)
+    ].set_index("year")
+    champions = picture["oscar_winner"].groupby("year").first().map(match_key)
+    directors = directors[directors["year"] >= 2010].set_index("year")["winner"]
+    assert (directors.map(match_key) == champions).sum() == 11
+
+    cast = picture.loc[picture["body"] == "SAG", "winner"].map(match_key)
+    producers = guilds[(guilds["body"] == "PGA") & (guilds["year"] >= 2010)]
+    agreed = producers[
+        producers["winner"].map(match_key) == producers["year"].map(cast)
+    ]
+    assert (len(agreed), agreed["matched"].sum()) == (6, 6)
+    missed = set(producers["year"]) - set(producers.loc[producers["matched"], "year"])
+    assert missed == {2016, 2017, 2020}
+    assert picture[picture["matched"] & picture.index.isin(missed)][
+        "winner"
+    ].tolist() == ["Spotlight", "Parasite"]
+
+    both = pd.read_csv(INTERNATIONAL_TABLE)
+    assert both.groupby("year")["won"].sum().tolist() == [1] * 11
+    years = both["year"].unique()
+    assert ((years < 2010).sum(), (years >= 2010).sum()) == (3, 8)
+    assert set(range(2022, 2027)) <= set(years)
+    assert both["year"].value_counts().loc[lambda n: n > 1].index.tolist() == [
+        2025,
+        2026,
+    ]
