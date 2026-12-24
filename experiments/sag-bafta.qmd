@@ -97,6 +97,32 @@ Markdown("\n".join(lines))
 
 I wouldn't lean too hard on the supporting awards pattern. It's only 12 races, and it went the other way from 2001 through 2009, when BAFTA won six of the 11 splits and SAG won three.
 
+### Can anything break the tie?
+
+Not reliably. I tried four clues on the 28 splits since 2010. Each one only helps when it favors one actor over the other, so I also checked how you'd have done in those same races by just going with SAG.
+
+```{python}
+ties = pd.read_csv("../data/public/tiebreakers.csv")
+ties = ties[ties["awards"] == "All"].sort_values("right", ascending=False)
+lines = ["| Go with the actor who... | Right | Just picking SAG |", "|:--|:--|:--|"]
+phrases = {
+    "Won the Critics Choice award": "won the Critics Choice award",
+    "Won a Golden Globe": "won a Golden Globe",
+    "In a Best Picture nominee": "is in a Best Picture nominee",
+    "Hasn't won an acting Oscar before": "hasn't won an acting Oscar before",
+}
+lines += [
+    f"| {phrases[row.clue]} | {row.right} of {row.decided} "
+    f"| {row.sag_right} of {row.decided} |"
+    for row in ties.itertuples()
+]
+Markdown("\n".join(lines))
+```
+
+The Critics Choice award did best, but it only beat SAG by two races, and that could easily be luck. It's shakier where you need it most: for Best Actor and Best Actress, it was right 8 times out of 13.
+
+Do check that both actors are up for the Oscar. In four of the splits, one of them wasn't.
+
 ## Best Picture is harder
 
 You'd think the biggest award would be the easiest to see coming. It's the hardest. Since 2010, SAG's cast award and BAFTA's Best Film have each matched Best Picture 8 times out of 17.
@@ -111,6 +137,14 @@ BAFTA is the only one of the two that gives craft awards, and it's a good guide.
 
 Check that the BAFTA winner is up for the Oscar first. Ten of those 136 weren't. When they were, they won 79% of the time.
 
+## Animated Feature: Add the producers guild
+
+BAFTA's animated winner has also won the Oscar 12 times out of 17 since 2010. The Producers Guild of America (PGA) gives an animation award too, and it's done just as well. The Annie Awards, which are only for animation, got 10.
+
+What you really want is for BAFTA and the PGA to agree. They've picked the same film 10 times since 2010, and it won the Oscar nine times. The exception was *The Lego Movie* in 2015, and that one was easy to avoid because it wasn't even nominated.
+
+When they disagree, it's a toss-up. They've each been right three times, and they both missed *Flow* in 2025.
+
 ## Have they always been this good?
 
 No. From 2001 through 2009, SAG and BAFTA agreed on 16 acting winners, and three of them lost: Russell Crowe in 2002, and Daniel Day-Lewis and Christopher Walken in 2003. BAFTA's craft winners matched only 30 times out of 72 (42%).
@@ -119,7 +153,7 @@ I can't say for sure what changed. BAFTA [changed how it votes](https://www.baft
 
 ## So, should you copy them?
 
-For acting, yes. If SAG and BAFTA agree, take that actor and move on. If they split, go with your gut. Use BAFTA for the crafts, and save your worrying for Best Picture.
+For acting, yes. If SAG and BAFTA agree, take that actor and move on. If they split, lean toward the Critics Choice winner, but don't expect much. Use BAFTA for the crafts, look for BAFTA and the PGA to agree on Animated Feature, and save your worrying for Best Picture.
 
 The 40-for-40 streak will end at some point. But I wouldn't be the one to bet against it.
 
@@ -133,4 +167,5 @@ The 40-for-40 streak will end at some point. But I wouldn't be the one to bet ag
 - Sound means Sound Mixing until 2020 and the combined Sound award after that. I left out Casting, which the Oscars have only given once.
 - BAFTA's documentary award came back in 2012, so it covers 15 ceremonies. Its award for films not in English looks worse than it is, because the two groups sometimes honor the same film in different years. *The Lives of Others* won the Oscar in 2007 and the BAFTA in 2008.
 - I split the years at 2010 to match the other experiments. The lead and supporting comparison is something I noticed in the data, so treat it as a hint.
-- SAG and BAFTA winners come from Wikipedia's lists of each award.
+- I chose the four tiebreakers before I looked at how they did. The Golden Globes give separate lead acting awards for dramas and for comedies or musicals, and I counted both.
+- The winners of all these awards come from Wikipedia's lists of each one.

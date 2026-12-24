@@ -1,6 +1,7 @@
 """Checks for the loader, the private Kaggle file and the published tables."""
 
 import hashlib
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -9,11 +10,14 @@ import pytest
 from oscar_patterns.data import (
     ACTING_AWARDS,
     GUILDS_FILE,
+    MORE_AWARDS_FILE,
     PRECURSOR_FILE,
     RAW_FILE,
+    SCREEN_AWARDS,
     SHORTS_AWARDS_FILE,
     SHORTS_LENGTHS_FILE,
     acting_history,
+    agreements,
     award_matches_table,
     ceremony_year,
     featured_matches_table,
@@ -25,6 +29,7 @@ from oscar_patterns.data import (
     long_waits_table,
     match_key,
     matching_awards,
+    more_awards_table,
     most_nominated_table,
     overdue_groups_table,
     overdue_nominees_table,
@@ -38,6 +43,7 @@ from oscar_patterns.data import (
     shorts_awards_table,
     shorts_clues_table,
     shorts_nominees,
+    tiebreakers_table,
     winless_films_table,
     winless_people_table,
 )
@@ -315,8 +321,8 @@ def test_overdue_findings_match_the_tables():
     assert (since_2020.sum(), len(since_2020)) == (0, 6)
 
 
-def test_homepage_strategies_match_the_tables():
-    """index.qmd quotes these counts in its Oscar pool strategies."""
+def test_strategies_match_the_tables():
+    """strategies.qmd quotes these counts in its Oscar pool strategies."""
     winners = pd.read_csv(SPLIT_TABLE)
     recent = winners[winners["year"] >= 2010]
     for rows, nominated, matched in [(winners, 92, 71), (recent, 14, 11)]:
@@ -349,7 +355,7 @@ def test_pairs_table_is_current():
 
 
 def test_pairs_findings_match_the_table():
-    """The picture-pairs page and index.qmd quote these counts in their prose."""
+    """The picture-pairs page and strategies.qmd quote these counts in their prose."""
     table = pd.read_csv(PAIRS_TABLE)
 
     def count(award, column, first, last=2026):
@@ -461,7 +467,7 @@ def test_named_matches():
 
 
 def test_match_findings_match_the_tables():
-    """The award-matches page and index.qmd quote these counts in their prose."""
+    """The award-matches page and strategies.qmd quote these counts in their prose."""
     table = pd.read_csv(MATCHES_TABLE)
     assert len(table) == 135
     assert round(table["matches"].sum() / table["ceremonies"].sum(), 2) == 0.15
@@ -611,7 +617,7 @@ def test_crafts_table_is_current():
 
 
 def test_craft_findings_match_the_table():
-    """The craft-heavy page and index.qmd quote these counts in their prose."""
+    """The craft-heavy page and strategies.qmd quote these counts in their prose."""
     table = pd.read_csv(CRAFTS_TABLE)
     table["even_odds"] = 1 / table["field"]
     table["heavy"] = table["craft"] > table["major"]
@@ -705,7 +711,7 @@ def test_precursor_table_is_current():
 
 
 def test_published_precursor_findings():
-    """The sag-bafta page and index.qmd quote these counts in their prose."""
+    """The sag-bafta page and strategies.qmd quote these counts in their prose."""
     results = pd.read_csv(PRECURSOR_TABLE)
     recent = results[results["year"] >= 2010]
     hits = recent.groupby(["award", "body"])["matched"].sum()
@@ -746,7 +752,7 @@ def test_published_precursor_findings():
 
 @needs_raw
 def test_past_winners_backed_by_sag_and_bafta_keep_winning():
-    """index.qmd quotes this count as the exception to avoiding past winners."""
+    """strategies.qmd quotes this count as the exception to avoiding past winners."""
     nominations = load_nominations()
     acting = nominations[nominations["CanonicalCategory"].str.contains("ACTOR|ACTRESS")]
     wins = acting[acting["won"]]
@@ -816,7 +822,7 @@ def test_shorts_tables_are_current():
 
 
 def test_published_shorts_findings():
-    """The shorts page and index.qmd quote these counts in their prose."""
+    """The shorts page and strategies.qmd quote these counts in their prose."""
     clues = pd.read_csv(SHORTS_CLUES).set_index(["clue", "years", "award"])
     for clue, years, award, expected in [
         ("Past nominee", "2010-2026", "Live Action Short", (14, 7, 3.1, 9)),
@@ -891,7 +897,7 @@ def test_guild_tables_are_current():
 
 
 def test_published_guild_findings():
-    """The big-awards page and index.qmd quote these counts in their prose."""
+    """The big-awards page and strategies.qmd quote these counts in their prose."""
     guilds = pd.read_csv(GUILD_TABLE)
     for body, start, end, hits in [
         ("PGA", 1990, 2009, 13),
@@ -935,3 +941,129 @@ def test_published_guild_findings():
         2025,
         2026,
     ]
+
+
+MORE_TABLE = Path("data/public/more-awards.csv")
+TIEBREAKERS_TABLE = Path("data/public/tiebreakers.csv")
+
+
+def test_agreements_need_the_same_film_in_the_same_award():
+    rows = pd.DataFrame(
+        [
+            (2020, "Original Screenplay", "BAFTA", "Alpha"),
+            (2020, "Original Screenplay", "WGA", "Alpha!"),
+            (2020, "Adapted Screenplay", "BAFTA", "Beta"),
+            (2020, "Adapted Screenplay", "WGA", "Alpha"),
+        ],
+        columns=["year", "award", "body", "winner"],
+    )
+    same = agreements(rows, SCREEN_AWARDS, "WGA")
+    assert same["winner"].tolist() == ["Alpha"]
+
+
+@pytest.mark.skipif(
+    not (RAW_FILE.exists() and MORE_AWARDS_FILE.exists()), reason="private data"
+)
+def test_more_awards_tables_are_current():
+    nominations = load_nominations()
+    more = pd.read_csv(MORE_AWARDS_FILE)
+    precursors = pd.read_csv(PRECURSOR_TABLE)
+    assert more_awards_table(nominations, more).to_csv(index=False) == (
+        MORE_TABLE.read_text()
+    )
+    assert tiebreakers_table(nominations, precursors, more).to_csv(index=False) == (
+        TIEBREAKERS_TABLE.read_text()
+    )
+
+
+def test_published_tiebreaker_findings():
+    """sag-bafta.qmd and strategies.qmd quote these counts in their prose."""
+    ties = pd.read_csv(TIEBREAKERS_TABLE).set_index(["awards", "clue"])
+    critics = "Won the Critics Choice award"
+    assert ties.loc[("All", critics)].tolist() == [21, 16, 14]
+    assert ties.loc[("Lead", critics), ["decided", "right"]].tolist() == [13, 8]
+    splits = precursor_splits(pd.read_csv(PRECURSOR_TABLE), list(ACTING_AWARDS))
+    recent = splits[~splits["agreed"] & (splits["year"] >= 2010)]
+    assert len(recent) == 28
+
+
+def test_published_screenplay_and_animation_findings():
+    """picture-pairs.qmd, sag-bafta.qmd and strategies.qmd quote these counts."""
+    results = pd.concat([pd.read_csv(PRECURSOR_TABLE), pd.read_csv(MORE_TABLE)])
+    writing, animated = SCREEN_AWARDS[:2], ["Animated Feature"]
+    recent = results[results["year"] >= 2010]
+    wins = recent.groupby(["award", "body"])["matched"].sum()
+    assert wins[writing].xs("WGA", level="body").sum() == 21
+    assert wins["Animated Feature"].to_dict() == {"BAFTA": 12, "PGA": 12, "Annie": 10}
+
+    same = agreements(results, writing, "WGA")
+    for rows, total, right in [
+        (same[same["year"] >= 2010], 14, 12),
+        (same[same["year"] < 2010], 8, 8),
+    ]:
+        assert (len(rows), rows["matched"].sum()) == (total, right)
+    film = agreements(recent, animated, "PGA")
+    assert (len(film), film["matched"].sum()) == (10, 9)
+    assert film.loc[~film["matched"], ["winner", "nominated"]].values.tolist() == [
+        ["The Lego Movie", False]
+    ]
+    split = recent[
+        (recent["award"] == "Animated Feature") & (recent["body"] != "Annie")
+    ]
+    split = split[~split["year"].isin(film["year"])]
+    assert split.groupby("body")["matched"].sum().to_dict() == {"BAFTA": 3, "PGA": 3}
+
+
+@needs_raw
+def test_writers_guild_against_the_best_picture_film():
+    """picture-pairs.qmd compares three ways to pick the screenplay winner."""
+    nominations = load_nominations()
+    nominations = nominations.assign(key=nominations["Film"].map(match_key))
+    category = nominations["CanonicalCategory"]
+    picture = nominations[(category == "BEST PICTURE") & nominations["won"]]
+    champion = picture.set_index("ceremony_year")["key"]
+    guilds = pd.read_csv(GUILD_TABLE)
+    guilds = guilds[guilds["body"] == "PGA"]
+    results = pd.concat([pd.read_csv(PRECURSOR_TABLE), pd.read_csv(MORE_TABLE)])
+    same = agreements(results, SCREEN_AWARDS[:2], "WGA")
+    agreed = {(row.year, row.award): row for row in same.itertuples()}
+    scores = {"picture": [], "wga": [], "pga": []}
+    clashes = []
+    for award in SCREEN_AWARDS[:2]:
+        kind = nominations[category.str.startswith(f"WRITING ({award.split()[0]}")]
+        wga = results[(results["body"] == "WGA") & (results["award"] == award)]
+        wga = wga.set_index("year")["matched"]
+        for year in range(2001, 2027):
+            field = kind[kind["ceremony_year"] == year]
+            won = set(field.loc[field["won"], "key"])
+            backed = guilds.loc[guilds["year"] == year, "winner"].map(match_key)
+            backed = [film for film in backed if film in set(field["key"])]
+            pick = agreed.get((year, award))
+            if pick and any(film != match_key(pick.winner) for film in backed):
+                clashes.append(pick.matched)
+            if year < 2010:
+                continue
+            if champion[year] in set(field["key"]):
+                scores["picture"].append(champion[year] in won)
+                scores["wga"].append(bool(wga[year]))
+            scores["pga"] += [film in won for film in backed]
+    assert {name: (sum(hits), len(hits)) for name, hits in scores.items()} == {
+        "picture": (13, 17),
+        "wga": (11, 17),
+        "pga": (11, 17),
+    }
+    assert (len(clashes), sum(clashes)) == (4, 3)
+
+
+def test_homepage_strategies_come_from_the_full_list():
+    """The homepage repeats six strategies, so both pages have to say the same."""
+    details = re.compile(r"<summary>(.*?)</summary>(.*)</details>")
+    label = re.compile(r'<span><span class="rating \w+">[^<]*</span>(.*)</span>')
+    full = {
+        label.sub(r"\1", name): rest
+        for name, rest in details.findall(Path("strategies.qmd").read_text())
+    }
+    top = dict(details.findall(Path("index.qmd").read_text()))
+    assert (len(top), len(full)) == (6, 21)
+    assert "all 21 strategies" in Path("index.qmd").read_text()
+    assert top.items() <= full.items()

@@ -1,0 +1,100 @@
+year,award,body,winner,nominees,nominated,matched,oscar_winner
+2001,Original Screenplay,WGA,You Can Count on Me,5,True,False,Almost Famous
+2002,Original Screenplay,WGA,Gosford Park,5,True,True,Gosford Park
+2003,Original Screenplay,WGA,Bowling for Columbine,5,False,False,Talk to Her
+2004,Original Screenplay,WGA,Lost in Translation,5,True,True,Lost in Translation
+2005,Original Screenplay,WGA,Eternal Sunshine of the Spotless Mind,5,True,True,Eternal Sunshine of the Spotless Mind
+2006,Original Screenplay,WGA,Crash,5,True,True,Crash
+2007,Original Screenplay,WGA,Little Miss Sunshine,5,True,True,Little Miss Sunshine
+2008,Original Screenplay,WGA,Juno,5,True,True,Juno
+2009,Original Screenplay,WGA,Milk,5,True,True,Milk
+2010,Original Screenplay,WGA,The Hurt Locker,5,True,True,The Hurt Locker
+2011,Original Screenplay,WGA,Inception,5,True,False,The King's Speech
+2012,Original Screenplay,WGA,Midnight in Paris,5,True,True,Midnight in Paris
+2013,Original Screenplay,WGA,Zero Dark Thirty,5,True,False,Django Unchained
+2014,Original Screenplay,WGA,Her,5,True,True,Her
+2015,Original Screenplay,WGA,The Grand Budapest Hotel,5,True,False,Birdman or (The Unexpected Virtue of Ignorance)
+2016,Original Screenplay,WGA,Spotlight,5,True,True,Spotlight
+2017,Original Screenplay,WGA,Moonlight,5,False,False,Manchester by the Sea
+2018,Original Screenplay,WGA,Get Out,5,True,True,Get Out
+2019,Original Screenplay,WGA,Eighth Grade,5,False,False,Green Book
+2020,Original Screenplay,WGA,Parasite,5,True,True,Parasite
+2021,Original Screenplay,WGA,Promising Young Woman,5,True,True,Promising Young Woman
+2022,Original Screenplay,WGA,Don't Look Up,5,True,False,Belfast
+2023,Original Screenplay,WGA,Everything Everywhere All at Once,5,True,True,Everything Everywhere All at Once
+2024,Original Screenplay,WGA,The Holdovers,5,True,False,Anatomy of a Fall
+2025,Original Screenplay,WGA,Anora,5,True,True,Anora
+2026,Original Screenplay,WGA,Sinners,5,True,True,Sinners
+2001,Adapted Screenplay,WGA,Traffic,5,True,True,Traffic
+2002,Adapted Screenplay,WGA,A Beautiful Mind,5,True,True,A Beautiful Mind
+2003,Adapted Screenplay,WGA,The Hours,5,True,False,The Pianist
+2004,Adapted Screenplay,WGA,American Splendor,5,True,False,The Lord of the Rings: The Return of the King
+2005,Adapted Screenplay,WGA,Sideways,5,True,True,Sideways
+2006,Adapted Screenplay,WGA,Brokeback Mountain,5,True,True,Brokeback Mountain
+2007,Adapted Screenplay,WGA,The Departed,5,True,True,The Departed
+2008,Adapted Screenplay,WGA,No Country for Old Men,5,True,True,No Country for Old Men
+2009,Adapted Screenplay,WGA,Slumdog Millionaire,5,True,True,Slumdog Millionaire
+2010,Adapted Screenplay,WGA,Up in the Air,5,True,False,Precious: Based on the Novel 'Push' by Sapphire
+2011,Adapted Screenplay,WGA,The Social Network,5,True,True,The Social Network
+2012,Adapted Screenplay,WGA,The Descendants,5,True,True,The Descendants
+2013,Adapted Screenplay,WGA,Argo,5,True,True,Argo
+2014,Adapted Screenplay,WGA,Captain Phillips,5,True,False,12 Years a Slave
+2015,Adapted Screenplay,WGA,The Imitation Game,5,True,True,The Imitation Game
+2016,Adapted Screenplay,WGA,The Big Short,5,True,True,The Big Short
+2017,Adapted Screenplay,WGA,Arrival,5,True,False,Moonlight
+2018,Adapted Screenplay,WGA,Call Me by Your Name,5,True,True,Call Me by Your Name
+2019,Adapted Screenplay,WGA,Can You Ever Forgive Me?,5,True,False,BlacKkKlansman
+2020,Adapted Screenplay,WGA,Jojo Rabbit,5,True,True,Jojo Rabbit
+2021,Adapted Screenplay,WGA,Borat Subsequent Moviefilm,5,False,False,The Father
+2022,Adapted Screenplay,WGA,CODA,5,True,True,CODA
+2023,Adapted Screenplay,WGA,Women Talking,5,True,True,Women Talking
+2024,Adapted Screenplay,WGA,American Fiction,5,True,True,American Fiction
+2025,Adapted Screenplay,WGA,Nickel Boys,5,True,False,Conclave
+2026,Adapted Screenplay,WGA,One Battle after Another,5,True,True,One Battle after Another
+2001,Animated Feature,Annie,Toy Story 2,0,False,False,
+2002,Animated Feature,Annie,Shrek,3,True,True,Shrek
+2003,Animated Feature,Annie,Spirited Away,5,True,True,Spirited Away
+2004,Animated Feature,Annie,Finding Nemo,3,True,True,Finding Nemo
+2005,Animated Feature,Annie,The Incredibles,3,True,True,The Incredibles
+2006,Animated Feature,Annie,Wallace & Gromit: The Curse of the Were-Rabbit,3,False,False,Wallace & Gromit in The Curse of the Were-Rabbit
+2006,Animated Feature,PGA,Wallace & Gromit: The Curse of the Were-Rabbit,3,False,False,Wallace & Gromit in The Curse of the Were-Rabbit
+2007,Animated Feature,Annie,Cars,3,True,False,Happy Feet
+2007,Animated Feature,PGA,Cars,3,True,False,Happy Feet
+2008,Animated Feature,Annie,Ratatouille,3,True,True,Ratatouille
+2008,Animated Feature,PGA,Ratatouille,3,True,True,Ratatouille
+2009,Animated Feature,Annie,Kung Fu Panda,3,True,False,WALL-E
+2009,Animated Feature,PGA,WALL-E,3,True,True,WALL-E
+2010,Animated Feature,Annie,Up,5,True,True,Up
+2010,Animated Feature,PGA,Up,5,True,True,Up
+2011,Animated Feature,Annie,How to Train Your Dragon,3,True,False,Toy Story 3
+2011,Animated Feature,PGA,Toy Story 3,3,True,True,Toy Story 3
+2012,Animated Feature,Annie,Rango,5,True,True,Rango
+2012,Animated Feature,PGA,The Adventures of Tintin,5,False,False,Rango
+2013,Animated Feature,Annie,Wreck-It Ralph,5,True,False,Brave
+2013,Animated Feature,PGA,Wreck-It Ralph,5,True,False,Brave
+2014,Animated Feature,Annie,Frozen,5,True,True,Frozen
+2014,Animated Feature,PGA,Frozen,5,True,True,Frozen
+2015,Animated Feature,Annie,How to Train Your Dragon 2,5,True,False,Big Hero 6
+2015,Animated Feature,PGA,The Lego Movie,5,False,False,Big Hero 6
+2016,Animated Feature,Annie,Inside Out,5,True,True,Inside Out
+2016,Animated Feature,PGA,Inside Out,5,True,True,Inside Out
+2017,Animated Feature,Annie,Zootopia,5,True,True,Zootopia
+2017,Animated Feature,PGA,Zootopia,5,True,True,Zootopia
+2018,Animated Feature,Annie,Coco,5,True,True,Coco
+2018,Animated Feature,PGA,Coco,5,True,True,Coco
+2019,Animated Feature,Annie,Spider-Man: Into the Spider-Verse,5,True,True,Spider-Man: Into the Spider-Verse
+2019,Animated Feature,PGA,Spider-Man: Into the Spider-Verse,5,True,True,Spider-Man: Into the Spider-Verse
+2020,Animated Feature,Annie,Klaus,5,True,False,Toy Story 4
+2020,Animated Feature,PGA,Toy Story 4,5,True,True,Toy Story 4
+2021,Animated Feature,Annie,Soul,5,True,True,Soul
+2021,Animated Feature,PGA,Soul,5,True,True,Soul
+2022,Animated Feature,Annie,The Mitchells vs. the Machines,5,True,False,Encanto
+2022,Animated Feature,PGA,Encanto,5,True,True,Encanto
+2023,Animated Feature,Annie,Guillermo del Toro's Pinocchio,5,True,True,Guillermo del Toro's Pinocchio
+2023,Animated Feature,PGA,Guillermo del Toro's Pinocchio,5,True,True,Guillermo del Toro's Pinocchio
+2024,Animated Feature,Annie,Spider-Man: Across the Spider-Verse,5,True,False,The Boy and the Heron
+2024,Animated Feature,PGA,Spider-Man: Across the Spider-Verse,5,True,False,The Boy and the Heron
+2025,Animated Feature,Annie,The Wild Robot,5,True,False,Flow
+2025,Animated Feature,PGA,The Wild Robot,5,True,False,Flow
+2026,Animated Feature,Annie,KPop Demon Hunters,5,True,True,KPop Demon Hunters
+2026,Animated Feature,PGA,KPop Demon Hunters,5,True,True,KPop Demon Hunters
